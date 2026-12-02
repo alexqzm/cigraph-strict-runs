@@ -1,0 +1,31 @@
+№	репозиторий	ответ, версия 1	ответ, версия 2	ответ изменён	пояснение изменено	замечание сверки с правилами (до раскрытия)	примечание
+1	sgl-project/sglang	нет	нет	нет	да	—	—
+2	hiddify/hiddify-app	нет	нет	нет	да	—	—
+3	topoteretes/cognee	неясно	нет пути	да	да	«неясно» — для того, чего не видно по ссылкам; здесь публикации видны: dev_canary_release.yml, задачи release-pypi (стр. 63–126) и release-docker (127–153). Проверьте, откуда они берут публикуемое (загрузок артефактов запуска в этом файле нет).	—
+4	open-ani/animeko	нет	нет пути	да	да	—	—
+5	bee-san/Ciphey	нет пути	нет пути	нет	да	—	—
+6	apache/arrow	нет пути	нет пути	нет	да	—	—
+7	goreleaser/goreleaser	нет пути	нет пути	нет	да	—	—
+8	openai/codex-security	да	нет	да	да	Пояснение охватывает один маршрут. В единице есть и другие публикации с загрузкой из хранилища: node-github-release.yml, задача action (загрузка — стр. 559, публикация — 632, 651); container-publish.yml (загрузки — 213, 317); publish-wolfi.yml (загрузка — 71). Для «да» проверка нужна перед каждой.	—
+9	borgbackup/borg	нет	нет	нет	да	—	—
+10	astrid-runtime/astrid	нет	нет	нет	да	—	—
+11	ublue-os/bazzite	да	нет	да	да	Подпись packages.json создаётся в том же шаге (стр. 69) из загруженных packages-* (39–55) и сразу проверяется (72): при подмене packages-* подпись будет создана уже для подменённых данных, и проверка пройдёт. Сверьте с правилом «проверка, которая на подмене проваливается».	—
+12	AlkaidLab/foundation-sunshine	неясно	нет	да	да	В main.yml есть задача publish (стр. 1874–1921): загружает sunshine-windows-* из хранилища (1891) и публикует сценариями scripts/ci/publish-prerelease.sh и publish-stable.sh — их можно открыть на том же коммите.	—
+13	sysadminsmedia/homebox	нет	неясно	да	да	—	Инструмент разметки запросил коммит 4d19c9e4d23ae3e55c12c844e4810b494a0f1316 (ошибка в последней цифре) и получил «No commit found for the ref»; в ссылке листа и в снимке выборки --- 4d19c9e4d23ae3e55c12c844e4810b494a0f1318 (снимок получен с GitHub 02.12.2026). Разметчик оставил «неясно», не заменяя снимок другой версией.
+14	plainhub/plain-app	да	нет	да	да	Проверки в задаче provenance (build-apk-release.yml:87–113) идут до выгрузки release-artifacts в хранилище (143). Задачи release (release.yml:75–133) и r2-upload (229–263) загружают release-artifacts и публикуют без повторной проверки. Сверьте с моделью нарушителя: подмена после выгрузки.	—
+15	kucherenko/jscpd	нет	нет	нет	да	—	—
+16	openfga/openfga	нет пути	нет	да	да	—	—
+17	ossf/scorecard	нет пути	нет пути	нет	да	—	—
+18	aaddrick/claude-desktop-debian	нет	нет	нет	да	—	—
+19	iterate-ch/cyberduck	нет пути	нет	да	да	Вызывающие процессы входят в единицу: winstore.yml, задача store (стр. 47–87), загружает артефакт из хранилища (58) и публикует в Microsoft Store (87); appstore.yml (загрузка — 59); publish.yml, задачи app, cli, deb, rpm (загрузки — 22, 63, 160, 227). Эти шаги публикации нужно учесть.	—
+20	google/go-containerregistry	нет пути	нет пути	нет	да	—	—
+21	software-mansion/argent	нет	нет	нет	да	Ответ может остаться, но в пояснении нет главного довода: publish-npm.yml, задача github-release (стр. 455–515), загружает артефакт из хранилища (470) и выкладывает его в выпуск (488).	—
+22	opengeos/RustGIS	нет пути	нет	да	да	—	—
+23	aoci-spec/aoci-code	да	да	нет	да	Пояснение ссылается на проверки до выгрузки (329–402), а по модели нарушителя важна проверка после загрузки: в задаче publish она есть — стр. 499–519 (sha256sum -c, manifest --verify, cosign verify-blob). Исправьте «Проверка и публикации» и сверьте вывод.	—
+24	cocoindex-io/cocoindex-code	нет	нет	нет	да	—	—
+25	jeremylongshore/tons-of-skills-marketplace	да	да	нет	да	Пояснение охватывает только шаг evidence. В единице есть и другие публикации: npm publish (publish-all-packages.yml:248, publish-changed-packages.yml:272), gh release create (publish-changed-packages.yml:260), а также cli-publish.yml, publish-mcp-registry.yml, release.yml. Для «да» каждая должна либо не брать файлы из хранилища, либо проверять их.	—
+26	akfamily/akquant	нет	нет	нет	да	—	—
+27	0xd4d/dnlib	нет	нет	нет	да	Ответ может остаться, но публикация — задача publish в build.yml (стр. 246–282: загрузка nupkg, attest, dotnet nuget push); release.yml в единицу не входит.	—
+28	Mentra-Community/MentraOS	неясно	нет	да	да	«неясно» — для того, чего не видно по ссылкам; все 15 файлов единицы есть на листе «Файлы», маршруты публикации можно проследить.	—
+29	stacklok/toolhive	нет пути	нет пути	нет	да	—	—
+30	carvel-dev/ytt	нет пути	нет пути	нет	да	—	—
