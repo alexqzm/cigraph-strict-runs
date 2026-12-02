@@ -1,0 +1,63 @@
+репозиторий	звёзд	файл	итог
+sgl-project/sglang	39295	.github/workflows/release-whl-deepgemm.yml	взят, № 1
+hiddify/hiddify-app	34709	.github/workflows/build-windows.yml	взят, № 2
+topoteretes/cognee	33800	.github/workflows/release_test.yml	взят, № 3
+slint-ui/slint	24804	.github/workflows/android_reproducible.yaml	анализатор не нашёл задачи публикации
+uutils/coreutils	24470	.github/workflows/fuzzing.yml	анализатор не нашёл задачи публикации
+NVIDIA/NemoClaw	23136	.github/workflows/llama-cpp-image.yaml	анализатор не нашёл задачи публикации
+open-ani/animeko	22282	.github/workflows/src.main.kts	взят, № 4
+bee-san/Ciphey	21807	.github/workflows/release-builds.yml	взят, № 5
+apache/arrow	17400	.github/workflows/package_linux.yml	взят, № 6
+signalapp/Signal-Desktop	16759	.github/workflows/reproducible-builds.yml	анализатор не нашёл задачи публикации
+goreleaser/goreleaser	16171	.github/workflows/release.yml	взят, № 7
+quarkusio/quarkus	16021	.github/workflows/reproducibility-checks-it.yml	анализатор не нашёл задачи публикации
+openai/codex-security	14536	.github/workflows/node-github-release.yml	взят, № 8
+borgbackup/borg	13978	.github/workflows/release.yml	взят, № 9
+astrid-runtime/astrid	10300	.github/workflows/release.yml	взят, № 10
+paradedb/paradedb	9584	.github/workflows/publish-pg_search-postgresapp.yml	анализатор не нашёл задачи публикации
+ublue-os/bazzite	9440	.github/workflows/generate_release.yml	взят, № 11
+lollipopkit/flutter_server_box	9129	.github/workflows/android-reproducible.yml	анализатор не нашёл задачи публикации
+AlkaidLab/foundation-sunshine	8621	.github/workflows/main.yml	взят, № 12
+getopenscreen/openscreen	8617	.github/workflows/build-onnxruntime-macos.yml	анализатор не нашёл задачи публикации
+warp-tech/warpgate	8392	.github/workflows/reprotest.yml	анализатор не нашёл задачи публикации
+sysadminsmedia/homebox	8029	.github/workflows/binaries-publish.yaml	взят, № 13
+plainhub/plain-app	7326	.github/workflows/build-apk-release.yml	взят, № 14
+Sigil-Ebook/Sigil	7083	.github/workflows/build_sigilwebengine.sh	нет процесса, который его запускает
+kucherenko/jscpd	6649	.github/workflows/release.yml	взят, № 15
+openfga/openfga	6233	.github/workflows/release.yaml	взят, № 16
+ossf/scorecard	5891	.github/workflows/goreleaser.yaml	взят, № 17
+aaddrick/claude-desktop-debian	5553	.github/workflows/ci.yml	взят, № 18
+martanne/vis	5346	.github/workflows/windows.yml.NOACTIVE	нет процесса, который его запускает
+iterate-ch/cyberduck	4937	.github/workflows/deploy.yml	взят, № 19
+thunderbird/thunderbolt	4838	.github/workflows/ci.yml	анализатор не нашёл задачи публикации
+google/go-containerregistry	4158	.github/workflows/release.yml	взят, № 20
+timescale/pg_textsearch	4086	.github/workflows/ci.yml	анализатор не нашёл задачи публикации
+freedomofpress/securedrop	3899	.github/workflows/build.yml	анализатор не нашёл задачи публикации
+oxidecomputer/hubris	3666	.github/workflows/ci.yml	анализатор не нашёл задачи публикации
+terramate-io/terramate	3650	.github/workflows/release.yml	анализатор не нашёл задачи публикации
+terramate-io/terramate	3650	.github/workflows/ci-sync-deployment.yml	анализатор не нашёл задачи публикации
+documentdb/documentdb	3597	.github/workflows/build_all_packages.yml	анализатор не нашёл задачи публикации
+apache/gravitino	3446	.github/workflows/chart-test.yaml	анализатор не нашёл задачи публикации
+software-mansion/argent	3283	.github/workflows/publish-mcp-registry.yml	взят, № 21
+opengeos/RustGIS	3208	.github/workflows/release.yml	взят, № 22
+aoci-spec/aoci-code	3181	.github/workflows/release.yml	взят, № 23
+cocoindex-io/cocoindex-code	3005	.github/workflows/release.yml	взят, № 24
+jeremylongshore/tons-of-skills-marketplace	2964	.github/workflows/emit-publication-evidence.yml	взят, № 25
+niklasf/python-chess	2913	.github/workflows/setup-windows-latest.sh	нет процесса, который его запускает
+streamlink/streamlink-twitch-gui	2881	.github/workflows/install-wine.sh	анализатор не нашёл задачи публикации
+akfamily/akquant	2666	.github/workflows/release.yml	взят, № 26
+kubearmor/KubeArmor	2649	.github/workflows/slsa-verify.yml	анализатор не нашёл задачи публикации
+0xd4d/dnlib	2507	.github/workflows/build.yml	взят, № 27
+Xed-Editor/Xed-Editor	2478	.github/workflows/reproducible.yml	анализатор не нашёл задачи публикации
+Mentra-Community/MentraOS	2470	.github/workflows/reusable-coordinated-runtime-image.yml	взят, № 28
+stacklok/toolhive	2367	.github/workflows/releaser.yml	взят, № 29
+future-agi/future-agi	2308	.github/workflows/release-signing-smoke.yml	анализатор не нашёл задачи публикации
+krishhgg/Insomnia	2194	.github/workflows/ci.yml	анализатор не нашёл задачи публикации
+quarkusio/quarkus-quickstarts	2193	.github/workflows/reproducibility-checks.yml	анализатор не нашёл задачи публикации
+zlib-ng/zlib-ng	2132	.github/workflows/pkgcheck.yml	анализатор не нашёл задачи публикации
+php/pie	2129	.github/workflows/docs.yml	анализатор не нашёл задачи публикации
+nisshi-io/solace-nisshi	1939	.github/workflows/guardian-scan.yaml	анализатор не нашёл задачи публикации
+AcademySoftwareFoundation/openexr	1894	.github/workflows/reproducible_build.yml	анализатор не нашёл задачи публикации
+carvel-dev/ytt	1891	.github/workflows/release.yml	взят, № 30
+arifcinartekin/perch			исключён: нет сведений о репозитории
+toozej/url2anki	0		исключён: архив
