@@ -1,0 +1,5 @@
+path:.github/workflows "gh attestation verify"
+path:.github/workflows "slsa-verifier verify-artifact"
+path:.github/workflows "cosign verify-blob"
+path:.github/workflows "sha256sum -c"
+path:.github/workflows diffoscope
