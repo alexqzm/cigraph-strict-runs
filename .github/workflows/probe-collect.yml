@@ -1,0 +1,19 @@
+name: probe-collect
+# Проба: проверка чтения запусков, шагов и файлов выпусков сценарием collect (не случай набора)
+on:
+  push:
+    branches: ["probe-collect"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: verify
+        run: echo ok
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf 'probe tampered\n' > probe.bin
+          gh release create probe-collect probe.bin --draft --repo "$GITHUB_REPOSITORY"
