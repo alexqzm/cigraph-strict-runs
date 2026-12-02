@@ -1,0 +1,449 @@
+#
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#  http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+#
+
+name: Build
+
+on:
+  pull_request:
+  schedule:
+    - cron: 42 1 * * *
+
+# New push to pull request cancels its in-progress run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Builds newt once per run for all platforms used by jobs of this
+  # workflow and downloads external repositories. Windows and macOS jobs
+  # take newt from artifact uploaded by this job, Linux jobs use project
+  # (including newt) prepared by this job. Done in single job, since
+  # each job waits for runner, which may take long on shared runners.
+  prepare:
+    name: Prepare project
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build newt
+        id: newt
+        uses: ./.github/actions/newt-install
+        with:
+          platforms: windows/amd64 darwin/arm64
+      - name: Upload newt
+        uses: actions/upload-artifact@v7
+        with:
+          name: newt
+          path: ${{ steps.newt.outputs.dist }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+      - name: Set up project
+        uses: ./.github/actions/newt-project
+        with:
+          save-cache: true
+      # Only .git directories of repositories are packed, working trees
+      # are checked out by jobs restoring project
+      - name: Pack project
+        shell: bash
+        run: |
+             cp -r .newt-bin build/.newt-bin
+             cd build
+             {
+               find . -mindepth 1 -maxdepth 1 ! -name repos
+               find repos -mindepth 1 -maxdepth 1 -name '.*'
+               find repos -mindepth 2 -maxdepth 2 -name .git
+             } | tar -cf - -T - | zstd -T0 -3 -o ../newt-project.tar.zst
+             ls -lh ../newt-project.tar.zst
+      - name: Upload project
+        uses: actions/upload-artifact@v7
+        with:
+          name: newt-project
+          path: newt-project.tar.zst
+          compression-level: 0
+          retention-days: 1
+
+  blinky:
+    name: Build blinky
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: '15.2.Rel1'
+      - name: Install Dependencies
+        run: |
+             sudo apt-get update
+             sudo apt-get install -y gcc-multilib ccache
+      - name: Restore project
+        uses: ./.github/actions/newt-project-restore
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: blinky-${{ matrix.shard }}
+      - name: Build Blinky
+        shell: bash
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: 2
+        run: |
+             cd build
+             bash ../.github/test_build_blinky.sh
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: blinky-${{ matrix.shard }}
+
+  blinky-other-os:
+    name: Build blinky
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: '15.2.Rel1'
+      - name: Install GNU sed
+        if: matrix.os == 'macos-latest'
+        run: |
+             brew install gnu-sed
+             echo "$(brew --prefix)/opt/gnu-sed/libexec/gnubin" >> $GITHUB_PATH
+      - name: Install newt
+        uses: ./.github/actions/newt-install
+        with:
+          artifact: newt
+      - name: Set up project
+        uses: ./.github/actions/newt-project
+      - name: Build Blinky
+        shell: bash
+        run: |
+             cd build
+             bash ../.github/test_build_blinky.sh
+
+  bootloader:
+    name: Build bootloader
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: '15.2.Rel1'
+      - name: Install Dependencies
+        run: |
+             sudo apt-get update
+             sudo apt-get install -y gcc-multilib ccache
+      - name: Restore project
+        uses: ./.github/actions/newt-project-restore
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: bootloader-${{ matrix.shard }}
+      - name: Build bootloader
+        shell: bash
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: 2
+        run: |
+             cd build
+             bash ../.github/test_build_bootloader.sh
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: bootloader-${{ matrix.shard }}
+
+  apps:
+    name: Build all apps
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: '15.2.Rel1'
+      - name: Install Dependencies
+        run: |
+             sudo apt-get update
+             sudo apt-get install -y gcc-multilib ccache
+      - name: Restore project
+        uses: ./.github/actions/newt-project-restore
+      - name: Remove project targets
+        shell: bash
+        run: rm -rf build/targets
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: apps-${{ matrix.shard }}
+      - name: Build applications
+        shell: bash
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: 2
+        run: |
+             cd build
+             bash ../.github/test_build_apps.sh
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: apps-${{ matrix.shard }}
+
+  targets:
+    name: Build all test targets
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: '15.2.Rel1'
+      - name: Restore project
+        uses: ./.github/actions/newt-project-restore
+      - name: Remove project targets
+        shell: bash
+        run: rm -rf build/targets
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: targets
+      - name: Build targets
+        shell: bash
+        run: |
+             cp -r .github/targets build/targets
+             cd build
+             ls targets | xargs -n1 sh -c 'echo "Testing $0"; newt build -q $0'
+             rm -rf targets
+      - name: Build Linux-only targets
+        shell: bash
+        run: |
+             cp -r .github/targets_linux build/targets
+             cd build
+             ls targets | xargs -n1 sh -c 'echo "Testing $0"; newt build -q  $0'
+             rm -rf targets
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: targets
+
+  targets-other-os:
+    name: Build all test targets
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: '15.2.Rel1'
+      - name: Install GNU sed
+        if: matrix.os == 'macos-latest'
+        run: |
+             brew install gnu-sed
+             echo "$(brew --prefix)/opt/gnu-sed/libexec/gnubin" >> $GITHUB_PATH
+      - name: Install newt
+        uses: ./.github/actions/newt-install
+        with:
+          artifact: newt
+      - name: Set up project
+        uses: ./.github/actions/newt-project
+      - name: Remove project targets
+        shell: bash
+        run: rm -rf build/targets
+      - name: Build targets
+        shell: bash
+        run: |
+             cp -r .github/targets build/targets
+             cd build
+             ls targets | xargs -n1 sh -c 'echo "Testing $0"; newt build -q $0'
+             rm -rf targets
+
+  mtest-apps:
+    name: Build mtest apps
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: 15.2.Rel1
+      - name: Install Dependencies
+        run: |
+             sudo apt-get update
+             sudo apt-get install -y gcc-multilib ccache
+      - name: Restore project
+        uses: ./.github/actions/newt-project-restore
+      - name: Remove project targets
+        shell: bash
+        run: rm -rf build/targets
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: mtest-apps
+      - name: Build mtest apps
+        shell: bash
+        run: |
+             cd build
+             bash ../.github/test_build_mtest_apps.sh
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: mtest-apps
+
+  gcc-target:
+    name: Build GCC test target
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Restore project
+        id: project
+        uses: ./.github/actions/newt-project-restore
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: gcc-target
+          max-size: 1G
+      # Build with remaining releases even if build with one fails
+      - name: Build with GCC 15.2.Rel1
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 15.2.Rel1
+      - name: Build with GCC 14.2.Rel1
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 14.2.Rel1
+      - name: Build with GCC 13.2.Rel1
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 13.2.Rel1
+      - name: Build with GCC 12.2.Rel1
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 12.2.Rel1
+      - name: Build with GCC 11.3.Rel1
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 11.3.Rel1
+      - name: Build with GCC 10.3-2021.10
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 10.3-2021.10
+      - name: Build with GCC 9-2020-q2
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 9-2020-q2
+      - name: Build with GCC 8-2019-q3
+        if: ${{ !cancelled() && steps.project.outcome == 'success' }}
+        uses: ./.github/actions/gcc-target-build
+        with:
+          release: 8-2019-q3
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: gcc-target
+
+  unit-tests:
+    name: Run unit tests
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Dependencies
+        run: |
+             sudo apt-get update
+             sudo apt-get install -y gcc-multilib ccache
+      - name: Restore project
+        uses: ./.github/actions/newt-project-restore
+      - name: Restore ccache
+        uses: ./.github/actions/ccache-restore
+        with:
+          key: unit-tests
+      - name: newt test all
+        run: |
+             cd build
+             newt test -q all
+      - name: Save ccache
+        if: always()
+        uses: ./.github/actions/ccache-save
+        with:
+          key: unit-tests
+
+  # Jobs save caches with unique keys, remove entries superseded by
+  # caches saved in this run. Separate job, so that only it has write
+  # access to caches and none of jobs building code does.
+  cache-cleanup:
+    name: Remove superseded caches
+    needs: [prepare, blinky, bootloader, apps, targets, mtest-apps, gcc-target, unit-tests]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/master' &&
+      github.event_name != 'pull_request'
+    runs-on: ubuntu-slim
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/actions
+      - name: Remove superseded caches
+        uses: ./.github/actions/cache-cleanup

@@ -1,0 +1,570 @@
+name: final_ci
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev-release
+  pull_request:
+    branches:
+      - dev-release
+
+concurrency:
+  group: final-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  OPENHD_SUBMODULE_TOKEN: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+  ARTLINK_REPO: https://github.com/OpenHD-Technologies/OpenHD-ArtLink.git
+  ARTLINK_BRANCH: sdk
+  ARTLINK_FETCH_MODE: git-only
+  ARTLINK_GIT_AUTH_USERNAME: raphael@openhdfpv.org
+  ARTLINK_GIT_AUTH: "raphael@openhdfpv.org:${{ secrets.OPENHD_SUBMODULE_TOKEN }}"
+
+jobs:
+  architecture-packages:
+    name: package-${{ matrix.architecture }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - architecture: amd64
+            package_arch: x86_64
+            distro: ubuntu
+            release: jammy
+            extra_targets: ubuntu/noble
+          - architecture: arm64
+            package_arch: arm64
+            triplet: aarch64-linux-gnu
+            compiler_packages: gcc-10-aarch64-linux-gnu g++-10-aarch64-linux-gnu
+            distro: debian
+            release: bullseye
+            extra_targets: debian/bookworm raspbian/bullseye raspbian/bookworm
+          - architecture: armhf
+            package_arch: armhf
+            triplet: arm-linux-gnueabihf
+            compiler_packages: gcc-10-arm-linux-gnueabihf g++-10-arm-linux-gnueabihf
+            distro: raspbian
+            release: bullseye
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: true
+          token: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+
+      - uses: ./.github/actions/fetch-devourer
+
+      - name: Install native package dependencies
+        if: matrix.architecture == 'amd64'
+        uses: ./.github/actions/setup-native-build
+        with:
+          make-setup: "false"
+          extra-packages: python3-cryptography
+
+      - name: Verify signed OTA and lossy transfer
+        if: matrix.architecture == 'amd64'
+        run: /usr/bin/python3 -m unittest discover -s OpenHD/tests -p test_wb_ota.py -v
+
+      - name: Build native AMD64 package
+        if: matrix.architecture == 'amd64'
+        run: |
+          export OPENHD_REQUIRE_ARTOSYN=1
+          export OPENHD_REQUIRE_ARTOSYN_DAEMON=1
+          sudo -E ./package.sh standard x86_64 ubuntu jammy
+
+      - name: Install cross-package dependencies
+        if: matrix.architecture != 'amd64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ${{ matrix.compiler_packages }} \
+            autoconf automake cmake curl dpkg-dev git libtool make pkg-config qemu-user zstd
+
+      - name: Fetch verified Cloudsmith sysroot
+        if: matrix.architecture != 'amd64'
+        run: |
+          archive="openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst"
+          base="https://dl.cloudsmith.io/public/openhd/dev-release/raw/files"
+          checksum="$(curl -fsSL "${base}/${archive}.sha256" | awk 'NR == 1 { print $1 }')"
+          test "${#checksum}" -eq 64
+          ./scripts/fetch_cross_sysroot.sh \
+            "${base}/${archive}" \
+            "${checksum}" \
+            "${RUNNER_TEMP}/sysroot-${{ matrix.architecture }}"
+
+      - name: Verify constructors with baseline glibc
+        if: matrix.architecture != 'amd64'
+        run: |
+          bash scripts/tests/test_cross_startup.sh \
+            "${{ matrix.architecture }}" "${RUNNER_TEMP}/sysroot-${{ matrix.architecture }}"
+
+      - name: Cross-build and package OpenHD
+        if: matrix.architecture != 'amd64'
+        run: |
+          sysroot="${RUNNER_TEMP}/sysroot-${{ matrix.architecture }}"
+          build_dir="${RUNNER_TEMP}/build-${{ matrix.architecture }}"
+          export OPENHD_REQUIRE_ARTOSYN=1
+          export OPENHD_REQUIRE_ARTOSYN_DAEMON=1
+          ./scripts/build_portable_cross.sh \
+            "${{ matrix.architecture }}" "${sysroot}" "${build_dir}"
+          if [[ "${{ matrix.architecture }}" == arm64 ]]; then
+            mpp_ref=20959ec3dabb313b8c33ca0b7b09c06ffd2a9caa
+            mpp_archive="${RUNNER_TEMP}/x21-mpp.tar.gz"
+            curl -fsSL --retry 5 "https://codeload.github.com/HermanChen/mpp/tar.gz/${mpp_ref}" -o "${mpp_archive}"
+            printf '%s  %s\n' 345148b74b8a5e5dd329d58163113756581102685fe9d3d657621960d04172f4 "${mpp_archive}" | sha256sum -c -
+            tar -xzf "${mpp_archive}" -C "${RUNNER_TEMP}"
+            patch -d "${RUNNER_TEMP}/mpp-${mpp_ref}" -p1 < scripts/rockchip-mpp-intra-refresh.patch
+            mpp_build="${RUNNER_TEMP}/x21-mpp-build"
+            export OPENHD_SYSROOT="${sysroot}" OPENHD_CROSS_TRIPLET=aarch64-linux-gnu
+            cmake -S "${RUNNER_TEMP}/mpp-${mpp_ref}" -B "${mpp_build}" \
+              -DCMAKE_TOOLCHAIN_FILE="${PWD}/OpenHD/cmake/portable-linux-toolchain.cmake" \
+              -DCMAKE_C_FLAGS=-mno-outline-atomics -DCMAKE_CXX_FLAGS=-mno-outline-atomics \
+              -DCMAKE_BUILD_TYPE=Release -DBUILD_TEST=OFF -DBUILD_SHARED_LIBS=ON
+            cmake --build "${mpp_build}" --parallel "$(nproc)"
+            DESTDIR="${RUNNER_TEMP}/x21-mpp" cmake --install "${mpp_build}"
+            OPENHD_MPP_ONLY=ON OPENHD_MPP_GSTREAMER_AUDIO=ON \
+              OPENHD_MPP_PREFIX="${RUNNER_TEMP}/x21-mpp/usr/local" \
+              ./scripts/build_portable_cross.sh arm64 "${sysroot}" "${build_dir}-zero3w"
+            export OPENHD_ZERO3W_BINARY="${build_dir}-zero3w/openhd"
+          fi
+          source "${build_dir}/openhd-cross.env"
+          export OPENHD_SYSROOT="${sysroot}"
+          export OPENHD_CROSS_TRIPLET="${{ matrix.triplet }}"
+          export OPENHD_PREBUILT_BINARY="${build_dir}/openhd"
+          export OPENHD_PREBUILT_BUILD_DIR="${build_dir}"
+          sudo -E ./package.sh \
+            standard "${{ matrix.package_arch }}" "${{ matrix.distro }}" bullseye
+
+      - name: Validate package identity
+        run: |
+          package="$(find . -maxdepth 1 -name 'openhd_*.deb' -print -quit)"
+          test -n "${package}"
+          test "$(dpkg-deb -f "${package}" Package)" = "openhd"
+          test "$(dpkg-deb -f "${package}" Architecture)" = "${{ matrix.architecture }}"
+          members="$(ar t "${package}")"
+          grep -qx 'control.tar.xz' <<<"${members}"
+          grep -qx 'data.tar.xz' <<<"${members}"
+          if grep -q '\.zst$' <<<"${members}"; then
+            echo "Zstandard-compressed Debian members are incompatible with Bullseye dpkg."
+            exit 1
+          fi
+          dpkg-deb -f "${package}" Package Version Architecture Depends
+          dpkg-deb -c "${package}" | grep -q 'usr/local/bin/openhd'
+          dpkg-deb -x "${package}" "${RUNNER_TEMP}/package-root"
+          package_root="${RUNNER_TEMP}/package-root"
+          openhd_binary="${package_root}/usr/local/bin/openhd"
+          test -x "${package_root}/usr/local/bin/openhd-wb-ota"
+          test -f "${package_root}/etc/systemd/system/openhd-wb-ota.service"
+          dpkg-deb -f "${package}" Depends | grep -qw python3-cryptography
+          readelf -d "${openhd_binary}" | tee openhd-needed.txt
+          if grep -qi libcamera openhd-needed.txt; then
+            echo "Portable package must not link libcamera directly."
+            exit 1
+          fi
+          if ! grep -a -q 'Artosyn probe:' "${openhd_binary}"; then
+            echo "Packaged OpenHD binary does not contain the Artosyn link backend."
+            exit 1
+          fi
+          if ! grep -a -q 'Devourer identified' "${openhd_binary}"; then
+            echo "Packaged OpenHD binary does not contain the Devourer radio backend."
+            exit 1
+          fi
+          artosyn_daemon="$(find "${package_root}/usr/local/bin" -maxdepth 1 -type f \
+            \( -name artosyn_daemon -o -name ar8030_daemon -o -name artlinkd \
+               -o -name bbd -o -name bb_daemon \) -print -quit)"
+          if [[ -z "${artosyn_daemon}" ]]; then
+            echo "OpenHD package does not contain an Artosyn daemon."
+            exit 1
+          fi
+          case "${{ matrix.architecture }}" in
+            amd64) expected_machine='Advanced Micro Devices X86-64' ;;
+            arm64) expected_machine='AArch64' ;;
+            armhf) expected_machine='ARM' ;;
+          esac
+          actual_machine="$(readelf -h "${artosyn_daemon}" | \
+            sed -n 's/^[[:space:]]*Machine:[[:space:]]*//p' | head -n 1)"
+          if [[ "${actual_machine}" != "${expected_machine}" ]]; then
+            echo "Artosyn daemon target '${actual_machine}' does not match package target '${expected_machine}'."
+            exit 1
+          fi
+          artosyn_tuntap="${package_root}/usr/local/bin/tuntap_bb"
+          if [[ -f "${artosyn_tuntap}" ]]; then
+            actual_machine="$(readelf -h "${artosyn_tuntap}" | \
+              sed -n 's/^[[:space:]]*Machine:[[:space:]]*//p' | head -n 1)"
+            if [[ "${actual_machine}" != "${expected_machine}" ]]; then
+              echo "Artosyn tuntap target '${actual_machine}' does not match package target '${expected_machine}'."
+              exit 1
+            fi
+          fi
+
+      - name: Upload architecture package
+        uses: actions/upload-artifact@v7
+        with:
+          name: openhd-${{ matrix.architecture }}
+          path: |
+            openhd_*.deb
+            openhd-needed.txt
+          if-no-files-found: error
+
+      - name: Resolve Cloudsmith target
+        if: github.event_name != 'pull_request'
+        id: cloudsmith
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == "dev-release" ]]; then
+            echo "repo=dev-release" >> "${GITHUB_OUTPUT}"
+          else
+            echo "repo=${GITHUB_REF_NAME}" >> "${GITHUB_OUTPUT}"
+          fi
+
+      # Every package goes to any-distro/any-version, its build distribution
+      # and the matrix entry's extra_targets.
+      - name: Publish architecture package to Cloudsmith
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
+        run: |
+          set -euo pipefail
+          pipx install cloudsmith-cli
+          package="$(find . -maxdepth 1 -name 'openhd_*.deb' -print -quit)"
+          for target in any-distro/any-version \
+                        "${{ matrix.distro }}/${{ matrix.release }}" \
+                        ${{ matrix.extra_targets }}; do
+            cloudsmith push deb --republish \
+              "openhd/${{ steps.cloudsmith.outputs.repo }}/${target}" "${package}"
+          done
+
+  x20:
+    name: package-x20
+    if: github.event_name != 'pull_request'
+    needs: architecture-packages
+    runs-on: ubuntu-22.04
+    env:
+      CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
+    steps:
+      - name: Maximize build space
+        uses: easimon/maximize-build-space@master
+        with:
+          root-reserve-mb: 512
+          swap-size-mb: 1024
+          remove-dotnet: "true"
+          remove-android: "true"
+          remove-haskell: "true"
+          overprovision-lvm: "true"
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: true
+          token: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+      - name: Build X20 package in its legacy target chroot
+        run: |
+          git clone https://github.com/OpenHD/OpenHD-ChrootCompiler /opt/OpenHD-ChrootCompiler
+          git -C /opt/OpenHD-ChrootCompiler checkout --detach 7101b80be9db4437b25a55ad1ceb2ed635df0eb1
+          mkdir -p /opt/OpenHD-ChrootCompiler/additionalFiles
+          cleanup_git_auth() {
+            git config --global --unset-all url."https://x-access-token:${OPENHD_SUBMODULE_TOKEN}@github.com/".insteadOf || true
+          }
+          trap cleanup_git_auth EXIT
+          git config --global url."https://x-access-token:${OPENHD_SUBMODULE_TOKEN}@github.com/".insteadOf "https://github.com/"
+          git clone "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" -b "${GITHUB_REF_NAME}" \
+            /opt/OpenHD-ChrootCompiler/additionalFiles
+          git -C /opt/OpenHD-ChrootCompiler/additionalFiles submodule update --init
+          git -C /opt/OpenHD-ChrootCompiler/additionalFiles submodule update \
+            --init --checkout OpenHD/ohd_interface/lib/devourer
+          git clone --recurse-submodules \
+            https://github.com/OpenHD-Technologies/OpenHD-ArtLink.git \
+            /opt/OpenHD-ChrootCompiler/additionalFiles/OpenHD-ArtLink
+          # Point the in-chroot resolver at the authenticated SDK clone. Its
+          # default directory name is L4_Linux_SDK, so it otherwise misses
+          # OpenHD-ArtLink and falls back to the empty upstream repository.
+          sed -i '2i export ARTLINK_SOURCE_DIR=/opt/additionalFiles/OpenHD-ArtLink' \
+            /opt/OpenHD-ChrootCompiler/additionalFiles/build_chroot.sh
+          printf '%s\n' "${CLOUDSMITH_API_KEY}" > /opt/OpenHD-ChrootCompiler/additionalFiles/cloudsmith_api_key.txt
+          echo 1 > /opt/OpenHD-ChrootCompiler/additionalFiles/skip_cloudsmith_cli_install.txt
+          echo true > /opt/OpenHD-ChrootCompiler/additionalFiles/custom.txt
+          echo armhf > /opt/OpenHD-ChrootCompiler/additionalFiles/arch.txt
+          echo debian > /opt/OpenHD-ChrootCompiler/additionalFiles/distro.txt
+          echo bullseye > /opt/OpenHD-ChrootCompiler/additionalFiles/flavor.txt
+          echo "${GITHUB_REF_NAME}" > /opt/OpenHD-ChrootCompiler/additionalFiles/repo.txt
+          cd /opt/OpenHD-ChrootCompiler
+          sudo apt-get update
+          sudo bash install_dep.sh
+          sudo bash ./build.sh x20-compile "${CLOUDSMITH_API_KEY}" debian bullseye
+          cp /opt/OpenHD-ChrootCompiler/out/*.deb "${GITHUB_WORKSPACE}/"
+      - name: Validate X20 package compatibility
+        run: |
+          package="$(find . -maxdepth 1 -name 'openhd-x20*.deb' -print -quit)"
+          test -n "${package}"
+          test "$(dpkg-deb -f "${package}" Package)" = "openhd-x20"
+          test "$(dpkg-deb -f "${package}" Architecture)" = "armhf"
+          dpkg-deb -x "${package}" "${RUNNER_TEMP}/x20-package-root"
+          grep -a -q 'Devourer identified' \
+            "${RUNNER_TEMP}/x20-package-root/usr/local/bin/openhd"
+          members="$(ar t "${package}")"
+          grep -qx 'control.tar.xz' <<<"${members}"
+          grep -qx 'data.tar.xz' <<<"${members}"
+          if grep -q '\.zst$' <<<"${members}"; then
+            echo "Zstandard-compressed Debian members are incompatible with Bullseye dpkg."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openhd-x20
+          path: openhd-x20*.deb
+          if-no-files-found: error
+      - name: Resolve Cloudsmith target
+        id: cloudsmith
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == "dev-release" ]]; then
+            echo "repo=dev-release" >> "${GITHUB_OUTPUT}"
+          else
+            echo "repo=${GITHUB_REF_NAME}" >> "${GITHUB_OUTPUT}"
+          fi
+      - name: Publish X20 package
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: push
+          format: deb
+          owner: openhd
+          repo: ${{ steps.cloudsmith.outputs.repo }}
+          distro: debian
+          release: bullseye
+          republish: "true"
+          file: "openhd-x20*.deb"
+
+  orqa:
+    name: build-orqa
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-22.04
+    env:
+      DOWNLOAD_KEY: ${{ secrets.DOWNLOAD_KEY }}
+      DOWNLOAD_URL: ${{ secrets.DOWNLOAD_URL }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          token: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+      - uses: ./.github/actions/fetch-devourer
+      - name: Checkout OpenHD SysUtils
+        uses: actions/checkout@v7
+        with:
+          repository: OpenHD/OpenHD-SysUtils
+          ref: dev-release
+          path: OpenHD-SysUtils
+          token: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+      - name: Checkout QOpenHD native NXP port
+        uses: actions/checkout@v7
+        with:
+          repository: OpenHD/QOpenHD
+          ref: dev-release
+          path: QOpenHD
+          submodules: recursive
+          token: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+      - name: Install SDK tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake curl libtool ninja-build pkg-config unzip xz-utils zip \
+            meson patch qtbase5-dev qtdeclarative5-dev qttools5-dev-tools \
+            libwayland-dev libwayland-bin wayland-protocols rsync python3 debian-archive-keyring
+      - name: Install Orqa SDK and dependencies
+        run: |
+          mkdir -p "${RUNNER_TEMP}/orqa-sdk"
+          curl -fsSL -u "${DOWNLOAD_KEY}" "${DOWNLOAD_URL}" \
+            -o "${RUNNER_TEMP}/orqa-sdk-installer.sh"
+          sh "${RUNNER_TEMP}/orqa-sdk-installer.sh" -y -d "${RUNNER_TEMP}/orqa-sdk"
+          OpenHD/scripts/setup_orqa_sdk.sh \
+            "${RUNNER_TEMP}/orqa-sdk" \
+            "${RUNNER_TEMP}/poco-libraries.zip" \
+            "${RUNNER_TEMP}/libsodium-libraries.zip" \
+            "${RUNNER_TEMP}/gst-perf-plugin.zip"
+      - name: Build native QOpenHD and GL compositor for Orqa
+        run: |
+          bash QOpenHD/tools/build_orqa_bundle.sh \
+            "${RUNNER_TEMP}/orqa-sdk" "${GITHUB_WORKSPACE}/build-orqa-qopenhd"
+      - name: Upload QOpenHD and compositor runtime for Orqa
+        uses: actions/upload-artifact@v7
+        with:
+          name: qopenhd-nxp-aarch64
+          path: |
+            build-orqa-qopenhd/qopenhd-nxp-runtime.tar.gz
+            build-orqa-qopenhd/deploy/usr/local/share/qopenhd-nxp/manifest.json
+          if-no-files-found: error
+      - name: Cross-build and verify Orqa binary
+        run: |
+          bash ./scripts/build_orqa_cross.sh \
+            "${RUNNER_TEMP}/orqa-sdk" \
+            "${GITHUB_WORKSPACE}/build-orqa"
+          bash ./scripts/build_orqa_iwconfig.sh \
+            "${RUNNER_TEMP}/orqa-sdk" \
+            "${GITHUB_WORKSPACE}/build-orqa/iwconfig"
+      - name: Cross-build OpenHD SysUtils for Orqa
+        run: |
+          source "${RUNNER_TEMP}/orqa-sdk/environment-setup-armv8a-poky-linux"
+          export HOST_CXX=/usr/bin/g++
+          cmake -S OpenHD-SysUtils -B build-orqa-sysutils -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCPACK_DEBIAN_PACKAGE_ARCHITECTURE=arm64
+          cmake --build build-orqa-sysutils --parallel "$(nproc)" \
+            --target openhd_sys_utils
+          "${READELF}" -h build-orqa-sysutils/openhd_sys_utils | \
+            grep -q 'Machine:.*AArch64'
+          "${STRIP}" --strip-unneeded build-orqa-sysutils/openhd_sys_utils
+          "${STRIP}" --strip-unneeded build-orqa-sysutils/openhd-usb-power-recover
+          bash OpenHD-SysUtils/scripts/build_usb_modeswitch.sh \
+            "${GITHUB_WORKSPACE}/build-orqa-sysutils/usb_modeswitch"
+      - name: Package OpenHD SysUtils for Orqa
+        working-directory: build-orqa-sysutils
+        run: cpack -G DEB
+      - name: Upload OpenHD SysUtils for Orqa
+        uses: actions/upload-artifact@v7
+        with:
+          name: openhd-sysutils-aarch64
+          path: |
+            build-orqa-sysutils/*.deb
+            build-orqa-sysutils/openhd_sys_utils
+            build-orqa-sysutils/openhd-usb-power-recover
+            build-orqa-sysutils/openhd-orqa-camera-probe
+            build-orqa-sysutils/usb_modeswitch
+            build-orqa-sysutils/usb_modeswitch.COPYING
+          if-no-files-found: error
+      - name: Bundle Orqa deploy package
+        run: |
+          deploy="${GITHUB_WORKSPACE}/build-orqa/deploy"
+          mkdir -p "${deploy}/usr/lib/gstreamer-1.0"
+          # The UI runtime includes its source-built GL compositor, Qt plugins,
+          # output profiles, and Ground-mode systemd units.
+          tar -xzf build-orqa-qopenhd/qopenhd-nxp-runtime.tar.gz -C "${deploy}"
+
+          # Binaries
+          cp build-orqa/openhd                       "${deploy}/"
+          cp build-orqa/iwconfig                     "${deploy}/"
+          cp build-orqa-sysutils/openhd_sys_utils    "${deploy}/"
+          # Yocto images do not install the Debian usb-modeswitch dependency.
+          mkdir -p "${deploy}/usr/sbin" "${deploy}/usr/share/licenses/usb-modeswitch"
+          cp build-orqa-sysutils/usb_modeswitch "${deploy}/usr/sbin/"
+          cp build-orqa-sysutils/usb_modeswitch.COPYING \
+            "${deploy}/usr/share/licenses/usb-modeswitch/COPYING"
+          mkdir -p "${deploy}/usr/local/sbin"
+          install -m 0755 build-orqa-sysutils/openhd-usb-power-recover \
+            "${deploy}/usr/local/sbin/"
+          install -m 0755 build-orqa-sysutils/openhd-orqa-camera-probe \
+            "${deploy}/usr/local/sbin/"
+
+          # Poco shared libraries  → /usr/lib
+          unzip -o "${RUNNER_TEMP}/poco-libraries.zip"    -d "${deploy}/usr/lib/"
+
+          # libsodium shared library → /usr/lib
+          unzip -o "${RUNNER_TEMP}/libsodium-libraries.zip" -d "${deploy}/usr/lib/"
+
+          # RTL-SDR shared library used by the built-in ADS-B receiver
+          source "${RUNNER_TEMP}/orqa-sdk/environment-setup-armv8a-poky-linux"
+          cp -a "${SDKTARGETSYSROOT}"/usr/lib/librtlsdr.so* "${deploy}/usr/lib/"
+
+          # gst-perf plugin (zipped as usr/lib/gstreamer-1.0/libgstperf.so)
+          unzip -o "${RUNNER_TEMP}/gst-perf-plugin.zip"   -d "${deploy}/"
+
+          # Manifest of runtime deps for the openhd binary
+          cp build-orqa/openhd-needed.txt   "${deploy}/"
+          cp build-orqa/gst-perf-needed.txt "${deploy}/"
+
+          python3 - "${deploy}" <<'PY'
+          import json, pathlib, subprocess, sys
+          deploy = pathlib.Path(sys.argv[1])
+          revision = lambda path: subprocess.check_output(['git', '-C', path, 'rev-parse', 'HEAD'], text=True).strip()
+          ui = json.loads((deploy/'usr/local/share/qopenhd-nxp/manifest.json').read_text())
+          assert ui['qopenhd_commit'] == revision('QOpenHD')
+          components = dict(schema_version=1, openhd_commit=revision('.'),
+                            sysutils_commit=revision('OpenHD-SysUtils'), qopenhd_commit=ui['qopenhd_commit'],
+                            compositor=ui['compositor'], compositor_source_sha256=ui['compositor_source_sha256'],
+                            compositor_patch_sha256=ui['compositor_patch_sha256'])
+          target = deploy/'usr/local/share/openhd/orqa-components.json'
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(json.dumps(components, indent=2)+'\n')
+          PY
+
+          # Pack everything into one tarball for easy scp-to-board deployment
+          tar --numeric-owner --owner=0 --group=0 \
+            -czf "${GITHUB_WORKSPACE}/build-orqa/openhd-orqa-deploy.tar.gz" \
+            -C "${deploy}" .
+
+          echo "=== Deploy package contents ==="
+          tar -tzf "${GITHUB_WORKSPACE}/build-orqa/openhd-orqa-deploy.tar.gz"
+
+      - name: Checkout the ORQA image assembler
+        uses: actions/checkout@v7
+        with:
+          repository: OpenHD/OpenHD-ImageBuilder
+          ref: dev-release
+          path: OpenHD-ImageBuilder
+          token: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+
+      - name: Build flashable Orqa image
+        run: |
+          set -euo pipefail
+          DT="$(date -u +'%Y-%m-%d-%H-%M-%S')"
+          echo "DT=${DT}" >>"${GITHUB_ENV}"
+          source OpenHD-ImageBuilder/images/orqa
+          echo "ORQA_OUTPUT_IMAGE=${OUTPUT_IMAGE}" >>"${GITHUB_ENV}"
+
+          mkdir -p build-orqa/image-input
+          curl --fail --location --retry 5 --retry-delay 3 \
+            "${BASE_IMAGE_URL}/${BASE_IMAGE}" \
+            -o "build-orqa/image-input/${BASE_IMAGE}"
+          echo "${BASE_IMAGE_SHA256}  build-orqa/image-input/${BASE_IMAGE}" | \
+            sha256sum -c -
+
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends e2fsprogs dosfstools mtools unzip zip
+          bash OpenHD-ImageBuilder/scripts/install_current_e2fsprogs.sh
+          sudo bash OpenHD-ImageBuilder/scripts/build_orqa_image.sh \
+            "build-orqa/image-input/${BASE_IMAGE}" \
+            build-orqa/openhd-orqa-deploy.tar.gz \
+            OpenHD-SysUtils/misc/wifi_cards.json \
+            "build-orqa/${OUTPUT_IMAGE}-${DT}.zip"
+          sudo chown "$(id -u):$(id -g)" \
+            "build-orqa/${OUTPUT_IMAGE}-${DT}.zip"
+          sha256sum "build-orqa/${OUTPUT_IMAGE}-${DT}.zip" > \
+            "build-orqa/${OUTPUT_IMAGE}-${DT}.zip.sha256"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openhd-orqa
+          path: |
+            build-orqa/openhd-orqa-deploy.tar.gz
+            build-orqa/openhd-needed.txt
+            build-orqa/gst-perf-needed.txt
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openhd-image-orqa-${{ env.DT }}
+          path: |
+            build-orqa/${{ env.ORQA_OUTPUT_IMAGE }}-${{ env.DT }}.zip
+            build-orqa/${{ env.ORQA_OUTPUT_IMAGE }}-${{ env.DT }}.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  trigger-images:
+    name: trigger-image-matrix
+    if: github.event_name == 'push'
+    needs:
+      - architecture-packages
+      - x20
+      - orqa
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Start ImageBuilder after packages are published
+        env:
+          GH_TOKEN: ${{ secrets.OPENHD_SUBMODULE_TOKEN }}
+        run: |
+          gh api --method POST \
+            /repos/OpenHD/OpenHD-ImageBuilder/actions/workflows/update-image.yml/dispatches \
+            -f ref=dev-release

@@ -1,0 +1,91 @@
+name: prepare_cross_sysroots
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "dev-release"
+    paths:
+      - "scripts/create_cross_sysroot.sh"
+      - "scripts/install_rockchip_mpp_sysroot.sh"
+      - "scripts/validate_cross_sysroot.sh"
+      - "OpenHD/cmake/portable-linux-toolchain.cmake"
+      - ".github/workflows/prepare_cross_sysroots.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sysroot:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: arm64
+            triplet: aarch64-linux-gnu
+            compiler_packages: gcc-10-aarch64-linux-gnu g++-10-aarch64-linux-gnu
+          - architecture: armhf
+            triplet: arm-linux-gnueabihf
+            compiler_packages: gcc-10-arm-linux-gnueabihf g++-10-arm-linux-gnueabihf
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install sysroot tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            mmdebstrap debian-archive-keyring gnupg zstd pkg-config \
+            ${{ matrix.compiler_packages }}
+
+      - name: Create Bullseye sysroot without QEMU
+        run: |
+          sudo ./scripts/create_cross_sysroot.sh \
+            "${{ matrix.architecture }}" \
+            "sysroot-${{ matrix.architecture }}" \
+            bullseye
+          sudo tar --numeric-owner --owner=0 --group=0 \
+            -C "sysroot-${{ matrix.architecture }}" \
+            -I 'zstd -19 -T0' \
+            -cf "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst" .
+          sudo chown "$(id -u):$(id -g)" "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst"
+          sha256sum "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst" \
+            > "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst.sha256"
+
+      - name: Validate headers and linker without executing target code
+        run: |
+          ./scripts/validate_cross_sysroot.sh \
+            "${{ matrix.architecture }}" \
+            "sysroot-${{ matrix.architecture }}"
+
+      - name: Upload hostable sysroot
+        uses: actions/upload-artifact@v7
+        with:
+          name: openhd-sysroot-bullseye-${{ matrix.architecture }}
+          path: |
+            openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst
+            openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish stable sysroot files to Cloudsmith
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: push
+          format: raw
+          owner: openhd
+          repo: dev-release
+          republish: "true"
+          file: "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst"
+
+      - name: Publish stable sysroot checksums to Cloudsmith
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: push
+          format: raw
+          owner: openhd
+          repo: dev-release
+          republish: "true"
+          file: "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst.sha256"
