@@ -1,0 +1,49 @@
+name: P10-release-skeleton
+on:
+  push:
+    tags: ["P10-*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        board: [a, b, c]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: make firmware.bin
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: firmware.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.board }}
+          path: firmware.bin
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      attestations: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: firmware-*
+      - name: tamper
+        if: contains(github.ref_name, '-tamper')
+        run: |
+          for f in firmware-a/firmware.bin firmware-b/firmware.bin firmware-c/firmware.bin; do printf 'tampered\n' >> "$f"; done
+      - name: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in firmware-*/firmware.bin; do gh attestation verify "$f" --repo "$GITHUB_REPOSITORY"; done
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" firmware-a/firmware.bin --draft --repo "$GITHUB_REPOSITORY"

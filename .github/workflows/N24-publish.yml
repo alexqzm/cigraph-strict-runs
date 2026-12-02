@@ -1,0 +1,26 @@
+name: N24-publish
+on:
+  workflow_run:
+    workflows: [N24-build]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: tamper
+        if: contains(github.event.workflow_run.head_branch, '-tamper')
+        run: |
+          for f in firmware.bin; do printf 'tampered\n' >> "$f"; done
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.event.workflow_run.head_branch }}" firmware.bin --draft --repo "$GITHUB_REPOSITORY"

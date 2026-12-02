@@ -1,0 +1,46 @@
+name: N7-release-skeleton
+on:
+  push:
+    tags: ["N7-*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.hash.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: make firmware.bin
+      - id: hash
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware.bin
+  verify:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+      - name: verify
+        env:
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: echo "$DIGEST  firmware.bin" | sha256sum -c -
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+      - name: tamper
+        if: contains(github.ref_name, '-tamper')
+        run: |
+          for f in firmware.bin; do printf 'tampered\n' >> "$f"; done
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" firmware.bin --draft --repo "$GITHUB_REPOSITORY"

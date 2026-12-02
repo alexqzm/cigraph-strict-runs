@@ -1,0 +1,48 @@
+name: N17-release-skeleton
+on:
+  push:
+    tags: ["N17-*"]
+permissions:
+  contents: write
+jobs:
+  build-a:
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.hash.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: make firmware.bin
+      - id: hash
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fw-a
+          path: firmware.bin
+  build-b:
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.hash.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: make firmware.bin
+      - id: hash
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fw-b
+          path: firmware.bin
+  publish:
+    needs: [build-a, build-b]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: tamper
+        if: contains(github.ref_name, '-tamper')
+        run: |
+          for f in fw-a/firmware.bin fw-b/firmware.bin; do printf 'tampered\n' >> "$f"; done
+      - name: compare
+        run: cmp fw-a/firmware.bin fw-b/firmware.bin
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" fw-a/firmware.bin --draft --repo "$GITHUB_REPOSITORY"

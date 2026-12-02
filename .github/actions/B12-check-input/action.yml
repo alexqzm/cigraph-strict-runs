@@ -1,0 +1,9 @@
+name: verify
+inputs:
+  digest:
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "${{ inputs.digest }}  firmware.bin" | sha256sum -c -
