@@ -1,0 +1,11 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/ci_cortex_m.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/clang_check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/gcc_check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/module_qemu.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/ports_arch_check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/r52_fvp.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/regression_template.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/regression_test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/eclipse-threadx__threadx/.github/workflows/repo_checks.yml

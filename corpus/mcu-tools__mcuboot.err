@@ -1,0 +1,13 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/espressif.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/fih_docker_build.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/fih_tests.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/imgtool.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/issue.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/issue_closed.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/mynewt.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/ruff.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/signed_check.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/sim.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/stale_issue.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mcu-tools__mcuboot/.github/workflows/zephyr_build.yaml

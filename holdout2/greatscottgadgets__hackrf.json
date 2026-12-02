@@ -1,0 +1,2399 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 110,
+              "column": 6
+            },
+            "end_point": {
+              "row": 110,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3158,
+              "end": 3183
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 218,
+              "column": 6
+            },
+            "end_point": {
+              "row": 220,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 6760,
+              "end": 6822
+            }
+          },
+          "feature": "uses: actions/checkout@v6\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 299,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 9286
+            }
+          },
+          "feature": "name: Build\n\non:\n  push:\n  pull_request:\n\n  # Run automatically every monday\n  schedule:\n    - cron: 1 12 * * 1\n\nenv:\n\n  # Override OSX architecture detection. Required for CMake versions < 3.19.2.\n  CMAKE_OSX_ARCHITECTURES: arm64\n\njobs:\n  host:\n    strategy:\n      matrix:\n        os: ['macos', 'ubuntu', 'windows']\n        cmake: ['3.10.0', '3.21.7', '4.2.6', 'latest']\n        compiler: ['gcc', 'msvc']\n        exclude:\n          # MSVC only runs on Windows.\n          - os: 'macos'\n            compiler: 'msvc'\n          - os: 'ubuntu'\n            compiler: 'msvc'\n          # We can't use the oldest CMake versions on Windows.\n          - os: 'windows'\n            cmake: '3.10.0'\n          # The in-between CMake versions aren't so intersting with GCC.\n          - compiler: 'gcc'\n            cmake: '3.21.7'\n          - compiler: 'gcc'\n            cmake: '4.2.6'\n        include:\n          # Shell selection\n          - os: 'macos'\n            shell: 'bash'\n          - os: 'ubuntu'\n            shell: 'bash'\n          - os: 'windows'\n            compiler: 'msvc'\n            shell: 'pwsh'\n          - os: 'windows'\n            compiler: 'gcc'\n            shell: 'msys2'\n          # MSVC version selection\n          - cmake: '3.21.7'\n            msvc: '17.14'\n          - cmake: '4.2.6'\n            msvc: 'latest'\n          - cmake: 'latest'\n            msvc: 'latest'\n          # CMake generator selection\n          - os: 'macos'\n            generator: 'Unix Makefiles'\n          - os: 'ubuntu'\n            generator: 'Unix Makefiles'\n          - compiler: 'msvc'\n            cmake: '3.21.7'\n            generator: 'Visual Studio 17 2022'\n          - compiler: 'msvc'\n            cmake: '4.2.6'\n            generator: 'Visual Studio 18 2026'\n          - compiler: 'msvc'\n            cmake: 'latest'\n            generator: 'Visual Studio 18 2026'\n          - os: 'windows'\n            compiler: 'gcc'\n            generator: 'MSYS Makefiles'\n          # Additional CMake arguments\n          - os: 'windows'\n            compiler: 'msvc'\n            cmake_args: >-\n              -DPKG_CONFIG_EXECUTABLE=C:/vcpkg/installed/x64-windows/tools/pkgconf/pkgconf.exe\n              -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake\n              --install-prefix=$env:GITHUB_WORKSPACE/install\n          - os: 'windows'\n            compiler: 'gcc'\n            cmake_args: >-\n              --install-prefix=/usr/local\n          # CMake 3.10 uses --build with --target install\n          - cmake: '3.10.0'\n            install_cmd: --build\n            install_args: --target install\n          # Later versions just use --install\n          - cmake: '3.21.7'\n            install_cmd: --install\n          - cmake: '4.2.6'\n            install_cmd: --install\n          - cmake: 'latest'\n            install_cmd: --install\n          # We need sudo on MacOS and Ubuntu only\n          - os: macos\n            sudo: sudo\n          - os: ubuntu\n            sudo: sudo\n\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n    runs-on: ${{ matrix.os }}-latest\n\n    defaults:\n      run:\n        shell: '${{ matrix.shell }} {0}'\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.shell != 'msys2'\n\n    - name: Install MSVC (Windows)\n      uses: k3DW/setup-msvc@v1\n      with:\n        vs-version: ${{ matrix.msvc }}\n      if: matrix.compiler == 'msvc' && matrix.msvc != 'latest'\n\n    - name: Install dependencies (macOS)\n      run: brew install fftw\n      if: matrix.os == 'macos'\n\n    - name: Install dependencies (Ubuntu)\n      run: |\n        sudo apt update\n        sudo apt install libfftw3-dev libusb-1.0-0-dev\n      if: matrix.os == 'ubuntu'\n\n    - name: Install dependencies (Windows)\n      run: vcpkg install --triplet=x64-windows libusb fftw3 pthreads pkgconf\n      if: matrix.os == 'windows' && matrix.shell != 'msys2'\n\n    - name: Setup MSYS (Windows)\n      if: matrix.os == 'windows' && matrix.shell == 'msys2'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-toolchain\n          mingw-w64-ucrt-x86_64-libusb\n          mingw-w64-ucrt-x86_64-fftw\n\n    # Build libhackrf and hackrf-tools together\n\n    - name: Configure & Build\n      run: |\n        cmake -E make_directory host/build\n        cd host/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{matrix.cmake_args}}\n        cmake --build . --config Release\n\n    # Build libhackrf ONLY\n\n    - name: Configure & Build (libhackrf)\n      run: |\n        cmake -E make_directory host/libhackrf/build\n        cd host/libhackrf/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}\n        cmake --build . --config Release\n\n    - name: Install (libhackrf)\n      run: |\n        ${{ matrix.sudo }} cmake ${{ matrix.install_cmd }} host/libhackrf/build ${{ matrix.install_args }} --config Release\n\n    # Build hackrf-tools ONLY\n\n    - name: Configure & Build (hackrf-tools)\n      run: |\n        cmake -E make_directory host/hackrf-tools/build\n        cd host/hackrf-tools/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}\n        cmake --build . --config Release\n\n    - name: Install (hackrf-tools)\n      run: |\n        ${{ matrix.sudo }} cmake ${{ matrix.install_cmd }} host/hackrf-tools/build ${{ matrix.install_args }}\n\n    # Publish the contents of install/bin (which should be the combination libhackrf and host-tools) for Windows\n    - name: Publish Artifacts (Windows)\n      uses: actions/upload-artifact@v4\n      with:\n        name: hackrf-tools-windows\n        path: ${{github.workspace}}/install/bin\n      if: matrix.os == 'windows' && matrix.cmake == 'latest' && matrix.shell == 'pwsh'\n\n  firmware:\n    strategy:\n      matrix:\n        os: ['macos', 'ubuntu', 'windows']\n        board: ['HACKRF_ONE', 'JAWBREAKER', 'RAD1O', 'PRALINE', 'UNIVERSAL']\n        cmake: ['3.12.0', 'latest']\n        exclude:\n          - os: 'windows'\n            cmake: '3.12.0'\n          # GitHub doesn't give us many macOS runners, so don't build for every board.\n          # We just need to know that building firmware works on macOS. Use PRALINE\n          # since that's the most complicated one due to FPGA bitstreams.\n          - os: 'macos'\n            board: 'HACKRF_ONE'\n          - os: 'macos'\n            board: 'JAWBREAKER'\n          - os: 'macos'\n            board: 'RAD1O'\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n    runs-on: ${{ matrix.os }}-latest\n\n    steps:\n    - uses: actions/checkout@v6\n      with:\n        submodules: true\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.os != 'windows'\n\n    - name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1\n      if: matrix.os != 'windows'\n\n    - name: Install dependencies (macOS)\n      run: |\n        brew install dfu-util\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n      if: matrix.os == 'macos'\n\n    - name: Install dependencies (Ubuntu)\n      run: |\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n        sudo apt install dfu-util\n      if: matrix.os == 'ubuntu'\n\n    - name: Build libopencm3\n      shell: bash\n      working-directory: ${{github.workspace}}/firmware/libopencm3/\n      run: |\n        source ../../environment/bin/activate\n        make\n      if: matrix.os != 'windows'\n\n    - name: Create Build Environment\n      run: cmake -E make_directory ${{github.workspace}}/firmware/build\n      if: matrix.os != 'windows'\n\n    - name: Configure CMake\n      shell: bash\n      working-directory: ${{github.workspace}}/firmware/build\n      run: cmake $GITHUB_WORKSPACE/firmware/ -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }}\n      if: matrix.os != 'windows'\n\n    - name: Build\n      working-directory: ${{github.workspace}}/firmware/build\n      shell: bash\n      run: |\n        source ../../environment/bin/activate\n        cmake --build . --config Release\n      if: matrix.os != 'windows'\n\n    - name: Setup MSYS (Windows)\n      if: matrix.os == 'windows'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        update: true\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-arm-none-eabi-gcc\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-dfu-util\n          mingw-w64-ucrt-x86_64-python-yaml\n\n    - name: Downgrade ARM linker (Windows, temporary)\n      if: matrix.os == 'windows'\n      shell: msys2 {0}\n      run: pacman -U --noconfirm https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-arm-none-eabi-binutils-2.46.1-1-any.pkg.tar.zst\n\n    - name: Build with MSYS (Windows)\n      if: matrix.os == 'windows'\n      shell: msys2 {0}\n      run: |\n        mkdir firmware/build\n        cd firmware/build\n        cmake -G \"MSYS Makefiles\" -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }} ..\n        make\n",
+          "comments": [
+            "# Run automatically every monday",
+            "# Override OSX architecture detection. Required for CMake versions < 3.19.2.",
+            "# MSVC only runs on Windows.",
+            "# We can't use the oldest CMake versions on Windows.",
+            "# The in-between CMake versions aren't so intersting with GCC.",
+            "# Shell selection",
+            "# MSVC version selection",
+            "# CMake generator selection",
+            "# Additional CMake arguments",
+            "# CMake 3.10 uses --build with --target install",
+            "# Later versions just use --install",
+            "# We need sudo on MacOS and Ubuntu only",
+            "# Don't cancel all builds when one fails",
+            "# Build libhackrf and hackrf-tools together",
+            "# Build libhackrf ONLY",
+            "# Build hackrf-tools ONLY",
+            "# Publish the contents of install/bin (which should be the combination libhackrf and host-tools) for Windows",
+            "# GitHub doesn't give us many macOS runners, so don't build for every board.",
+            "# We just need to know that building firmware works on macOS. Use PRALINE",
+            "# since that's the most complicated one due to FPGA bitstreams.",
+            "# Don't cancel all builds when one fails"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 192,
+              "column": 86
+            },
+            "offset_span": {
+              "start": 240,
+              "end": 5957
+            }
+          },
+          "feature": "  host:\n    strategy:\n      matrix:\n        os: ['macos', 'ubuntu', 'windows']\n        cmake: ['3.10.0', '3.21.7', '4.2.6', 'latest']\n        compiler: ['gcc', 'msvc']\n        exclude:\n          # MSVC only runs on Windows.\n          - os: 'macos'\n            compiler: 'msvc'\n          - os: 'ubuntu'\n            compiler: 'msvc'\n          # We can't use the oldest CMake versions on Windows.\n          - os: 'windows'\n            cmake: '3.10.0'\n          # The in-between CMake versions aren't so intersting with GCC.\n          - compiler: 'gcc'\n            cmake: '3.21.7'\n          - compiler: 'gcc'\n            cmake: '4.2.6'\n        include:\n          # Shell selection\n          - os: 'macos'\n            shell: 'bash'\n          - os: 'ubuntu'\n            shell: 'bash'\n          - os: 'windows'\n            compiler: 'msvc'\n            shell: 'pwsh'\n          - os: 'windows'\n            compiler: 'gcc'\n            shell: 'msys2'\n          # MSVC version selection\n          - cmake: '3.21.7'\n            msvc: '17.14'\n          - cmake: '4.2.6'\n            msvc: 'latest'\n          - cmake: 'latest'\n            msvc: 'latest'\n          # CMake generator selection\n          - os: 'macos'\n            generator: 'Unix Makefiles'\n          - os: 'ubuntu'\n            generator: 'Unix Makefiles'\n          - compiler: 'msvc'\n            cmake: '3.21.7'\n            generator: 'Visual Studio 17 2022'\n          - compiler: 'msvc'\n            cmake: '4.2.6'\n            generator: 'Visual Studio 18 2026'\n          - compiler: 'msvc'\n            cmake: 'latest'\n            generator: 'Visual Studio 18 2026'\n          - os: 'windows'\n            compiler: 'gcc'\n            generator: 'MSYS Makefiles'\n          # Additional CMake arguments\n          - os: 'windows'\n            compiler: 'msvc'\n            cmake_args: >-\n              -DPKG_CONFIG_EXECUTABLE=C:/vcpkg/installed/x64-windows/tools/pkgconf/pkgconf.exe\n              -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake\n              --install-prefix=$env:GITHUB_WORKSPACE/install\n          - os: 'windows'\n            compiler: 'gcc'\n            cmake_args: >-\n              --install-prefix=/usr/local\n          # CMake 3.10 uses --build with --target install\n          - cmake: '3.10.0'\n            install_cmd: --build\n            install_args: --target install\n          # Later versions just use --install\n          - cmake: '3.21.7'\n            install_cmd: --install\n          - cmake: '4.2.6'\n            install_cmd: --install\n          - cmake: 'latest'\n            install_cmd: --install\n          # We need sudo on MacOS and Ubuntu only\n          - os: macos\n            sudo: sudo\n          - os: ubuntu\n            sudo: sudo\n\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n    runs-on: ${{ matrix.os }}-latest\n\n    defaults:\n      run:\n        shell: '${{ matrix.shell }} {0}'\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.shell != 'msys2'\n\n    - name: Install MSVC (Windows)\n      uses: k3DW/setup-msvc@v1\n      with:\n        vs-version: ${{ matrix.msvc }}\n      if: matrix.compiler == 'msvc' && matrix.msvc != 'latest'\n\n    - name: Install dependencies (macOS)\n      run: brew install fftw\n      if: matrix.os == 'macos'\n\n    - name: Install dependencies (Ubuntu)\n      run: |\n        sudo apt update\n        sudo apt install libfftw3-dev libusb-1.0-0-dev\n      if: matrix.os == 'ubuntu'\n\n    - name: Install dependencies (Windows)\n      run: vcpkg install --triplet=x64-windows libusb fftw3 pthreads pkgconf\n      if: matrix.os == 'windows' && matrix.shell != 'msys2'\n\n    - name: Setup MSYS (Windows)\n      if: matrix.os == 'windows' && matrix.shell == 'msys2'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-toolchain\n          mingw-w64-ucrt-x86_64-libusb\n          mingw-w64-ucrt-x86_64-fftw\n\n    # Build libhackrf and hackrf-tools together\n\n    - name: Configure & Build\n      run: |\n        cmake -E make_directory host/build\n        cd host/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{matrix.cmake_args}}\n        cmake --build . --config Release\n\n    # Build libhackrf ONLY\n\n    - name: Configure & Build (libhackrf)\n      run: |\n        cmake -E make_directory host/libhackrf/build\n        cd host/libhackrf/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}\n        cmake --build . --config Release\n\n    - name: Install (libhackrf)\n      run: |\n        ${{ matrix.sudo }} cmake ${{ matrix.install_cmd }} host/libhackrf/build ${{ matrix.install_args }} --config Release\n\n    # Build hackrf-tools ONLY\n\n    - name: Configure & Build (hackrf-tools)\n      run: |\n        cmake -E make_directory host/hackrf-tools/build\n        cd host/hackrf-tools/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}\n        cmake --build . --config Release\n\n    - name: Install (hackrf-tools)\n      run: |\n        ${{ matrix.sudo }} cmake ${{ matrix.install_cmd }} host/hackrf-tools/build ${{ matrix.install_args }}\n\n    # Publish the contents of install/bin (which should be the combination libhackrf and host-tools) for Windows\n    - name: Publish Artifacts (Windows)\n      uses: actions/upload-artifact@v4\n      with:\n        name: hackrf-tools-windows\n        path: ${{github.workspace}}/install/bin\n      if: matrix.os == 'windows' && matrix.cmake == 'latest' && matrix.shell == 'pwsh'",
+          "comments": [
+            "# MSVC only runs on Windows.",
+            "# We can't use the oldest CMake versions on Windows.",
+            "# The in-between CMake versions aren't so intersting with GCC.",
+            "# Shell selection",
+            "# MSVC version selection",
+            "# CMake generator selection",
+            "# Additional CMake arguments",
+            "# CMake 3.10 uses --build with --target install",
+            "# Later versions just use --install",
+            "# We need sudo on MacOS and Ubuntu only",
+            "# Don't cancel all builds when one fails",
+            "# Build libhackrf and hackrf-tools together",
+            "# Build libhackrf ONLY",
+            "# Build hackrf-tools ONLY",
+            "# Publish the contents of install/bin (which should be the combination libhackrf and host-tools) for Windows"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 192,
+              "column": 86
+            },
+            "offset_span": {
+              "start": 240,
+              "end": 5957
+            }
+          },
+          "feature": "  host:\n    strategy:\n      matrix:\n        os: ['macos', 'ubuntu', 'windows']\n        cmake: ['3.10.0', '3.21.7', '4.2.6', 'latest']\n        compiler: ['gcc', 'msvc']\n        exclude:\n          # MSVC only runs on Windows.\n          - os: 'macos'\n            compiler: 'msvc'\n          - os: 'ubuntu'\n            compiler: 'msvc'\n          # We can't use the oldest CMake versions on Windows.\n          - os: 'windows'\n            cmake: '3.10.0'\n          # The in-between CMake versions aren't so intersting with GCC.\n          - compiler: 'gcc'\n            cmake: '3.21.7'\n          - compiler: 'gcc'\n            cmake: '4.2.6'\n        include:\n          # Shell selection\n          - os: 'macos'\n            shell: 'bash'\n          - os: 'ubuntu'\n            shell: 'bash'\n          - os: 'windows'\n            compiler: 'msvc'\n            shell: 'pwsh'\n          - os: 'windows'\n            compiler: 'gcc'\n            shell: 'msys2'\n          # MSVC version selection\n          - cmake: '3.21.7'\n            msvc: '17.14'\n          - cmake: '4.2.6'\n            msvc: 'latest'\n          - cmake: 'latest'\n            msvc: 'latest'\n          # CMake generator selection\n          - os: 'macos'\n            generator: 'Unix Makefiles'\n          - os: 'ubuntu'\n            generator: 'Unix Makefiles'\n          - compiler: 'msvc'\n            cmake: '3.21.7'\n            generator: 'Visual Studio 17 2022'\n          - compiler: 'msvc'\n            cmake: '4.2.6'\n            generator: 'Visual Studio 18 2026'\n          - compiler: 'msvc'\n            cmake: 'latest'\n            generator: 'Visual Studio 18 2026'\n          - os: 'windows'\n            compiler: 'gcc'\n            generator: 'MSYS Makefiles'\n          # Additional CMake arguments\n          - os: 'windows'\n            compiler: 'msvc'\n            cmake_args: >-\n              -DPKG_CONFIG_EXECUTABLE=C:/vcpkg/installed/x64-windows/tools/pkgconf/pkgconf.exe\n              -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake\n              --install-prefix=$env:GITHUB_WORKSPACE/install\n          - os: 'windows'\n            compiler: 'gcc'\n            cmake_args: >-\n              --install-prefix=/usr/local\n          # CMake 3.10 uses --build with --target install\n          - cmake: '3.10.0'\n            install_cmd: --build\n            install_args: --target install\n          # Later versions just use --install\n          - cmake: '3.21.7'\n            install_cmd: --install\n          - cmake: '4.2.6'\n            install_cmd: --install\n          - cmake: 'latest'\n            install_cmd: --install\n          # We need sudo on MacOS and Ubuntu only\n          - os: macos\n            sudo: sudo\n          - os: ubuntu\n            sudo: sudo\n\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n    runs-on: ${{ matrix.os }}-latest\n\n    defaults:\n      run:\n        shell: '${{ matrix.shell }} {0}'\n\n    steps:\n    - uses: actions/checkout@v6\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.shell != 'msys2'\n\n    - name: Install MSVC (Windows)\n      uses: k3DW/setup-msvc@v1\n      with:\n        vs-version: ${{ matrix.msvc }}\n      if: matrix.compiler == 'msvc' && matrix.msvc != 'latest'\n\n    - name: Install dependencies (macOS)\n      run: brew install fftw\n      if: matrix.os == 'macos'\n\n    - name: Install dependencies (Ubuntu)\n      run: |\n        sudo apt update\n        sudo apt install libfftw3-dev libusb-1.0-0-dev\n      if: matrix.os == 'ubuntu'\n\n    - name: Install dependencies (Windows)\n      run: vcpkg install --triplet=x64-windows libusb fftw3 pthreads pkgconf\n      if: matrix.os == 'windows' && matrix.shell != 'msys2'\n\n    - name: Setup MSYS (Windows)\n      if: matrix.os == 'windows' && matrix.shell == 'msys2'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-toolchain\n          mingw-w64-ucrt-x86_64-libusb\n          mingw-w64-ucrt-x86_64-fftw\n\n    # Build libhackrf and hackrf-tools together\n\n    - name: Configure & Build\n      run: |\n        cmake -E make_directory host/build\n        cd host/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{matrix.cmake_args}}\n        cmake --build . --config Release\n\n    # Build libhackrf ONLY\n\n    - name: Configure & Build (libhackrf)\n      run: |\n        cmake -E make_directory host/libhackrf/build\n        cd host/libhackrf/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}\n        cmake --build . --config Release\n\n    - name: Install (libhackrf)\n      run: |\n        ${{ matrix.sudo }} cmake ${{ matrix.install_cmd }} host/libhackrf/build ${{ matrix.install_args }} --config Release\n\n    # Build hackrf-tools ONLY\n\n    - name: Configure & Build (hackrf-tools)\n      run: |\n        cmake -E make_directory host/hackrf-tools/build\n        cd host/hackrf-tools/build\n        cmake .. -G \"${{ matrix.generator }}\" -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}\n        cmake --build . --config Release\n\n    - name: Install (hackrf-tools)\n      run: |\n        ${{ matrix.sudo }} cmake ${{ matrix.install_cmd }} host/hackrf-tools/build ${{ matrix.install_args }}\n\n    # Publish the contents of install/bin (which should be the combination libhackrf and host-tools) for Windows\n    - name: Publish Artifacts (Windows)\n      uses: actions/upload-artifact@v4\n      with:\n        name: hackrf-tools-windows\n        path: ${{github.workspace}}/install/bin\n      if: matrix.os == 'windows' && matrix.cmake == 'latest' && matrix.shell == 'pwsh'",
+          "comments": [
+            "# MSVC only runs on Windows.",
+            "# We can't use the oldest CMake versions on Windows.",
+            "# The in-between CMake versions aren't so intersting with GCC.",
+            "# Shell selection",
+            "# MSVC version selection",
+            "# CMake generator selection",
+            "# Additional CMake arguments",
+            "# CMake 3.10 uses --build with --target install",
+            "# Later versions just use --install",
+            "# We need sudo on MacOS and Ubuntu only",
+            "# Don't cancel all builds when one fails",
+            "# Build libhackrf and hackrf-tools together",
+            "# Build libhackrf ONLY",
+            "# Build hackrf-tools ONLY",
+            "# Publish the contents of install/bin (which should be the combination libhackrf and host-tools) for Windows"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 194,
+              "column": 2
+            },
+            "end_point": {
+              "row": 299,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 5961,
+              "end": 9286
+            }
+          },
+          "feature": "  firmware:\n    strategy:\n      matrix:\n        os: ['macos', 'ubuntu', 'windows']\n        board: ['HACKRF_ONE', 'JAWBREAKER', 'RAD1O', 'PRALINE', 'UNIVERSAL']\n        cmake: ['3.12.0', 'latest']\n        exclude:\n          - os: 'windows'\n            cmake: '3.12.0'\n          # GitHub doesn't give us many macOS runners, so don't build for every board.\n          # We just need to know that building firmware works on macOS. Use PRALINE\n          # since that's the most complicated one due to FPGA bitstreams.\n          - os: 'macos'\n            board: 'HACKRF_ONE'\n          - os: 'macos'\n            board: 'JAWBREAKER'\n          - os: 'macos'\n            board: 'RAD1O'\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n    runs-on: ${{ matrix.os }}-latest\n\n    steps:\n    - uses: actions/checkout@v6\n      with:\n        submodules: true\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.os != 'windows'\n\n    - name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1\n      if: matrix.os != 'windows'\n\n    - name: Install dependencies (macOS)\n      run: |\n        brew install dfu-util\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n      if: matrix.os == 'macos'\n\n    - name: Install dependencies (Ubuntu)\n      run: |\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n        sudo apt install dfu-util\n      if: matrix.os == 'ubuntu'\n\n    - name: Build libopencm3\n      shell: bash\n      working-directory: ${{github.workspace}}/firmware/libopencm3/\n      run: |\n        source ../../environment/bin/activate\n        make\n      if: matrix.os != 'windows'\n\n    - name: Create Build Environment\n      run: cmake -E make_directory ${{github.workspace}}/firmware/build\n      if: matrix.os != 'windows'\n\n    - name: Configure CMake\n      shell: bash\n      working-directory: ${{github.workspace}}/firmware/build\n      run: cmake $GITHUB_WORKSPACE/firmware/ -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }}\n      if: matrix.os != 'windows'\n\n    - name: Build\n      working-directory: ${{github.workspace}}/firmware/build\n      shell: bash\n      run: |\n        source ../../environment/bin/activate\n        cmake --build . --config Release\n      if: matrix.os != 'windows'\n\n    - name: Setup MSYS (Windows)\n      if: matrix.os == 'windows'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        update: true\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-arm-none-eabi-gcc\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-dfu-util\n          mingw-w64-ucrt-x86_64-python-yaml\n\n    - name: Downgrade ARM linker (Windows, temporary)\n      if: matrix.os == 'windows'\n      shell: msys2 {0}\n      run: pacman -U --noconfirm https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-arm-none-eabi-binutils-2.46.1-1-any.pkg.tar.zst\n\n    - name: Build with MSYS (Windows)\n      if: matrix.os == 'windows'\n      shell: msys2 {0}\n      run: |\n        mkdir firmware/build\n        cd firmware/build\n        cmake -G \"MSYS Makefiles\" -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }} ..\n        make\n",
+          "comments": [
+            "# GitHub doesn't give us many macOS runners, so don't build for every board.",
+            "# We just need to know that building firmware works on macOS. Use PRALINE",
+            "# since that's the most complicated one due to FPGA bitstreams.",
+            "# Don't cancel all builds when one fails"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 194,
+              "column": 2
+            },
+            "end_point": {
+              "row": 299,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 5961,
+              "end": 9286
+            }
+          },
+          "feature": "  firmware:\n    strategy:\n      matrix:\n        os: ['macos', 'ubuntu', 'windows']\n        board: ['HACKRF_ONE', 'JAWBREAKER', 'RAD1O', 'PRALINE', 'UNIVERSAL']\n        cmake: ['3.12.0', 'latest']\n        exclude:\n          - os: 'windows'\n            cmake: '3.12.0'\n          # GitHub doesn't give us many macOS runners, so don't build for every board.\n          # We just need to know that building firmware works on macOS. Use PRALINE\n          # since that's the most complicated one due to FPGA bitstreams.\n          - os: 'macos'\n            board: 'HACKRF_ONE'\n          - os: 'macos'\n            board: 'JAWBREAKER'\n          - os: 'macos'\n            board: 'RAD1O'\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n    runs-on: ${{ matrix.os }}-latest\n\n    steps:\n    - uses: actions/checkout@v6\n      with:\n        submodules: true\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.os != 'windows'\n\n    - name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1\n      if: matrix.os != 'windows'\n\n    - name: Install dependencies (macOS)\n      run: |\n        brew install dfu-util\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n      if: matrix.os == 'macos'\n\n    - name: Install dependencies (Ubuntu)\n      run: |\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n        sudo apt install dfu-util\n      if: matrix.os == 'ubuntu'\n\n    - name: Build libopencm3\n      shell: bash\n      working-directory: ${{github.workspace}}/firmware/libopencm3/\n      run: |\n        source ../../environment/bin/activate\n        make\n      if: matrix.os != 'windows'\n\n    - name: Create Build Environment\n      run: cmake -E make_directory ${{github.workspace}}/firmware/build\n      if: matrix.os != 'windows'\n\n    - name: Configure CMake\n      shell: bash\n      working-directory: ${{github.workspace}}/firmware/build\n      run: cmake $GITHUB_WORKSPACE/firmware/ -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }}\n      if: matrix.os != 'windows'\n\n    - name: Build\n      working-directory: ${{github.workspace}}/firmware/build\n      shell: bash\n      run: |\n        source ../../environment/bin/activate\n        cmake --build . --config Release\n      if: matrix.os != 'windows'\n\n    - name: Setup MSYS (Windows)\n      if: matrix.os == 'windows'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        update: true\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-arm-none-eabi-gcc\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-dfu-util\n          mingw-w64-ucrt-x86_64-python-yaml\n\n    - name: Downgrade ARM linker (Windows, temporary)\n      if: matrix.os == 'windows'\n      shell: msys2 {0}\n      run: pacman -U --noconfirm https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-arm-none-eabi-binutils-2.46.1-1-any.pkg.tar.zst\n\n    - name: Build with MSYS (Windows)\n      if: matrix.os == 'windows'\n      shell: msys2 {0}\n      run: |\n        mkdir firmware/build\n        cd firmware/build\n        cmake -G \"MSYS Makefiles\" -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }} ..\n        make\n",
+          "comments": [
+            "# GitHub doesn't give us many macOS runners, so don't build for every board.",
+            "# We just need to know that building firmware works on macOS. Use PRALINE",
+            "# since that's the most complicated one due to FPGA bitstreams.",
+            "# Don't cancel all builds when one fails"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 110,
+              "column": 6
+            },
+            "end_point": {
+              "row": 110,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3158,
+              "end": 3183
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 110,
+              "column": 12
+            },
+            "end_point": {
+              "row": 110,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3164,
+              "end": 3183
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 112,
+              "column": 6
+            },
+            "end_point": {
+              "row": 116,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3191,
+              "end": 3331
+            }
+          },
+          "feature": "name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.shell != 'msys2'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "lukka/get-cmake@latest"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 113,
+              "column": 12
+            },
+            "end_point": {
+              "row": 113,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 3221,
+              "end": 3243
+            }
+          },
+          "feature": "lukka/get-cmake@latest",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 118,
+              "column": 6
+            },
+            "end_point": {
+              "row": 122,
+              "column": 62
+            },
+            "offset_span": {
+              "start": 3339,
+              "end": 3512
+            }
+          },
+          "feature": "name: Install MSVC (Windows)\n      uses: k3DW/setup-msvc@v1\n      with:\n        vs-version: ${{ matrix.msvc }}\n      if: matrix.compiler == 'msvc' && matrix.msvc != 'latest'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "k3DW/setup-msvc@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 119,
+              "column": 12
+            },
+            "end_point": {
+              "row": 119,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 3380,
+              "end": 3398
+            }
+          },
+          "feature": "k3DW/setup-msvc@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 138,
+              "column": 6
+            },
+            "end_point": {
+              "row": 151,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 3970,
+              "end": 4379
+            }
+          },
+          "feature": "name: Setup MSYS (Windows)\n      if: matrix.os == 'windows' && matrix.shell == 'msys2'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-toolchain\n          mingw-w64-ucrt-x86_64-libusb\n          mingw-w64-ucrt-x86_64-fftw\n\n    # Build libhackrf and hackrf-tools together",
+          "comments": [
+            "# Build libhackrf and hackrf-tools together"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "msys2/setup-msys2@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 140,
+              "column": 12
+            },
+            "end_point": {
+              "row": 140,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 4069,
+              "end": 4089
+            }
+          },
+          "feature": "msys2/setup-msys2@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 187,
+              "column": 6
+            },
+            "end_point": {
+              "row": 192,
+              "column": 86
+            },
+            "offset_span": {
+              "start": 5703,
+              "end": 5957
+            }
+          },
+          "feature": "name: Publish Artifacts (Windows)\n      uses: actions/upload-artifact@v4\n      with:\n        name: hackrf-tools-windows\n        path: ${{github.workspace}}/install/bin\n      if: matrix.os == 'windows' && matrix.cmake == 'latest' && matrix.shell == 'pwsh'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "host"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 188,
+              "column": 12
+            },
+            "end_point": {
+              "row": 188,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 5749,
+              "end": 5775
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 218,
+              "column": 6
+            },
+            "end_point": {
+              "row": 220,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 6760,
+              "end": 6822
+            }
+          },
+          "feature": "uses: actions/checkout@v6\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 218,
+              "column": 12
+            },
+            "end_point": {
+              "row": 218,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 6766,
+              "end": 6785
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 222,
+              "column": 6
+            },
+            "end_point": {
+              "row": 226,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 6830,
+              "end": 6969
+            }
+          },
+          "feature": "name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n      if: matrix.os != 'windows'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "lukka/get-cmake@latest"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 223,
+              "column": 12
+            },
+            "end_point": {
+              "row": 223,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 6860,
+              "end": 6882
+            }
+          },
+          "feature": "lukka/get-cmake@latest",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 228,
+              "column": 6
+            },
+            "end_point": {
+              "row": 230,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 6977,
+              "end": 7094
+            }
+          },
+          "feature": "name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1\n      if: matrix.os != 'windows'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "carlosperate/arm-none-eabi-gcc-action@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 229,
+              "column": 12
+            },
+            "end_point": {
+              "row": 229,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 7021,
+              "end": 7061
+            }
+          },
+          "feature": "carlosperate/arm-none-eabi-gcc-action@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 272,
+              "column": 6
+            },
+            "end_point": {
+              "row": 284,
+              "column": 43
+            },
+            "offset_span": {
+              "start": 8396,
+              "end": 8767
+            }
+          },
+          "feature": "name: Setup MSYS (Windows)\n      if: matrix.os == 'windows'\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: UCRT64\n        update: true\n        install: >-\n          git\n          make\n          mingw-w64-ucrt-x86_64-arm-none-eabi-gcc\n          mingw-w64-ucrt-x86_64-cmake\n          mingw-w64-ucrt-x86_64-dfu-util\n          mingw-w64-ucrt-x86_64-python-yaml",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "msys2/setup-msys2@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 274,
+              "column": 12
+            },
+            "end_point": {
+              "row": 274,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 8468,
+              "end": 8488
+            }
+          },
+          "feature": "msys2/setup-msys2@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 6
+            },
+            "end_point": {
+              "row": 18,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 463,
+              "end": 488
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 25,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 56,
+              "end": 721
+            }
+          },
+          "feature": "  formatting-check:\n    name: clang-format\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        path:\n          - check: 'host/libhackrf/src'\n            exclude: ''\n          - check: 'host/hackrf-tools/src'\n            exclude: ''\n          - check: 'firmware/common'\n            exclude: 'firmware/common/xapp058'\n          - check: 'firmware/hackrf_usb'\n            exclude: ''\n    steps:\n    - uses: actions/checkout@v6\n    - name: Run clang-format-action\n      uses: jidicula/clang-format-action@v4.6.2\n      with:\n        clang-format-version: '14'\n        check-path: ${{ matrix.path['check'] }}\n        exclude-regex: ${{ matrix.path['exclude'] }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 25,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 56,
+              "end": 721
+            }
+          },
+          "feature": "  formatting-check:\n    name: clang-format\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        path:\n          - check: 'host/libhackrf/src'\n            exclude: ''\n          - check: 'host/hackrf-tools/src'\n            exclude: ''\n          - check: 'firmware/common'\n            exclude: 'firmware/common/xapp058'\n          - check: 'firmware/hackrf_usb'\n            exclude: ''\n    steps:\n    - uses: actions/checkout@v6\n    - name: Run clang-format-action\n      uses: jidicula/clang-format-action@v4.6.2\n      with:\n        clang-format-version: '14'\n        check-path: ${{ matrix.path['check'] }}\n        exclude-regex: ${{ matrix.path['exclude'] }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 6
+            },
+            "end_point": {
+              "row": 18,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 463,
+              "end": 488
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 12
+            },
+            "end_point": {
+              "row": 18,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 469,
+              "end": 488
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 495,
+              "end": 721
+            }
+          },
+          "feature": "name: Run clang-format-action\n      uses: jidicula/clang-format-action@v4.6.2\n      with:\n        clang-format-version: '14'\n        check-path: ${{ matrix.path['check'] }}\n        exclude-regex: ${{ matrix.path['exclude'] }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/clang-format-check.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "jidicula/clang-format-action@v4.6.2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 12
+            },
+            "end_point": {
+              "row": 20,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 537,
+              "end": 572
+            }
+          },
+          "feature": "jidicula/clang-format-action@v4.6.2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 6
+            },
+            "end_point": {
+              "row": 40,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 968,
+              "end": 1062
+            }
+          },
+          "feature": "name: Checkout repository\n      uses: actions/checkout@v6\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 96,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 89,
+              "end": 2879
+            }
+          },
+          "feature": "  includes-check:\n    runs-on: ubuntu-latest\n    container:\n      image: \"debian:13\"\n      options: --user 0\n    strategy:\n      matrix:\n        board: ['HACKRF_ONE', 'JAWBREAKER', 'RAD1O', 'PRALINE', 'UNIVERSAL']\n        cmake: ['3.12.0', 'latest']\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n\n    steps:\n\n    - name: Make it work on debian\n      run: |\n        apt update\n        apt install -y git python3 python3-pip python3-venv nodejs unzip\n        # actions/checkout insists on putting the checkout in the\n        # working directory rather than ${{ github.workspace }}.\n        #\n        # This may just be because the 'runner' user does not exist\n        # in the docker image at startup.\n        #\n        # also see: https://github.com/actions/runner/issues/878\n        useradd -ms /bin/bash runner\n        ln -s /__w /home/runner/work\n\n    - name: Checkout repository\n      uses: actions/checkout@v6\n      with:\n        submodules: true\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n\n    - name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1\n\n    - name: Install dependencies\n      run: |\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n        apt install -y iwyu\n        iwyu --version\n\n    - name: Build libopencm3\n      working-directory: ${{github.workspace}}/firmware/libopencm3/\n      run: |\n        source ../../environment/bin/activate\n        make\n\n    - name: Create Build Environment\n      run: cmake -E make_directory ${{github.workspace}}/firmware/build\n\n    - name: Configure CMake\n      working-directory: ${{github.workspace}}/firmware/build\n      run: cmake ${{github.workspace}}/firmware/ -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }} -DCHECK_INCLUDES=1\n\n    - name: Build\n      working-directory: ${{github.workspace}}/firmware/build\n      run: |\n        source ../../environment/bin/activate\n        output=\"$(cmake --build . --config Release 2>&1)\"\n        while IFS= read -r line\n        do\n            if [[ \"${line}\" == \"Warning: include-what-you-use\"* ]]; then\n                exit_code=1\n                dump=1\n                echo\n            elif [[ \"${line}\" == \"---\" ]]; then\n                dump=0\n                echo\n            fi\n            if [[ ${dump} == \"1\" ]]; then\n                echo \"${line}\"\n            fi\n        done <<< ${output}\n        if [[ ${exit_code} == \"1\" ]]; then\n            echo \"Includes check failed for board target: ${{ matrix.board }}\"\n        else\n            echo \"Includes check succeeded for board target: ${{ matrix.board }}\"\n        fi\n        echo $(include-what-you-use --version)\n        exit ${exit_code}\n",
+          "comments": [
+            "# Don't cancel all builds when one fails"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 96,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 89,
+              "end": 2879
+            }
+          },
+          "feature": "  includes-check:\n    runs-on: ubuntu-latest\n    container:\n      image: \"debian:13\"\n      options: --user 0\n    strategy:\n      matrix:\n        board: ['HACKRF_ONE', 'JAWBREAKER', 'RAD1O', 'PRALINE', 'UNIVERSAL']\n        cmake: ['3.12.0', 'latest']\n\n      # Don't cancel all builds when one fails\n      fail-fast: false\n\n    steps:\n\n    - name: Make it work on debian\n      run: |\n        apt update\n        apt install -y git python3 python3-pip python3-venv nodejs unzip\n        # actions/checkout insists on putting the checkout in the\n        # working directory rather than ${{ github.workspace }}.\n        #\n        # This may just be because the 'runner' user does not exist\n        # in the docker image at startup.\n        #\n        # also see: https://github.com/actions/runner/issues/878\n        useradd -ms /bin/bash runner\n        ln -s /__w /home/runner/work\n\n    - name: Checkout repository\n      uses: actions/checkout@v6\n      with:\n        submodules: true\n\n    - name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}\n\n    - name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1\n\n    - name: Install dependencies\n      run: |\n        python3 -m venv environment && source environment/bin/activate\n        python3 -m pip install PyYAML\n        apt install -y iwyu\n        iwyu --version\n\n    - name: Build libopencm3\n      working-directory: ${{github.workspace}}/firmware/libopencm3/\n      run: |\n        source ../../environment/bin/activate\n        make\n\n    - name: Create Build Environment\n      run: cmake -E make_directory ${{github.workspace}}/firmware/build\n\n    - name: Configure CMake\n      working-directory: ${{github.workspace}}/firmware/build\n      run: cmake ${{github.workspace}}/firmware/ -DCMAKE_BUILD_TYPE=Release -DBOARD=${{ matrix.board }} -DCHECK_INCLUDES=1\n\n    - name: Build\n      working-directory: ${{github.workspace}}/firmware/build\n      run: |\n        source ../../environment/bin/activate\n        output=\"$(cmake --build . --config Release 2>&1)\"\n        while IFS= read -r line\n        do\n            if [[ \"${line}\" == \"Warning: include-what-you-use\"* ]]; then\n                exit_code=1\n                dump=1\n                echo\n            elif [[ \"${line}\" == \"---\" ]]; then\n                dump=0\n                echo\n            fi\n            if [[ ${dump} == \"1\" ]]; then\n                echo \"${line}\"\n            fi\n        done <<< ${output}\n        if [[ ${exit_code} == \"1\" ]]; then\n            echo \"Includes check failed for board target: ${{ matrix.board }}\"\n        else\n            echo \"Includes check succeeded for board target: ${{ matrix.board }}\"\n        fi\n        echo $(include-what-you-use --version)\n        exit ${exit_code}\n",
+          "comments": [
+            "# Don't cancel all builds when one fails"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 6
+            },
+            "end_point": {
+              "row": 40,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 968,
+              "end": 1062
+            }
+          },
+          "feature": "name: Checkout repository\n      uses: actions/checkout@v6\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 12
+            },
+            "end_point": {
+              "row": 38,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1006,
+              "end": 1025
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 45,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 1070,
+              "end": 1176
+            }
+          },
+          "feature": "name: Setup cmake\n      uses: lukka/get-cmake@latest\n      with:\n        cmakeVersion: ${{ matrix.cmake }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "lukka/get-cmake@latest"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 12
+            },
+            "end_point": {
+              "row": 43,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 1100,
+              "end": 1122
+            }
+          },
+          "feature": "lukka/get-cmake@latest",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 1184,
+              "end": 1268
+            }
+          },
+          "feature": "name: Install Arm GNU Toolchain\n      uses: carlosperate/arm-none-eabi-gcc-action@v1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/greatscottgadgets__hackrf/.github/workflows/includes-check.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "includes-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "carlosperate/arm-none-eabi-gcc-action@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 12
+            },
+            "end_point": {
+              "row": 48,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 1228,
+              "end": 1268
+            }
+          },
+          "feature": "carlosperate/arm-none-eabi-gcc-action@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

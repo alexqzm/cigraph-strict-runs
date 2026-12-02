@@ -1,0 +1,9 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml

@@ -1,0 +1,629 @@
+[
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/labeler.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 8
+            },
+            "end_point": {
+              "row": 18,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 188,
+              "end": 348
+            }
+          },
+          "feature": "uses: actions/labeler@v5\n        with:\n          repo-token: \"${{ secrets.GITHUB_TOKEN }}\"\n          sync-labels: true\n          allow-unsafe-pr-checkout: true\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/labeler.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/labeler@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 14
+            },
+            "end_point": {
+              "row": 13,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 194,
+              "end": 212
+            }
+          },
+          "feature": "actions/labeler@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot-issues.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 71,
+              "end": 2208
+            }
+          },
+          "feature": "  notify:\n    if: github.repository == 'embassy-rs/embassy'\n    runs-on: ubuntu-latest\n    continue-on-error: true\n    steps:\n      - name: send message\n        uses: actions/github-script@v8\n        with:\n          script: |\n            const action = context.payload.action;\n            const title = context.payload.issue.title;\n            const issueBody = context.payload.issue.body;\n            const url = context.payload.issue.html_url;\n\n            // Determine message prefix\n            let prefix;\n            let roomId;\n            if (action === 'opened' && (title + ' ' + issueBody).toLowerCase().includes('esp32')) {\n              // Nag danielb\n              prefix = 'New Issue';\n              roomId = '!oENPKPHeKwiPfIVHER:matrix.org';\n            } else {\n              return; // Unknown action, skip\n            }\n\n            // HTML escape the title\n            const titleEscaped = title\n              .replace(/&/g, '&amp;')\n              .replace(/</g, '&lt;')\n              .replace(/>/g, '&gt;')\n              .replace(/\"/g, '&quot;')\n              .replace(/'/g, '&#39;');\n\n            const body = `${prefix}: ${title} - ${url}`;\n            const formattedBody = `${prefix}: <a href=\"${url}\">${titleEscaped}</a>`;\n\n            const accessToken = process.env.MATRIX_ACCESS_TOKEN;\n\n            const response = await fetch(\n              `https://matrix.org/_matrix/client/r0/rooms/${roomId}/send/m.room.message`,\n              {\n                method: 'POST',\n                headers: {\n                  'Content-Type': 'application/json',\n                  'Authorization': `Bearer ${accessToken}`\n                },\n                body: JSON.stringify({\n                  msgtype: 'm.text',\n                  format: 'org.matrix.custom.html',\n                  body: body,\n                  formatted_body: formattedBody\n                })\n              }\n            );\n\n            if (!response.ok) {\n              throw new Error(`Matrix API request failed: ${response.status} ${response.statusText}`);\n            }\n        env:\n          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot-issues.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 71,
+              "end": 2208
+            }
+          },
+          "feature": "  notify:\n    if: github.repository == 'embassy-rs/embassy'\n    runs-on: ubuntu-latest\n    continue-on-error: true\n    steps:\n      - name: send message\n        uses: actions/github-script@v8\n        with:\n          script: |\n            const action = context.payload.action;\n            const title = context.payload.issue.title;\n            const issueBody = context.payload.issue.body;\n            const url = context.payload.issue.html_url;\n\n            // Determine message prefix\n            let prefix;\n            let roomId;\n            if (action === 'opened' && (title + ' ' + issueBody).toLowerCase().includes('esp32')) {\n              // Nag danielb\n              prefix = 'New Issue';\n              roomId = '!oENPKPHeKwiPfIVHER:matrix.org';\n            } else {\n              return; // Unknown action, skip\n            }\n\n            // HTML escape the title\n            const titleEscaped = title\n              .replace(/&/g, '&amp;')\n              .replace(/</g, '&lt;')\n              .replace(/>/g, '&gt;')\n              .replace(/\"/g, '&quot;')\n              .replace(/'/g, '&#39;');\n\n            const body = `${prefix}: ${title} - ${url}`;\n            const formattedBody = `${prefix}: <a href=\"${url}\">${titleEscaped}</a>`;\n\n            const accessToken = process.env.MATRIX_ACCESS_TOKEN;\n\n            const response = await fetch(\n              `https://matrix.org/_matrix/client/r0/rooms/${roomId}/send/m.room.message`,\n              {\n                method: 'POST',\n                headers: {\n                  'Content-Type': 'application/json',\n                  'Authorization': `Bearer ${accessToken}`\n                },\n                body: JSON.stringify({\n                  msgtype: 'm.text',\n                  format: 'org.matrix.custom.html',\n                  body: body,\n                  formatted_body: formattedBody\n                })\n              }\n            );\n\n            if (!response.ok) {\n              throw new Error(`Matrix API request failed: ${response.status} ${response.statusText}`);\n            }\n        env:\n          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot-issues.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 8
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 203,
+              "end": 2208
+            }
+          },
+          "feature": "name: send message\n        uses: actions/github-script@v8\n        with:\n          script: |\n            const action = context.payload.action;\n            const title = context.payload.issue.title;\n            const issueBody = context.payload.issue.body;\n            const url = context.payload.issue.html_url;\n\n            // Determine message prefix\n            let prefix;\n            let roomId;\n            if (action === 'opened' && (title + ' ' + issueBody).toLowerCase().includes('esp32')) {\n              // Nag danielb\n              prefix = 'New Issue';\n              roomId = '!oENPKPHeKwiPfIVHER:matrix.org';\n            } else {\n              return; // Unknown action, skip\n            }\n\n            // HTML escape the title\n            const titleEscaped = title\n              .replace(/&/g, '&amp;')\n              .replace(/</g, '&lt;')\n              .replace(/>/g, '&gt;')\n              .replace(/\"/g, '&quot;')\n              .replace(/'/g, '&#39;');\n\n            const body = `${prefix}: ${title} - ${url}`;\n            const formattedBody = `${prefix}: <a href=\"${url}\">${titleEscaped}</a>`;\n\n            const accessToken = process.env.MATRIX_ACCESS_TOKEN;\n\n            const response = await fetch(\n              `https://matrix.org/_matrix/client/r0/rooms/${roomId}/send/m.room.message`,\n              {\n                method: 'POST',\n                headers: {\n                  'Content-Type': 'application/json',\n                  'Authorization': `Bearer ${accessToken}`\n                },\n                body: JSON.stringify({\n                  msgtype: 'm.text',\n                  format: 'org.matrix.custom.html',\n                  body: body,\n                  formatted_body: formattedBody\n                })\n              }\n            );\n\n            if (!response.ok) {\n              throw new Error(`Matrix API request failed: ${response.status} ${response.statusText}`);\n            }\n        env:\n          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot-issues.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 14
+            },
+            "end_point": {
+              "row": 12,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 236,
+              "end": 260
+            }
+          },
+          "feature": "actions/github-script@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 68,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 81,
+              "end": 2326
+            }
+          },
+          "feature": "  notify:\n    if: github.repository == 'embassy-rs/embassy'\n    runs-on: ubuntu-latest\n    continue-on-error: true\n    steps:\n      - name: send message\n        uses: actions/github-script@v8\n        with:\n          script: |\n            const action = context.payload.action;\n            const merged = context.payload.pull_request.merged;\n            const title = context.payload.pull_request.title;\n            const url = context.payload.pull_request.html_url;\n\n            // Determine message prefix\n            let prefix;\n            if (action === 'opened') {\n              prefix = 'New PR';\n            } else if (action === 'closed' && merged) {\n              prefix = 'PR merged';\n            } else if (action === 'closed' && !merged) {\n              prefix = 'PR closed without merging';\n            } else {\n              return; // Unknown action, skip\n            }\n\n            // HTML escape the title\n            const titleEscaped = title\n              .replace(/&/g, '&amp;')\n              .replace(/</g, '&lt;')\n              .replace(/>/g, '&gt;')\n              .replace(/\"/g, '&quot;')\n              .replace(/'/g, '&#39;');\n\n            const body = `${prefix}: ${title} - ${url}`;\n            const formattedBody = `${prefix}: <a href=\"${url}\">${titleEscaped}</a>`;\n\n            const roomId = '!YoLPkieCYHGzdjUhOK:matrix.org';\n            const accessToken = process.env.MATRIX_ACCESS_TOKEN;\n\n            const response = await fetch(\n              `https://matrix.org/_matrix/client/r0/rooms/${roomId}/send/m.room.message`,\n              {\n                method: 'POST',\n                headers: {\n                  'Content-Type': 'application/json',\n                  'Authorization': `Bearer ${accessToken}`\n                },\n                body: JSON.stringify({\n                  msgtype: 'm.text',\n                  format: 'org.matrix.custom.html',\n                  body: body,\n                  formatted_body: formattedBody\n                })\n              }\n            );\n\n            if (!response.ok) {\n              throw new Error(`Matrix API request failed: ${response.status} ${response.statusText}`);\n            }\n        env:\n          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 68,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 81,
+              "end": 2326
+            }
+          },
+          "feature": "  notify:\n    if: github.repository == 'embassy-rs/embassy'\n    runs-on: ubuntu-latest\n    continue-on-error: true\n    steps:\n      - name: send message\n        uses: actions/github-script@v8\n        with:\n          script: |\n            const action = context.payload.action;\n            const merged = context.payload.pull_request.merged;\n            const title = context.payload.pull_request.title;\n            const url = context.payload.pull_request.html_url;\n\n            // Determine message prefix\n            let prefix;\n            if (action === 'opened') {\n              prefix = 'New PR';\n            } else if (action === 'closed' && merged) {\n              prefix = 'PR merged';\n            } else if (action === 'closed' && !merged) {\n              prefix = 'PR closed without merging';\n            } else {\n              return; // Unknown action, skip\n            }\n\n            // HTML escape the title\n            const titleEscaped = title\n              .replace(/&/g, '&amp;')\n              .replace(/</g, '&lt;')\n              .replace(/>/g, '&gt;')\n              .replace(/\"/g, '&quot;')\n              .replace(/'/g, '&#39;');\n\n            const body = `${prefix}: ${title} - ${url}`;\n            const formattedBody = `${prefix}: <a href=\"${url}\">${titleEscaped}</a>`;\n\n            const roomId = '!YoLPkieCYHGzdjUhOK:matrix.org';\n            const accessToken = process.env.MATRIX_ACCESS_TOKEN;\n\n            const response = await fetch(\n              `https://matrix.org/_matrix/client/r0/rooms/${roomId}/send/m.room.message`,\n              {\n                method: 'POST',\n                headers: {\n                  'Content-Type': 'application/json',\n                  'Authorization': `Bearer ${accessToken}`\n                },\n                body: JSON.stringify({\n                  msgtype: 'm.text',\n                  format: 'org.matrix.custom.html',\n                  body: body,\n                  formatted_body: formattedBody\n                })\n              }\n            );\n\n            if (!response.ok) {\n              throw new Error(`Matrix API request failed: ${response.status} ${response.statusText}`);\n            }\n        env:\n          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 3,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 17,
+              "end": 71
+            }
+          },
+          "feature": "on:\n  pull_request_target:\n    types: [opened, closed]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot.yml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 2
+            },
+            "end_point": {
+              "row": 2,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 23,
+              "end": 42
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 8
+            },
+            "end_point": {
+              "row": 68,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 213,
+              "end": 2326
+            }
+          },
+          "feature": "name: send message\n        uses: actions/github-script@v8\n        with:\n          script: |\n            const action = context.payload.action;\n            const merged = context.payload.pull_request.merged;\n            const title = context.payload.pull_request.title;\n            const url = context.payload.pull_request.html_url;\n\n            // Determine message prefix\n            let prefix;\n            if (action === 'opened') {\n              prefix = 'New PR';\n            } else if (action === 'closed' && merged) {\n              prefix = 'PR merged';\n            } else if (action === 'closed' && !merged) {\n              prefix = 'PR closed without merging';\n            } else {\n              return; // Unknown action, skip\n            }\n\n            // HTML escape the title\n            const titleEscaped = title\n              .replace(/&/g, '&amp;')\n              .replace(/</g, '&lt;')\n              .replace(/>/g, '&gt;')\n              .replace(/\"/g, '&quot;')\n              .replace(/'/g, '&#39;');\n\n            const body = `${prefix}: ${title} - ${url}`;\n            const formattedBody = `${prefix}: <a href=\"${url}\">${titleEscaped}</a>`;\n\n            const roomId = '!YoLPkieCYHGzdjUhOK:matrix.org';\n            const accessToken = process.env.MATRIX_ACCESS_TOKEN;\n\n            const response = await fetch(\n              `https://matrix.org/_matrix/client/r0/rooms/${roomId}/send/m.room.message`,\n              {\n                method: 'POST',\n                headers: {\n                  'Content-Type': 'application/json',\n                  'Authorization': `Bearer ${accessToken}`\n                },\n                body: JSON.stringify({\n                  msgtype: 'm.text',\n                  format: 'org.matrix.custom.html',\n                  body: body,\n                  formatted_body: formattedBody\n                })\n              }\n            );\n\n            if (!response.ok) {\n              throw new Error(`Matrix API request failed: ${response.status} ${response.statusText}`);\n            }\n        env:\n          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/embassy-rs__embassy/.github/workflows/matrix-bot.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 14
+            },
+            "end_point": {
+              "row": 12,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 246,
+              "end": 270
+            }
+          },
+          "feature": "actions/github-script@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

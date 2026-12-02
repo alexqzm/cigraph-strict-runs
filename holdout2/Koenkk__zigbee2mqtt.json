@@ -1,0 +1,6693 @@
+[
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 6
+            },
+            "end_point": {
+              "row": 2,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 26,
+              "end": 48
+            }
+          },
+          "feature": "package-ecosystem: npm",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 387,
+              "end": 412
+            }
+          },
+          "feature": "package-ecosystem: docker",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 560,
+              "end": 593
+            }
+          },
+          "feature": "package-ecosystem: github-actions",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 14
+            },
+            "end_point": {
+              "row": 28,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 469,
+              "end": 765
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              with:\n                  # Required for `release: merge dev -> master and promote dev`\n                  token: ${{ secrets.GH_TOKEN }}",
+          "comments": [
+            "# Required for `release: merge dev -> master and promote dev`"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 31,
+              "column": 132
+            },
+            "offset_span": {
+              "start": 781,
+              "end": 939
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              if: ((github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push') == false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 222,
+              "column": 14
+            },
+            "end_point": {
+              "row": 222,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 9868,
+              "end": 9893
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "contents: write is overly broad at the workflow level",
+          "route": {
+            "route": [
+              {
+                "Key": "permissions"
+              },
+              {
+                "Key": "contents"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 4
+            },
+            "end_point": {
+              "row": 12,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 147,
+              "end": 162
+            }
+          },
+          "feature": "    contents: write",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "pull-requests: write is overly broad at the workflow level",
+          "route": {
+            "route": [
+              {
+                "Key": "permissions"
+              },
+              {
+                "Key": "pull-requests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 4
+            },
+            "end_point": {
+              "row": 13,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 167,
+              "end": 187
+            }
+          },
+          "feature": "    pull-requests: write",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "id-token: write is overly broad at the workflow level",
+          "route": {
+            "route": [
+              {
+                "Key": "permissions"
+              },
+              {
+                "Key": "id-token"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 4
+            },
+            "end_point": {
+              "row": 14,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 192,
+              "end": 207
+            }
+          },
+          "feature": "    id-token: write",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 14
+            },
+            "end_point": {
+              "row": 28,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 469,
+              "end": 765
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              with:\n                  # Required for `release: merge dev -> master and promote dev`\n                  token: ${{ secrets.GH_TOKEN }}",
+          "comments": [
+            "# Required for `release: merge dev -> master and promote dev`"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 20
+            },
+            "end_point": {
+              "row": 24,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 475,
+              "end": 494
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 31,
+              "column": 132
+            },
+            "offset_span": {
+              "start": 781,
+              "end": 939
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              if: ((github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push') == false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 20
+            },
+            "end_point": {
+              "row": 30,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 787,
+              "end": 806
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 14
+            },
+            "end_point": {
+              "row": 33,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 955,
+              "end": 981
+            }
+          },
+          "feature": "uses: pnpm/action-setup@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "pnpm/action-setup@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 20
+            },
+            "end_point": {
+              "row": 33,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 961,
+              "end": 981
+            }
+          },
+          "feature": "pnpm/action-setup@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 39,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 997,
+              "end": 1169
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: 24\n                  registry-url: https://registry.npmjs.org/\n                  cache: pnpm",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 20
+            },
+            "end_point": {
+              "row": 35,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 1003,
+              "end": 1024
+            }
+          },
+          "feature": "actions/setup-node@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 53,
+              "column": 14
+            },
+            "end_point": {
+              "row": 61,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 1461,
+              "end": 2024
+            }
+          },
+          "feature": "name: Bench\n              if: github.ref == 'refs/heads/dev' || (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release-please-'))\n              uses: Nerivec/action-ci-bench@main\n              with:\n                token: ${{ secrets.GITHUB_TOKEN }}\n                compare-against: dev\n                base-cmd: npx vitest bench --run --config ./test/vitest.config.mts --outputJson bench.json\n                compare-cmd: npx vitest bench --run --config ./test/vitest.config.mts --compare bench.json\n                base-result: bench.json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "Nerivec/action-ci-bench@main"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 55,
+              "column": 20
+            },
+            "end_point": {
+              "row": 55,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 1634,
+              "end": 1662
+            }
+          },
+          "feature": "Nerivec/action-ci-bench@main",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 14
+            },
+            "end_point": {
+              "row": 68,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 2040,
+              "end": 2359
+            }
+          },
+          "feature": "name: Log in to the Docker container registry\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              uses: docker/login-action@v4\n              with:\n                  username: koenkk\n                  password: ${{ secrets.DOCKER_KEY }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/login-action@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 20
+            },
+            "end_point": {
+              "row": 65,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 2228,
+              "end": 2250
+            }
+          },
+          "feature": "docker/login-action@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 70,
+              "column": 14
+            },
+            "end_point": {
+              "row": 76,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 2375,
+              "end": 2728
+            }
+          },
+          "feature": "name: Log in to the GitHub container registry\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              uses: docker/login-action@v4\n              with:\n                  registry: ghcr.io\n                  username: koenkk\n                  password: ${{ secrets.GH_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/login-action@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 20
+            },
+            "end_point": {
+              "row": 72,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 2563,
+              "end": 2585
+            }
+          },
+          "feature": "docker/login-action@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 78,
+              "column": 14
+            },
+            "end_point": {
+              "row": 82,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 2744,
+              "end": 2992
+            }
+          },
+          "feature": "name: Docker setup - QEMU\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              uses: docker/setup-qemu-action@v4\n              with:\n                  platforms: all",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/setup-qemu-action@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 80,
+              "column": 20
+            },
+            "end_point": {
+              "row": 80,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 2912,
+              "end": 2939
+            }
+          },
+          "feature": "docker/setup-qemu-action@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 84,
+              "column": 14
+            },
+            "end_point": {
+              "row": 89,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3008,
+              "end": 3286
+            }
+          },
+          "feature": "name: Docker setup - Buildx\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              id: buildx\n              uses: docker/setup-buildx-action@v4\n              with:\n                  version: latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/setup-buildx-action@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 20
+            },
+            "end_point": {
+              "row": 87,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 3203,
+              "end": 3232
+            }
+          },
+          "feature": "docker/setup-buildx-action@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 13
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 91,
+              "column": 14
+            },
+            "end_point": {
+              "row": 103,
+              "column": 68
+            },
+            "offset_span": {
+              "start": 3302,
+              "end": 3963
+            }
+          },
+          "feature": "name: dev - Docker build and push\n              if: github.ref == 'refs/heads/dev' && github.event_name == 'push'\n              uses: docker/build-push-action@v7\n              with:\n                  context: .\n                  file: docker/Dockerfile\n                  platforms: linux/arm64/v8,linux/amd64,linux/arm/v6,linux/arm/v7,linux/riscv64,linux/386\n                  tags: koenkk/zigbee2mqtt:latest-dev,ghcr.io/koenkk/zigbee2mqtt:latest-dev\n                  push: true\n                  build-args: |\n                      COMMIT=${{ github.sha }}\n                      VERSION=dev\n                      DATE=${{ github.event.repository.updated_at }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 13
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/build-push-action@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 93,
+              "column": 20
+            },
+            "end_point": {
+              "row": 93,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 3436,
+              "end": 3463
+            }
+          },
+          "feature": "docker/build-push-action@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 15
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 126,
+              "column": 14
+            },
+            "end_point": {
+              "row": 137,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 5196,
+              "end": 5710
+            }
+          },
+          "feature": "name: release - Docker meta\n              if: startsWith(github.ref, 'refs/tags/') && github.event_name == 'push'\n              uses: docker/metadata-action@v6\n              id: meta\n              with:\n                  images: |\n                      koenkk/zigbee2mqtt\n                      ghcr.io/koenkk/zigbee2mqtt\n                  tags: |\n                      type=semver,pattern={{version}}\n                      type=semver,pattern={{major}}.{{minor}}\n                      type=semver,pattern={{major}}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 15
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/metadata-action@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 128,
+              "column": 20
+            },
+            "end_point": {
+              "row": 128,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 5330,
+              "end": 5355
+            }
+          },
+          "feature": "docker/metadata-action@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 16
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 139,
+              "column": 14
+            },
+            "end_point": {
+              "row": 151,
+              "column": 68
+            },
+            "offset_span": {
+              "start": 5726,
+              "end": 6379
+            }
+          },
+          "feature": "name: release - Docker build and push\n              if: startsWith(github.ref, 'refs/tags/') && github.event_name == 'push'\n              uses: docker/build-push-action@v7\n              with:\n                  context: .\n                  file: docker/Dockerfile\n                  platforms: linux/arm64/v8,linux/amd64,linux/arm/v6,linux/arm/v7,linux/riscv64,linux/386\n                  tags: ${{ steps.meta.outputs.tags }}\n                  push: true\n                  build-args: |\n                      COMMIT=${{ github.sha }}\n                      VERSION=${{ github.ref_name }}\n                      DATE=${{ github.event.repository.updated_at }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 16
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/build-push-action@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 141,
+              "column": 20
+            },
+            "end_point": {
+              "row": 141,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 5870,
+              "end": 5897
+            }
+          },
+          "feature": "docker/build-push-action@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 222,
+              "column": 14
+            },
+            "end_point": {
+              "row": 222,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 9868,
+              "end": 9893
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 222,
+              "column": 20
+            },
+            "end_point": {
+              "row": 222,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 9874,
+              "end": 9893
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 224,
+              "column": 14
+            },
+            "end_point": {
+              "row": 224,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 9909,
+              "end": 9935
+            }
+          },
+          "feature": "uses: pnpm/action-setup@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "pnpm/action-setup@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 224,
+              "column": 20
+            },
+            "end_point": {
+              "row": 224,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 9915,
+              "end": 9935
+            }
+          },
+          "feature": "pnpm/action-setup@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 226,
+              "column": 14
+            },
+            "end_point": {
+              "row": 229,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 9951,
+              "end": 10079
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: ${{ matrix.node }}\n                  cache: pnpm",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 226,
+              "column": 20
+            },
+            "end_point": {
+              "row": 226,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 9957,
+              "end": 9978
+            }
+          },
+          "feature": "actions/setup-node@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 9,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 10,
+              "end": 128
+            }
+          },
+          "feature": "on:\n  push:\n    tags:        \n      - '[0-9]+.[0-9]+.[0-9]+' \n    branches:\n      - dev\n      - master\n  pull_request:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "omitting `package-manager-cache` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 35,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 997,
+              "end": 1024
+            }
+          },
+          "feature": "uses: actions/setup-node@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "enables caching explicitly here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "cache"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 18
+            },
+            "end_point": {
+              "row": 39,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 1158,
+              "end": 1169
+            }
+          },
+          "feature": "                  cache: pnpm",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 39,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 997,
+              "end": 1169
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: 24\n                  registry-url: https://registry.npmjs.org/\n                  cache: pnpm",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 9,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 10,
+              "end": 128
+            }
+          },
+          "feature": "on:\n  push:\n    tags:        \n      - '[0-9]+.[0-9]+.[0-9]+' \n    branches:\n      - dev\n      - master\n  pull_request:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "omitting `cache-binary` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 14
+            },
+            "end_point": {
+              "row": 87,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 3197,
+              "end": 3232
+            }
+          },
+          "feature": "              uses: docker/setup-buildx-action@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "enables caching explicitly here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "version"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 18
+            },
+            "end_point": {
+              "row": 89,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3271,
+              "end": 3286
+            }
+          },
+          "feature": "                  version: latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 84,
+              "column": 14
+            },
+            "end_point": {
+              "row": 89,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3008,
+              "end": 3286
+            }
+          },
+          "feature": "name: Docker setup - Buildx\n              if: (github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/')) && github.event_name == 'push'\n              id: buildx\n              uses: docker/setup-buildx-action@v4\n              with:\n                  version: latest",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 9,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 10,
+              "end": 128
+            }
+          },
+          "feature": "on:\n  push:\n    tags:        \n      - '[0-9]+.[0-9]+.[0-9]+' \n    branches:\n      - dev\n      - master\n  pull_request:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "omitting `package-manager-cache` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 226,
+              "column": 14
+            },
+            "end_point": {
+              "row": 226,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 9951,
+              "end": 9978
+            }
+          },
+          "feature": "uses: actions/setup-node@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "enables caching explicitly here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "cache"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 229,
+              "column": 18
+            },
+            "end_point": {
+              "row": 229,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 10068,
+              "end": 10079
+            }
+          },
+          "feature": "                  cache: pnpm",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 226,
+              "column": 14
+            },
+            "end_point": {
+              "row": 229,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 9951,
+              "end": 10079
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: ${{ matrix.node }}\n                  cache: pnpm",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dependency-review"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 14
+            },
+            "end_point": {
+              "row": 12,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 167,
+              "end": 234
+            }
+          },
+          "feature": "name: 'Checkout repository'\n              uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dependency-review"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 14
+            },
+            "end_point": {
+              "row": 12,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 167,
+              "end": 234
+            }
+          },
+          "feature": "name: 'Checkout repository'\n              uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dependency-review"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 20
+            },
+            "end_point": {
+              "row": 12,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 215,
+              "end": 234
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dependency-review"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 14
+            },
+            "end_point": {
+              "row": 15,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 249,
+              "end": 331
+            }
+          },
+          "feature": "name: 'Dependency review'\n              uses: actions/dependency-review-action@v5\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dependency-review"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/dependency-review-action@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 20
+            },
+            "end_point": {
+              "row": 14,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 295,
+              "end": 330
+            }
+          },
+          "feature": "actions/dependency-review-action@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/fail-pr-to-master.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fail-pr-to-master"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 21,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 97,
+              "end": 629
+            }
+          },
+          "feature": "    fail-pr-to-master:\n        runs-on: ubuntu-latest\n        steps:\n            - name: Fail PR to master\n              env:\n                  PR_TITLE: ${{ github.event.pull_request.title }}\n              run: |\n                  if [[ \"$PR_TITLE\" == \"chore(dev): release\"* ]]; then\n                    echo \"PR title starts with 'chore(dev): release', allowing PR\"\n                  else\n                    echo \"Pull requests to the master branch are not allowed, target dev branch\"\n                    exit 1\n                  fi\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/fail-pr-to-master.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "fail-pr-to-master"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 21,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 97,
+              "end": 629
+            }
+          },
+          "feature": "    fail-pr-to-master:\n        runs-on: ubuntu-latest\n        steps:\n            - name: Fail PR to master\n              env:\n                  PR_TITLE: ${{ github.event.pull_request.title }}\n              run: |\n                  if [[ \"$PR_TITLE\" == \"chore(dev): release\"* ]]; then\n                    echo \"PR title starts with 'chore(dev): release', allowing PR\"\n                  else\n                    echo \"Pull requests to the master branch are not allowed, target dev branch\"\n                    exit 1\n                  fi\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ghcr-cleanup.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 14
+            },
+            "end_point": {
+              "row": 34,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 142,
+              "end": 1345
+            }
+          },
+          "feature": "name: Delete untagged images\n              uses: actions/github-script@v9\n              with:\n                  github-token: ${{ secrets.GH_TOKEN }}\n                  script: |\n                      const response = await github.request(\"GET /${{ env.OWNER }}/packages/container/${{ env.PACKAGE_NAME }}/versions\",\n                        { per_page: ${{ env.PER_PAGE }}\n                      });\n                      for(version of response.data) {\n                          if (version.metadata.container.tags.length == 0) {\n                              try {\n                                  console.log(\"delete \" + version.id)\n                                  const deleteResponse = await github.request(\"DELETE /${{ env.OWNER }}/packages/container/${{ env.PACKAGE_NAME }}/versions/\" + version.id, { });\n                                  console.log(\"status \" + deleteResponse.status)\n                              } catch (e) {\n                                  console.log(\"failed\")\n                              }\n                          }\n                      }\n              env:\n                  OWNER: user\n                  PACKAGE_NAME: zigbee2mqtt\n                  PER_PAGE: 2000\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ghcr-cleanup.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 20
+            },
+            "end_point": {
+              "row": 12,
+              "column": 44
+            },
+            "offset_span": {
+              "start": 191,
+              "end": 215
+            }
+          },
+          "feature": "actions/github-script@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 8
+            },
+            "end_point": {
+              "row": 23,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 465,
+              "end": 573
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n        with:\n          sparse-checkout: |\n            scripts\n          path: z2m",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 8
+            },
+            "end_point": {
+              "row": 30,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 583,
+              "end": 745
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n        with:\n          repository: Koenkk/zigbee-herdsman-converters\n          ref: master\n          fetch-depth: 1\n          path: zhc",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 8
+            },
+            "end_point": {
+              "row": 23,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 465,
+              "end": 573
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n        with:\n          sparse-checkout: |\n            scripts\n          path: z2m",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 471,
+              "end": 490
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 8
+            },
+            "end_point": {
+              "row": 30,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 583,
+              "end": 745
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n        with:\n          repository: Koenkk/zigbee-herdsman-converters\n          ref: master\n          fetch-depth: 1\n          path: zhc",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 14
+            },
+            "end_point": {
+              "row": 25,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 589,
+              "end": 608
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 8
+            },
+            "end_point": {
+              "row": 38,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 755,
+              "end": 1082
+            }
+          },
+          "feature": "name: Comment on new device support/external converter issue\n        uses: actions/github-script@v9\n        with:\n          script: |\n            const {newDeviceSupport} = await import(\"${{ github.workspace }}/z2m/scripts/issueBot.mjs\")\n            await newDeviceSupport(github, core, context, \"${{ github.workspace }}/zhc\")\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 14
+            },
+            "end_point": {
+              "row": 33,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 830,
+              "end": 854
+            }
+          },
+          "feature": "actions/github-script@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 14
+            },
+            "end_point": {
+              "row": 11,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 172,
+              "end": 197
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 19,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 91,
+              "end": 483
+            }
+          },
+          "feature": "    merge-master-to-dev:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/checkout@v7\n            - uses: devmasx/merge-branch@master\n              with:\n                  type: now\n                  head_to_merge: master\n                  target_branch: dev\n                  message: 'chore: merge master to dev'\n                  github_token: ${{ secrets.GH_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 19,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 91,
+              "end": 483
+            }
+          },
+          "feature": "    merge-master-to-dev:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/checkout@v7\n            - uses: devmasx/merge-branch@master\n              with:\n                  type: now\n                  head_to_merge: master\n                  target_branch: dev\n                  message: 'chore: merge master to dev'\n                  github_token: ${{ secrets.GH_TOKEN }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 14
+            },
+            "end_point": {
+              "row": 11,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 172,
+              "end": 197
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 20
+            },
+            "end_point": {
+              "row": 11,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 178,
+              "end": 197
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 212,
+              "end": 483
+            }
+          },
+          "feature": "uses: devmasx/merge-branch@master\n              with:\n                  type: now\n                  head_to_merge: master\n                  target_branch: dev\n                  message: 'chore: merge master to dev'\n                  github_token: ${{ secrets.GH_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "merge-master-to-dev"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "devmasx/merge-branch@master"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 20
+            },
+            "end_point": {
+              "row": 12,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 218,
+              "end": 245
+            }
+          },
+          "feature": "devmasx/merge-branch@master",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 14
+            },
+            "end_point": {
+              "row": 32,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 745,
+              "end": 869
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              with:\n                  repository: koenkk/zigbee2mqtt\n                  path: ./z2m",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 14
+            },
+            "end_point": {
+              "row": 37,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 884,
+              "end": 1045
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              with:\n                  repository: koenkk/zigbee2mqtt\n                  path: ./z2m-master\n                  ref: master",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 14
+            },
+            "end_point": {
+              "row": 20,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 431,
+              "end": 513
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: 24",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 20
+            },
+            "end_point": {
+              "row": 18,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 437,
+              "end": 458
+            }
+          },
+          "feature": "actions/setup-node@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 14
+            },
+            "end_point": {
+              "row": 28,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 529,
+              "end": 730
+            }
+          },
+          "feature": "uses: googleapis/release-please-action@v5\n              id: release\n              with:\n                  target-branch: dev\n                  token: ${{secrets.GH_TOKEN}}\n\n            # Checkout repos",
+          "comments": [
+            "# Checkout repos"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "googleapis/release-please-action@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 20
+            },
+            "end_point": {
+              "row": 22,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 535,
+              "end": 570
+            }
+          },
+          "feature": "googleapis/release-please-action@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 14
+            },
+            "end_point": {
+              "row": 32,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 745,
+              "end": 869
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              with:\n                  repository: koenkk/zigbee2mqtt\n                  path: ./z2m",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 20
+            },
+            "end_point": {
+              "row": 29,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 751,
+              "end": 770
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 14
+            },
+            "end_point": {
+              "row": 37,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 884,
+              "end": 1045
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              with:\n                  repository: koenkk/zigbee2mqtt\n                  path: ./z2m-master\n                  ref: master",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 20
+            },
+            "end_point": {
+              "row": 33,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 890,
+              "end": 909
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 14
+            },
+            "end_point": {
+              "row": 41,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 1061,
+              "end": 1161
+            }
+          },
+          "feature": "uses: pnpm/action-setup@v6\n              with:\n                  package_json_file: z2m/package.json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "pnpm/action-setup@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 20
+            },
+            "end_point": {
+              "row": 39,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 1067,
+              "end": 1087
+            }
+          },
+          "feature": "pnpm/action-setup@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 14
+            },
+            "end_point": {
+              "row": 51,
+              "column": 124
+            },
+            "offset_span": {
+              "start": 1177,
+              "end": 1705
+            }
+          },
+          "feature": "name: Restore cache commit-user-lookup.json\n              uses: actions/cache/restore@v6\n              with:\n                  path: z2m/scripts/commit-user-lookup.json\n                  key: commit-user-lookup-dummy\n                  restore-keys: |\n                      commit-user-lookup-\n            # When a release PR is merged, the release is created as draft (no tag yet) until it is published.\n            # In that window release-please cannot find the latest release and generates a changelog containing old commits.",
+          "comments": [
+            "# When a release PR is merged, the release is created as draft (no tag yet) until it is published.",
+            "# In that window release-please cannot find the latest release and generates a changelog containing old commits."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache/restore@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 20
+            },
+            "end_point": {
+              "row": 44,
+              "column": 44
+            },
+            "offset_span": {
+              "start": 1241,
+              "end": 1265
+            }
+          },
+          "feature": "actions/cache/restore@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 81,
+              "column": 14
+            },
+            "end_point": {
+              "row": 87,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3604,
+              "end": 3892
+            }
+          },
+          "feature": "name: Save cache commit-user-lookup.json\n              uses: actions/cache/save@v6\n              if: always()\n              with:\n                  path: z2m/scripts/commit-user-lookup.json\n                  key: commit-user-lookup-${{ hashFiles('z2m/scripts/commit-user-lookup.json') }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache/save@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 82,
+              "column": 20
+            },
+            "end_point": {
+              "row": 82,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 3665,
+              "end": 3686
+            }
+          },
+          "feature": "actions/cache/save@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "runtime artifacts usually published here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 14
+            },
+            "end_point": {
+              "row": 22,
+              "column": 55
+            },
+            "offset_span": {
+              "start": 529,
+              "end": 570
+            }
+          },
+          "feature": "uses: googleapis/release-please-action@v5",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "omitting `package-manager-cache` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 14
+            },
+            "end_point": {
+              "row": 18,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 431,
+              "end": 458
+            }
+          },
+          "feature": "uses: actions/setup-node@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release-please"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 14
+            },
+            "end_point": {
+              "row": 20,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 431,
+              "end": 513
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: 24",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 20,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 93,
+              "end": 803
+            }
+          },
+          "feature": "    stale:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/stale@v11\n              with:\n                  repo-token: ${{ secrets.GITHUB_TOKEN }}\n                  stale-issue-message: 'This issue is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 7 days'\n                  stale-pr-message: 'This pull request is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 7 days'\n                  days-before-stale: 60\n                  days-before-close: 7\n                  exempt-issue-labels: dont-stale,feature-request\n                  operations-per-run: 500\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 20,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 93,
+              "end": 803
+            }
+          },
+          "feature": "    stale:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/stale@v11\n              with:\n                  repo-token: ${{ secrets.GITHUB_TOKEN }}\n                  stale-issue-message: 'This issue is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 7 days'\n                  stale-pr-message: 'This pull request is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 7 days'\n                  days-before-stale: 60\n                  days-before-close: 7\n                  exempt-issue-labels: dont-stale,feature-request\n                  operations-per-run: 500\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 14
+            },
+            "end_point": {
+              "row": 20,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 160,
+              "end": 803
+            }
+          },
+          "feature": "uses: actions/stale@v11\n              with:\n                  repo-token: ${{ secrets.GITHUB_TOKEN }}\n                  stale-issue-message: 'This issue is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 7 days'\n                  stale-pr-message: 'This pull request is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 7 days'\n                  days-before-stale: 60\n                  days-before-close: 7\n                  exempt-issue-labels: dont-stale,feature-request\n                  operations-per-run: 500\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v11"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 20
+            },
+            "end_point": {
+              "row": 11,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 166,
+              "end": 183
+            }
+          },
+          "feature": "actions/stale@v11",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 14
+            },
+            "end_point": {
+              "row": 18,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 269,
+              "end": 390
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              with:\n                  ref: dev\n                  token: ${{ secrets.GH_TOKEN }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 14
+            },
+            "end_point": {
+              "row": 26,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 573,
+              "end": 761
+            }
+          },
+          "feature": "run: |\n                  pnpm install ${{ github.event.client_payload.package }}@${{ github.event.client_payload.version }} --save-exact\n                  pnpm install --no-frozen-lockfile",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 14,
+              "fragment": {
+                "Raw": "github.event.client_payload.package"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 35
+            },
+            "end_point": {
+              "row": 25,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 615,
+              "end": 650
+            }
+          },
+          "feature": "|\n                  pnpm install ${{ github.event.client_payload.package }}@${{ github.event.client_payload.version }} --save-exact\n                  pnpm install --no-frozen-lockfile",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 14
+            },
+            "end_point": {
+              "row": 24,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 573,
+              "end": 576
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 14
+            },
+            "end_point": {
+              "row": 26,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 573,
+              "end": 761
+            }
+          },
+          "feature": "run: |\n                  pnpm install ${{ github.event.client_payload.package }}@${{ github.event.client_payload.version }} --save-exact\n                  pnpm install --no-frozen-lockfile",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 57,
+              "fragment": {
+                "Raw": "github.event.client_payload.version"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 78
+            },
+            "end_point": {
+              "row": 25,
+              "column": 113
+            },
+            "offset_span": {
+              "start": 658,
+              "end": 693
+            }
+          },
+          "feature": "|\n                  pnpm install ${{ github.event.client_payload.package }}@${{ github.event.client_payload.version }} --save-exact\n                  pnpm install --no-frozen-lockfile",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 14
+            },
+            "end_point": {
+              "row": 24,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 573,
+              "end": 576
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 39,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1375,
+              "end": 1598
+            }
+          },
+          "feature": "run: gh pr merge --squash --auto \"${{ steps.cpr.outputs.pull-request-number }}\"\n              if: steps.cpr.outputs.pull-request-operation == 'created'\n              env:\n                  GH_TOKEN: ${{ secrets.GH_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 30,
+              "fragment": {
+                "Raw": "steps.cpr.outputs.pull-request-number"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 52
+            },
+            "end_point": {
+              "row": 35,
+              "column": 89
+            },
+            "offset_span": {
+              "start": 1413,
+              "end": 1450
+            }
+          },
+          "feature": "gh pr merge --squash --auto \"${{ steps.cpr.outputs.pull-request-number }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 35,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 1375,
+              "end": 1378
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 14
+            },
+            "end_point": {
+              "row": 18,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 269,
+              "end": 390
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n              with:\n                  ref: dev\n                  token: ${{ secrets.GH_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 20
+            },
+            "end_point": {
+              "row": 15,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 275,
+              "end": 294
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 405,
+              "end": 431
+            }
+          },
+          "feature": "uses: pnpm/action-setup@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "pnpm/action-setup@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 20
+            },
+            "end_point": {
+              "row": 19,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 411,
+              "end": 431
+            }
+          },
+          "feature": "pnpm/action-setup@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 14
+            },
+            "end_point": {
+              "row": 23,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 446,
+              "end": 558
+            }
+          },
+          "feature": "uses: actions/setup-node@v7\n              with:\n                  node-version: 24\n                  cache: pnpm",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 20
+            },
+            "end_point": {
+              "row": 20,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 452,
+              "end": 473
+            }
+          },
+          "feature": "actions/setup-node@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 14
+            },
+            "end_point": {
+              "row": 33,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 776,
+              "end": 1264
+            }
+          },
+          "feature": "uses: peter-evans/create-pull-request@v8\n              id: cpr\n              with:\n                  commit-message: 'fix(ignore): update ${{ github.event.client_payload.package }} to ${{ github.event.client_payload.version }}'\n                  branch: 'deps/${{ github.event.client_payload.package }}'\n                  title: 'fix(ignore): update ${{ github.event.client_payload.package }} to ${{ github.event.client_payload.version }}'\n                  token: ${{ secrets.GH_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "update-dependency"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "peter-evans/create-pull-request@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 20
+            },
+            "end_point": {
+              "row": 27,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 782,
+              "end": 816
+            }
+          },
+          "feature": "peter-evans/create-pull-request@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

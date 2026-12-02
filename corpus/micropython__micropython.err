@@ -1,0 +1,33 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/actions/setup_esp32/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/biome.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/code_formatting.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/code_size.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/code_size_comment.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/codespell.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/commit_formatting.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/examples.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/mpremote.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/mpy_format.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_alif.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_cc3200.yml
+ WARN audit: zizmor: one or more inputs contains YAML anchors; see https://docs.zizmor.sh/usage/#yaml-anchors for details
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_esp32.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_esp8266.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_mimxrt.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_nrf.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_pic16bit.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_psoc-edge.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_qemu.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_renesas-ra.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_rp2.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_samd.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_stm32.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_unix.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_webassembly.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_windows.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ports_zephyr.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/micropython__micropython/.github/workflows/ruff.yml

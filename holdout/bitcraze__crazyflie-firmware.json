@@ -1,0 +1,2689 @@
+[
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 4
+            },
+            "end_point": {
+              "row": 2,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 24,
+              "end": 59
+            }
+          },
+          "feature": "package-ecosystem: \"github-actions\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 778,
+              "end": 866
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "features"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 6
+            },
+            "end_point": {
+              "row": 82,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 2021,
+              "end": 2109
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "apps"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 105,
+              "column": 6
+            },
+            "end_point": {
+              "row": 108,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 2720,
+              "end": 2808
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "kbuild-targets"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 132,
+              "column": 6
+            },
+            "end_point": {
+              "row": 135,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 3319,
+              "end": 3407
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "kbuild-targets-random"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 149,
+              "column": 6
+            },
+            "end_point": {
+              "row": 152,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 3826,
+              "end": 3914
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 152
+            },
+            "offset_span": {
+              "start": 874,
+              "end": 1038
+            }
+          },
+          "feature": "name: build\n      run: docker run --rm -v ${PWD}:/module bitcraze/builder bash -c \"make ${{ matrix.platform }}_defconfig && ./tools/build/build UNIT_TEST_STYLE=min\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 66,
+              "fragment": {
+                "Raw": "matrix.platform"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 80
+            },
+            "end_point": {
+              "row": 41,
+              "column": 95
+            },
+            "offset_span": {
+              "start": 966,
+              "end": 981
+            }
+          },
+          "feature": "docker run --rm -v ${PWD}:/module bitcraze/builder bash -c \"make ${{ matrix.platform }}_defconfig && ./tools/build/build UNIT_TEST_STYLE=min\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 892,
+              "end": 895
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 778,
+              "end": 866
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 12
+            },
+            "end_point": {
+              "row": 36,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 810,
+              "end": 829
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 6
+            },
+            "end_point": {
+              "row": 49,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1046,
+              "end": 1281
+            }
+          },
+          "feature": "name: Upload Build Artifact\n      uses: actions/upload-artifact@v7\n      with:\n        name: ${{ matrix.platform }}-${{ github.sha }}\n        path: |\n          build/${{ matrix.platform }}.bin\n          build/${{ matrix.platform }}.elf",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "basic_build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 12
+            },
+            "end_point": {
+              "row": 44,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1086,
+              "end": 1112
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "features"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 6
+            },
+            "end_point": {
+              "row": 82,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 2021,
+              "end": 2109
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "features"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 80,
+              "column": 12
+            },
+            "end_point": {
+              "row": 80,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2053,
+              "end": 2072
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "apps"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 105,
+              "column": 6
+            },
+            "end_point": {
+              "row": 108,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 2720,
+              "end": 2808
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "apps"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 106,
+              "column": 12
+            },
+            "end_point": {
+              "row": 106,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2752,
+              "end": 2771
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "kbuild-targets"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 132,
+              "column": 6
+            },
+            "end_point": {
+              "row": 135,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 3319,
+              "end": 3407
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "kbuild-targets"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 133,
+              "column": 12
+            },
+            "end_point": {
+              "row": 133,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3351,
+              "end": 3370
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "kbuild-targets-random"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 149,
+              "column": 6
+            },
+            "end_point": {
+              "row": 152,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 3826,
+              "end": 3914
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/CI.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "kbuild-targets-random"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 150,
+              "column": 12
+            },
+            "end_point": {
+              "row": 150,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3858,
+              "end": 3877
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 45,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1062,
+              "end": 1150
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 184
+            },
+            "offset_span": {
+              "start": 1158,
+              "end": 1354
+            }
+          },
+          "feature": "name: Build\n      run: docker run --rm -v ${PWD}:/module bitcraze/builder bash -c \"make ${{ matrix.platform }}_defconfig && ./tools/build/build PLATFORM=${{ matrix.platform }} UNIT_TEST_STYLE=min\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 66,
+              "fragment": {
+                "Raw": "matrix.platform"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 80
+            },
+            "end_point": {
+              "row": 48,
+              "column": 95
+            },
+            "offset_span": {
+              "start": 1250,
+              "end": 1265
+            }
+          },
+          "feature": "docker run --rm -v ${PWD}:/module bitcraze/builder bash -c \"make ${{ matrix.platform }}_defconfig && ./tools/build/build PLATFORM=${{ matrix.platform }} UNIT_TEST_STYLE=min\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1176,
+              "end": 1179
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 184
+            },
+            "offset_span": {
+              "start": 1158,
+              "end": 1354
+            }
+          },
+          "feature": "name: Build\n      run: docker run --rm -v ${PWD}:/module bitcraze/builder bash -c \"make ${{ matrix.platform }}_defconfig && ./tools/build/build PLATFORM=${{ matrix.platform }} UNIT_TEST_STYLE=min\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 131,
+              "fragment": {
+                "Raw": "matrix.platform"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 145
+            },
+            "end_point": {
+              "row": 48,
+              "column": 160
+            },
+            "offset_span": {
+              "start": 1315,
+              "end": 1330
+            }
+          },
+          "feature": "docker run --rm -v ${PWD}:/module bitcraze/builder bash -c \"make ${{ matrix.platform }}_defconfig && ./tools/build/build PLATFORM=${{ matrix.platform }} UNIT_TEST_STYLE=min\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1176,
+              "end": 1179
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 56,
+              "column": 6
+            },
+            "end_point": {
+              "row": 59,
+              "column": 142
+            },
+            "offset_span": {
+              "start": 1574,
+              "end": 1792
+            }
+          },
+          "feature": "name: Rename binary for upload\n      run: |\n        mkdir -p release_assets\n        cp build/${{ matrix.platform }}.bin release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 34,
+              "fragment": {
+                "Raw": "matrix.platform"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 21
+            },
+            "end_point": {
+              "row": 59,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 1671,
+              "end": 1686
+            }
+          },
+          "feature": "|\n        mkdir -p release_assets\n        cp build/${{ matrix.platform }}.bin release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 6
+            },
+            "end_point": {
+              "row": 57,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1611,
+              "end": 1614
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 56,
+              "column": 6
+            },
+            "end_point": {
+              "row": 59,
+              "column": 142
+            },
+            "offset_span": {
+              "start": 1574,
+              "end": 1792
+            }
+          },
+          "feature": "name: Rename binary for upload\n      run: |\n        mkdir -p release_assets\n        cp build/${{ matrix.platform }}.bin release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 76,
+              "fragment": {
+                "Raw": "matrix.platform"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 63
+            },
+            "end_point": {
+              "row": 59,
+              "column": 78
+            },
+            "offset_span": {
+              "start": 1713,
+              "end": 1728
+            }
+          },
+          "feature": "|\n        mkdir -p release_assets\n        cp build/${{ matrix.platform }}.bin release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 6
+            },
+            "end_point": {
+              "row": 57,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1611,
+              "end": 1614
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 56,
+              "column": 6
+            },
+            "end_point": {
+              "row": 59,
+              "column": 142
+            },
+            "offset_span": {
+              "start": 1574,
+              "end": 1792
+            }
+          },
+          "feature": "name: Rename binary for upload\n      run: |\n        mkdir -p release_assets\n        cp build/${{ matrix.platform }}.bin release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 99,
+              "fragment": {
+                "Raw": "steps.get_release_version.outputs.release_version"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 86
+            },
+            "end_point": {
+              "row": 59,
+              "column": 135
+            },
+            "offset_span": {
+              "start": 1736,
+              "end": 1785
+            }
+          },
+          "feature": "|\n        mkdir -p release_assets\n        cp build/${{ matrix.platform }}.bin release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 6
+            },
+            "end_point": {
+              "row": 57,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 1611,
+              "end": 1614
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 45,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1062,
+              "end": 1150
+            }
+          },
+          "feature": "name: Checkout Repo\n      uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 12
+            },
+            "end_point": {
+              "row": 43,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1094,
+              "end": 1113
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 6
+            },
+            "end_point": {
+              "row": 22,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 468,
+              "end": 488
+            }
+          },
+          "feature": "name: Create Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 12
+            },
+            "end_point": {
+              "row": 23,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 501,
+              "end": 569
+            }
+          },
+          "feature": "softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+          "comments": [
+            "# v3.0.4"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 6
+            },
+            "end_point": {
+              "row": 28,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 468,
+              "end": 703
+            }
+          },
+          "feature": "name: Create Release\n      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4\n      with:\n        tag_name: ${{ github.ref }}\n        name: ${{ github.ref }}\n        draft: true\n        prerelease: true",
+          "comments": [
+            "# v3.0.4"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 6
+            },
+            "end_point": {
+              "row": 61,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 1800,
+              "end": 1839
+            }
+          },
+          "feature": "name: Upload ${{ matrix.platform }} bin",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 62,
+              "column": 12
+            },
+            "end_point": {
+              "row": 62,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 1852,
+              "end": 1920
+            }
+          },
+          "feature": "softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+          "comments": [
+            "# v3.0.4"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/bitcraze__crazyflie-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 6
+            },
+            "end_point": {
+              "row": 68,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1800,
+              "end": 2137
+            }
+          },
+          "feature": "name: Upload ${{ matrix.platform }} bin\n      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4\n      with:\n        tag_name: ${{ github.ref }}\n        draft: true\n        prerelease: true\n        files: release_assets/${{ matrix.platform }}-${{ steps.get_release_version.outputs.release_version }}.bin\n",
+          "comments": [
+            "# v3.0.4"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

@@ -1,0 +1,12 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/build-pr-profile.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/coverity.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/github-release.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/kernel.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/label-kernel.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/label-target.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/llm-review.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/packages.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/push-containers.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/toolchain.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/openwrt__openwrt/.github/workflows/tools.yml

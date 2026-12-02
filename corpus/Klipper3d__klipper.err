@@ -1,0 +1,6 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/invalid-label-bot.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml

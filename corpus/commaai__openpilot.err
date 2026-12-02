@@ -1,0 +1,10 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/release.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/ui_preview.yaml

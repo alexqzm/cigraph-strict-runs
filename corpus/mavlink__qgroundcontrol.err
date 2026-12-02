@@ -1,0 +1,64 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/android-emulator-test/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/artifact-report/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/attest-and-upload/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/aws-credentials/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/build-action/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/build-setup/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/cache/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/cmake-build/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/cmake-configure/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/debug-runner/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/deploy-docs/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/disk-watch/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/docker/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/free-disk-space/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/install-dependencies/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/qt-install/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/run-unit-tests/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/save-build-cache/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/setup-python/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/test-phase/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/actions/verify-executable/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/_detect-changes.yml
+ WARN audit: zizmor: one or more inputs contains YAML anchors; see https://docs.zizmor.sh/usage/#yaml-anchors for details
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/analysis.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/android.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/build-profile.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/build-results.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/cache-cleanup.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/check-links.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/ci-scripts.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/clusterfuzzlite.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/codeql.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/copilot-code-review.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/copilot-setup-steps.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/crowdin.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/dependency-review.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/devcontainer.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/docker.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/doxygen.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/flatpak.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/ios.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/linux.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/lupdate.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/macos.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/mirror-gstreamer.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/pages.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/pr-checks.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/pre-commit.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/publish.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/px4-metadata.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/release.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/runner-images.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/scorecard.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/vm-builds.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/welcome.yml
+ WARN audit:audit{ident="unsound-ternary" input=Workflow(file:///tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/windows.yml)}: zizmor::audit::unsound_ternary: couldn't parse expression:  inputs.build_type || ''Release'' 
+ WARN audit:audit{ident="overprovisioned-secrets" input=Workflow(file:///tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/windows.yml)}: zizmor::audit::overprovisioned_secrets: couldn't parse expression:  inputs.build_type || ''Release'' 
+ WARN audit:audit{ident="unredacted-secrets" input=Workflow(file:///tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/windows.yml)}: zizmor::audit::unredacted_secrets: couldn't parse expression:  inputs.build_type || ''Release'' 
+ WARN audit:audit{ident="obfuscation" input=Workflow(file:///tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/windows.yml)}: zizmor::audit::obfuscation: couldn't parse expression:  inputs.build_type || ''Release'' 
+ WARN audit:audit{ident="secrets-outside-env" input=Workflow(file:///tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/windows.yml)}: zizmor::audit::secrets_outside_env: couldn't parse expression:  inputs.build_type || ''Release'' 
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/mavlink__qgroundcontrol/.github/workflows/windows.yml

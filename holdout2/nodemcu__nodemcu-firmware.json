@@ -1,0 +1,3432 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 145,
+              "end": 207
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 81,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 2853
+            }
+          },
+          "feature": "name: Create Release\n\non:\n  push:\n    tags:\n      - '3.*-release_*'\n\njobs:\n\n  build_luac_cross_win:\n\n    runs-on: windows-2019\n\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: true\n    - name: Build luac.cross.exe\n      run: |\n        set\n        \"%programfiles%\\git\\usr\\bin\\xargs\"\n        cd msvc\n        \"%programfiles(x86)%\\Microsoft Visual Studio\\2019\\Enterprise\\MSBuild\\Current\\Bin\\msbuild.exe\" /p:Configuration=Release /p:Platform=x64\n        mv luac-cross/x64/Release/luac.cross.exe ..\n      shell: cmd\n    - name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v2\n      with:\n        name: luac.cross_51_float_win\n        path: luac.cross.exe\n\n\n  Create_Release:\n    name: Create Release\n    needs: build_luac_cross_win\n    runs-on: ubuntu-22.04\n\n    steps:\n      - name: Set release name\n        run: |\n          echo \"RELEASE_NAME=${GITHUB_REF/*\\/}\" >> $GITHUB_ENV\n      - name: Create Release\n        id: create_release\n        uses: actions/create-release@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token\n        with:\n          tag_name: ${{env.RELEASE_NAME }}\n          release_name: ${{env.RELEASE_NAME }}\n          body: |\n            Please note that as per #3164 this project switched the default branch from `master` to `release` with the previous release. For the time being both are kept in sync as to ease the transition for our community. However, expect `master` to disappear sooner or later.\n\n            ## Breaking Changes\n            - Description - #<PR_Id>\n\n            ## New Modules\n            - [wiegand](https://nodemcu.readthedocs.io/en/latest/modules/wiegand/) C module - #3203\n\n            ##  Bug Fixes\n            Please see [the release milestone](https://github.com/nodemcu/nodemcu-firmware/milestone/16?closed=1) for details.\n\n            ## Deprecation\n            \n          prerelease: false\n          draft: true\n      - name: Download luac.cross\n        uses: actions/download-artifact@v4\n        with:\n          name: luac.cross_51_float_win\n          path: ./\n      - name: upload luac.cross to release\n        id: upload-luac-cross \n        uses: actions/upload-release-asset@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps \n          asset_path: ./luac.cross.exe\n          asset_name: luac.cross_${{env.RELEASE_NAME }}_x64_float_Lua51.exe\n          asset_content_type: application/x-msdownload\n",
+          "comments": [
+            "# This token is provided by Actions, you do not need to create your own token",
+            "# This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps "
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 30,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 78,
+              "end": 711
+            }
+          },
+          "feature": "  build_luac_cross_win:\n\n    runs-on: windows-2019\n\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: true\n    - name: Build luac.cross.exe\n      run: |\n        set\n        \"%programfiles%\\git\\usr\\bin\\xargs\"\n        cd msvc\n        \"%programfiles(x86)%\\Microsoft Visual Studio\\2019\\Enterprise\\MSBuild\\Current\\Bin\\msbuild.exe\" /p:Configuration=Release /p:Platform=x64\n        mv luac-cross/x64/Release/luac.cross.exe ..\n      shell: cmd\n    - name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v2\n      with:\n        name: luac.cross_51_float_win\n        path: luac.cross.exe",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 30,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 78,
+              "end": 711
+            }
+          },
+          "feature": "  build_luac_cross_win:\n\n    runs-on: windows-2019\n\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: true\n    - name: Build luac.cross.exe\n      run: |\n        set\n        \"%programfiles%\\git\\usr\\bin\\xargs\"\n        cd msvc\n        \"%programfiles(x86)%\\Microsoft Visual Studio\\2019\\Enterprise\\MSBuild\\Current\\Bin\\msbuild.exe\" /p:Configuration=Release /p:Platform=x64\n        mv luac-cross/x64/Release/luac.cross.exe ..\n      shell: cmd\n    - name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v2\n      with:\n        name: luac.cross_51_float_win\n        path: luac.cross.exe",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 2
+            },
+            "end_point": {
+              "row": 81,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 716,
+              "end": 2853
+            }
+          },
+          "feature": "  Create_Release:\n    name: Create Release\n    needs: build_luac_cross_win\n    runs-on: ubuntu-22.04\n\n    steps:\n      - name: Set release name\n        run: |\n          echo \"RELEASE_NAME=${GITHUB_REF/*\\/}\" >> $GITHUB_ENV\n      - name: Create Release\n        id: create_release\n        uses: actions/create-release@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token\n        with:\n          tag_name: ${{env.RELEASE_NAME }}\n          release_name: ${{env.RELEASE_NAME }}\n          body: |\n            Please note that as per #3164 this project switched the default branch from `master` to `release` with the previous release. For the time being both are kept in sync as to ease the transition for our community. However, expect `master` to disappear sooner or later.\n\n            ## Breaking Changes\n            - Description - #<PR_Id>\n\n            ## New Modules\n            - [wiegand](https://nodemcu.readthedocs.io/en/latest/modules/wiegand/) C module - #3203\n\n            ##  Bug Fixes\n            Please see [the release milestone](https://github.com/nodemcu/nodemcu-firmware/milestone/16?closed=1) for details.\n\n            ## Deprecation\n            \n          prerelease: false\n          draft: true\n      - name: Download luac.cross\n        uses: actions/download-artifact@v4\n        with:\n          name: luac.cross_51_float_win\n          path: ./\n      - name: upload luac.cross to release\n        id: upload-luac-cross \n        uses: actions/upload-release-asset@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps \n          asset_path: ./luac.cross.exe\n          asset_name: luac.cross_${{env.RELEASE_NAME }}_x64_float_Lua51.exe\n          asset_content_type: application/x-msdownload\n",
+          "comments": [
+            "# This token is provided by Actions, you do not need to create your own token",
+            "# This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps "
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 2
+            },
+            "end_point": {
+              "row": 81,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 716,
+              "end": 2853
+            }
+          },
+          "feature": "  Create_Release:\n    name: Create Release\n    needs: build_luac_cross_win\n    runs-on: ubuntu-22.04\n\n    steps:\n      - name: Set release name\n        run: |\n          echo \"RELEASE_NAME=${GITHUB_REF/*\\/}\" >> $GITHUB_ENV\n      - name: Create Release\n        id: create_release\n        uses: actions/create-release@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token\n        with:\n          tag_name: ${{env.RELEASE_NAME }}\n          release_name: ${{env.RELEASE_NAME }}\n          body: |\n            Please note that as per #3164 this project switched the default branch from `master` to `release` with the previous release. For the time being both are kept in sync as to ease the transition for our community. However, expect `master` to disappear sooner or later.\n\n            ## Breaking Changes\n            - Description - #<PR_Id>\n\n            ## New Modules\n            - [wiegand](https://nodemcu.readthedocs.io/en/latest/modules/wiegand/) C module - #3203\n\n            ##  Bug Fixes\n            Please see [the release milestone](https://github.com/nodemcu/nodemcu-firmware/milestone/16?closed=1) for details.\n\n            ## Deprecation\n            \n          prerelease: false\n          draft: true\n      - name: Download luac.cross\n        uses: actions/download-artifact@v4\n        with:\n          name: luac.cross_51_float_win\n          path: ./\n      - name: upload luac.cross to release\n        id: upload-luac-cross \n        uses: actions/upload-release-asset@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps \n          asset_path: ./luac.cross.exe\n          asset_name: luac.cross_${{env.RELEASE_NAME }}_x64_float_Lua51.exe\n          asset_content_type: application/x-msdownload\n",
+          "comments": [
+            "# This token is provided by Actions, you do not need to create your own token",
+            "# This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps "
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 145,
+              "end": 207
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 12
+            },
+            "end_point": {
+              "row": 14,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 151,
+              "end": 170
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 543,
+              "end": 711
+            }
+          },
+          "feature": "name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v2\n      with:\n        name: luac.cross_51_float_win\n        path: luac.cross.exe",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 12
+            },
+            "end_point": {
+              "row": 27,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 606,
+              "end": 632
+            }
+          },
+          "feature": "actions/upload-artifact@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 8
+            },
+            "end_point": {
+              "row": 65,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 944,
+              "end": 2017
+            }
+          },
+          "feature": "name: Create Release\n        id: create_release\n        uses: actions/create-release@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token\n        with:\n          tag_name: ${{env.RELEASE_NAME }}\n          release_name: ${{env.RELEASE_NAME }}\n          body: |\n            Please note that as per #3164 this project switched the default branch from `master` to `release` with the previous release. For the time being both are kept in sync as to ease the transition for our community. However, expect `master` to disappear sooner or later.\n\n            ## Breaking Changes\n            - Description - #<PR_Id>\n\n            ## New Modules\n            - [wiegand](https://nodemcu.readthedocs.io/en/latest/modules/wiegand/) C module - #3203\n\n            ##  Bug Fixes\n            Please see [the release milestone](https://github.com/nodemcu/nodemcu-firmware/milestone/16?closed=1) for details.\n\n            ## Deprecation\n            \n          prerelease: false\n          draft: true",
+          "comments": [
+            "# This token is provided by Actions, you do not need to create your own token"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/create-release@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 14
+            },
+            "end_point": {
+              "row": 44,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 1006,
+              "end": 1031
+            }
+          },
+          "feature": "actions/create-release@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 66,
+              "column": 8
+            },
+            "end_point": {
+              "row": 70,
+              "column": 18
+            },
+            "offset_span": {
+              "start": 2026,
+              "end": 2167
+            }
+          },
+          "feature": "name: Download luac.cross\n        uses: actions/download-artifact@v4\n        with:\n          name: luac.cross_51_float_win\n          path: ./",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 14
+            },
+            "end_point": {
+              "row": 67,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 2066,
+              "end": 2094
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 71,
+              "column": 8
+            },
+            "end_point": {
+              "row": 81,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2176,
+              "end": 2853
+            }
+          },
+          "feature": "name: upload luac.cross to release\n        id: upload-luac-cross \n        uses: actions/upload-release-asset@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps \n          asset_path: ./luac.cross.exe\n          asset_name: luac.cross_${{env.RELEASE_NAME }}_x64_float_Lua51.exe\n          asset_content_type: application/x-msdownload\n",
+          "comments": [
+            "# This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps "
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-release-asset@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 73,
+              "column": 14
+            },
+            "end_point": {
+              "row": 73,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 2256,
+              "end": 2287
+            }
+          },
+          "feature": "actions/upload-release-asset@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "archived-uses",
+    "desc": "action or reusable workflow from archived repository",
+    "url": "https://docs.zizmor.sh/audits/#archived-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 8
+            },
+            "end_point": {
+              "row": 42,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 944,
+              "end": 964
+            }
+          },
+          "feature": "name: Create Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "repository is archived",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/create-release"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 14
+            },
+            "end_point": {
+              "row": 44,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 1006,
+              "end": 1028
+            }
+          },
+          "feature": "actions/create-release@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "archived-uses",
+    "desc": "action or reusable workflow from archived repository",
+    "url": "https://docs.zizmor.sh/audits/#archived-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 71,
+              "column": 8
+            },
+            "end_point": {
+              "row": 71,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 2176,
+              "end": 2210
+            }
+          },
+          "feature": "name: upload luac.cross to release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "repository is archived",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Create_Release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-release-asset"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 73,
+              "column": 14
+            },
+            "end_point": {
+              "row": 73,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 2256,
+              "end": 2284
+            }
+          },
+          "feature": "actions/upload-release-asset@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "misfeature",
+    "desc": "usage of GitHub Actions misfeatures",
+    "url": "https://docs.zizmor.sh/audits/#misfeature",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "Windows CMD shell limits analysis",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 6
+            },
+            "end_point": {
+              "row": 17,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 214,
+              "end": 240
+            }
+          },
+          "feature": "name: Build luac.cross.exe",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/AutoCreateRelease.yml"
+            }
+          },
+          "annotation": "shell defined here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_luac_cross_win"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "shell"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 6
+            },
+            "end_point": {
+              "row": 24,
+              "column": 16
+            },
+            "offset_span": {
+              "start": 526,
+              "end": 536
+            }
+          },
+          "feature": "      shell: cmd",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 434,
+              "end": 496
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 104,
+              "column": 6
+            },
+            "end_point": {
+              "row": 107,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 2669,
+              "end": 2758
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 167,
+              "column": 6
+            },
+            "end_point": {
+              "row": 170,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 4502,
+              "end": 4591
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 241,
+              "column": 6
+            },
+            "end_point": {
+              "row": 243,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 6365,
+              "end": 6428
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "doc_check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 268,
+              "column": 6
+            },
+            "end_point": {
+              "row": 270,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 7180,
+              "end": 7243
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 275,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 7342
+            }
+          },
+          "feature": "name: CI\n\non:\n  push:\n    branches: [ release ]\n  pull_request:\n    branches: [ dev, release ]\n\njobs:\n\n\n  build:\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        include:\n          - lua_ver: 51\n            numbers: 'integral'  \n          - lua_ver: 53\n            numbers: '64bit'  \n    runs-on: ubuntu-22.04\n\n    env:\n      LUA: ${{ matrix.lua_ver }}\n\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: true\n    - run: pip install pyserial\n      shell: bash\n    - run: sudo apt install srecord\n      shell: bash\n    - name: Build firmware\n      if: matrix.numbers == 'float'\n      run: make\n      shell: bash\n    - name: Build integral firmware\n      if: ${{ matrix.numbers == 'integral' }}\n      run: |\n        make EXTRA_CCFLAGS=\"-DLUA_NUMBER_INTEGRAL\"\n        mv luac.cross.int luac.cross\n      shell: bash\n    - name: Build 64bit firmware\n      if: ${{ matrix.numbers == '64bit' }}\n      run: |\n        make EXTRA_CCFLAGS=\"-DLUA_NUMBER_64BITS\"\n      shell: bash\n    - name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: luac.cross\n\n# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.\n# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153\n# => disable the Windows jobs for now\n\n  # build_luac_cross_win:\n\n  #   runs-on: windows-2022\n\n  #   steps:\n  #   - uses: actions/checkout@v4\n  #     with:\n  #       submodules: true\n  #   - name: Build luac.cross.exe\n  #     run: |\n  #       set\n  #       \"C:\\msys64\\usr\\bin\\xargs.exe\"\n  #       cd msvc\n  #       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64\n  #       mv luac-cross/x64/Release/luac.cross.exe ..\n  #     shell: cmd\n  #   - name: Upload luac.cross\n  #     if: ${{ success() }}\n  #     uses: actions/upload-artifact@v4\n  #     with:\n  #       name: luac.cross_51_float_win\n  #       path: luac.cross.exe\n\n\n  compile_lua:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        filter: [ 'cat' ]\n        include:\n          - lua_ver: 51\n            numbers: 'integral'\n            filter: 'grep -v \"lua_modules/lm92/lm92.lua\\|lua_modules/hdc1000/HDC1000.lua\\|lua_examples/u8g2/graphics_test.lua\"'  \n          - lua_ver: 53\n            numbers: '64bit'  \n            filter: 'cat'\n    needs: build\n    runs-on: ubuntu-22.04\n\n    steps:\n    - name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./\n    - name: Fix file permission\n      run: chmod +x luac.cross\n    - name: compile Lua\n      run: |\n        find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo\n        find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p\n      shell: bash\n\n\n  # compile_lua_win:\n\n  #   strategy:\n  #     fail-fast: false\n  #     matrix:\n  #       lua_ver: [51]\n  #       numbers: ['float']\n  #       filter: [ 'cat' ]\n  #   needs: build_luac_cross_win\n  #   runs-on: windows-latest\n\n  #   steps:\n  #   - name: Checkout repo\n  #     uses: actions/checkout@v4\n  #     with:\n  #       submodules: false\n  #   - name: Download luac.cross\n  #     uses: actions/download-artifact@v4\n  #     with:\n  #       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win\n  #       path: ./\n  #   - name: compile Lua\n  #     run: |\n  #       PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"\n  #       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo\n  #       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p\n  #     shell: bash\n\n\n  NTest:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        include:\n          - lua_ver: 51\n            numbers: 'integral'  \n          - lua_ver: 53\n            numbers: '64bit'  \n    needs: build\n    runs-on: ubuntu-22.04\n\n    steps:\n    - name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./\n    - name: Fix file permission\n      run: chmod +x luac.cross\n    - name: NTest selfcheck\n      run: |\n        cd tests/NTest\n        ../../luac.cross -e ../NTest/NTest_NTest.lua | tee log\n        grep \"failed. 0\" log\n      shell: bash\n    - name: NTest hosttests\n      run: |\n        cd tests\n        cp NTest/NTest.lua .\n        ../luac.cross -e NTest_lua.lua | tee log\n        (if grep  \" ==>  \" log ; then exit 1 ; fi)\n      shell: bash\n\n\n  # NTest_win:\n\n  #   strategy:\n  #     fail-fast: false\n  #     matrix:\n  #       lua_ver: [51]\n  #       numbers: ['float']\n  #   needs: build_luac_cross_win\n  #   runs-on: windows-latest\n\n  #   steps:\n  #   - name: Checkout repo\n  #     uses: actions/checkout@v4\n  #     with:\n  #       submodules: false\n  #   - name: Download luac.cross\n  #     uses: actions/download-artifact@v4\n  #     with:\n  #       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win\n  #       path: ./\n  #   - name: NTest selfcheck\n  #     run: |\n  #       cd tests/NTest\n  #       ../../luac.cross.exe -e ../NTest/NTest_NTest.lua | tee log\n  #       grep \"failed. 0\" log\n  #     shell: bash\n  #   - name: NTest hosttests\n  #     run: |\n  #       cd tests\n  #       cp NTest/NTest.lua .\n  #       ../luac.cross.exe -e NTest_lua.lua | tee log\n  #       (if grep  \" ==>  \" log ; then exit 1 ; fi)\n  #     shell: bash\n\n\n  luacheck:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - os: 'linux'\n            vm: 'ubuntu-22.04'\n          - os: 'windows'\n            vm: 'windows-latest'\n    runs-on: ${{ matrix.vm }} \n      \n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: false\n    - run: sudo apt install luarocks\n      if : matrix.os == 'linux'\n      shell: bash\n    - name: get luacheck.exe  # is also done in the travis script but in this action it does not run in bash\n      if : matrix.os == 'windows'\n      run: |\n        mkdir cache\n        C:msys64\\usr\\bin\\wget.exe --tries=5 --timeout=10 --waitretry=10 --read-timeout=10 --retry-connrefused -O cache/luacheck.exe https://github.com/mpeterv/luacheck/releases/download/0.23.0/luacheck.exe\n      shell: cmd\n    - name: luacheck\n      run: |\n        PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"\n        ./tools/travis/run-luacheck-${{ matrix.os }}.sh\n      shell: bash\n\n\n\n  doc_check:\n\n    strategy:\n      fail-fast: false\n    runs-on: ubuntu-22.04\n      \n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: all_modules_linked\n      run: ./tools/check_docs_module_linkage.sh\n      shell: bash\n\n",
+          "comments": [
+            "# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.",
+            "# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153",
+            "# => disable the Windows jobs for now",
+            "# build_luac_cross_win:",
+            "#   runs-on: windows-2022",
+            "#   steps:",
+            "#   - uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: true",
+            "#   - name: Build luac.cross.exe",
+            "#     run: |",
+            "#       set",
+            "#       \"C:\\msys64\\usr\\bin\\xargs.exe\"",
+            "#       cd msvc",
+            "#       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64",
+            "#       mv luac-cross/x64/Release/luac.cross.exe ..",
+            "#     shell: cmd",
+            "#   - name: Upload luac.cross",
+            "#     if: ${{ success() }}",
+            "#     uses: actions/upload-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_51_float_win",
+            "#       path: luac.cross.exe",
+            "# compile_lua_win:",
+            "#   strategy:",
+            "#     fail-fast: false",
+            "#     matrix:",
+            "#       lua_ver: [51]",
+            "#       numbers: ['float']",
+            "#       filter: [ 'cat' ]",
+            "#   needs: build_luac_cross_win",
+            "#   runs-on: windows-latest",
+            "#   steps:",
+            "#   - name: Checkout repo",
+            "#     uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: false",
+            "#   - name: Download luac.cross",
+            "#     uses: actions/download-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win",
+            "#       path: ./",
+            "#   - name: compile Lua",
+            "#     run: |",
+            "#       PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"",
+            "#       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo",
+            "#       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p",
+            "#     shell: bash",
+            "# NTest_win:",
+            "#   strategy:",
+            "#     fail-fast: false",
+            "#     matrix:",
+            "#       lua_ver: [51]",
+            "#       numbers: ['float']",
+            "#   needs: build_luac_cross_win",
+            "#   runs-on: windows-latest",
+            "#   steps:",
+            "#   - name: Checkout repo",
+            "#     uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: false",
+            "#   - name: Download luac.cross",
+            "#     uses: actions/download-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win",
+            "#       path: ./",
+            "#   - name: NTest selfcheck",
+            "#     run: |",
+            "#       cd tests/NTest",
+            "#       ../../luac.cross.exe -e ../NTest/NTest_NTest.lua | tee log",
+            "#       grep \"failed. 0\" log",
+            "#     shell: bash",
+            "#   - name: NTest hosttests",
+            "#     run: |",
+            "#       cd tests",
+            "#       cp NTest/NTest.lua .",
+            "#       ../luac.cross.exe -e NTest_lua.lua | tee log",
+            "#       (if grep  \" ==>  \" log ; then exit 1 ; fi)",
+            "#     shell: bash",
+            "# is also done in the travis script but in this action it does not run in bash"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 82,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 106,
+              "end": 2175
+            }
+          },
+          "feature": "  build:\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        include:\n          - lua_ver: 51\n            numbers: 'integral'  \n          - lua_ver: 53\n            numbers: '64bit'  \n    runs-on: ubuntu-22.04\n\n    env:\n      LUA: ${{ matrix.lua_ver }}\n\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: true\n    - run: pip install pyserial\n      shell: bash\n    - run: sudo apt install srecord\n      shell: bash\n    - name: Build firmware\n      if: matrix.numbers == 'float'\n      run: make\n      shell: bash\n    - name: Build integral firmware\n      if: ${{ matrix.numbers == 'integral' }}\n      run: |\n        make EXTRA_CCFLAGS=\"-DLUA_NUMBER_INTEGRAL\"\n        mv luac.cross.int luac.cross\n      shell: bash\n    - name: Build 64bit firmware\n      if: ${{ matrix.numbers == '64bit' }}\n      run: |\n        make EXTRA_CCFLAGS=\"-DLUA_NUMBER_64BITS\"\n      shell: bash\n    - name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: luac.cross\n\n# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.\n# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153\n# => disable the Windows jobs for now\n\n  # build_luac_cross_win:\n\n  #   runs-on: windows-2022\n\n  #   steps:\n  #   - uses: actions/checkout@v4\n  #     with:\n  #       submodules: true\n  #   - name: Build luac.cross.exe\n  #     run: |\n  #       set\n  #       \"C:\\msys64\\usr\\bin\\xargs.exe\"\n  #       cd msvc\n  #       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64\n  #       mv luac-cross/x64/Release/luac.cross.exe ..\n  #     shell: cmd\n  #   - name: Upload luac.cross\n  #     if: ${{ success() }}\n  #     uses: actions/upload-artifact@v4\n  #     with:\n  #       name: luac.cross_51_float_win\n  #       path: luac.cross.exe",
+          "comments": [
+            "# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.",
+            "# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153",
+            "# => disable the Windows jobs for now",
+            "# build_luac_cross_win:",
+            "#   runs-on: windows-2022",
+            "#   steps:",
+            "#   - uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: true",
+            "#   - name: Build luac.cross.exe",
+            "#     run: |",
+            "#       set",
+            "#       \"C:\\msys64\\usr\\bin\\xargs.exe\"",
+            "#       cd msvc",
+            "#       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64",
+            "#       mv luac-cross/x64/Release/luac.cross.exe ..",
+            "#     shell: cmd",
+            "#   - name: Upload luac.cross",
+            "#     if: ${{ success() }}",
+            "#     uses: actions/upload-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_51_float_win",
+            "#       path: luac.cross.exe"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 82,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 106,
+              "end": 2175
+            }
+          },
+          "feature": "  build:\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        include:\n          - lua_ver: 51\n            numbers: 'integral'  \n          - lua_ver: 53\n            numbers: '64bit'  \n    runs-on: ubuntu-22.04\n\n    env:\n      LUA: ${{ matrix.lua_ver }}\n\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: true\n    - run: pip install pyserial\n      shell: bash\n    - run: sudo apt install srecord\n      shell: bash\n    - name: Build firmware\n      if: matrix.numbers == 'float'\n      run: make\n      shell: bash\n    - name: Build integral firmware\n      if: ${{ matrix.numbers == 'integral' }}\n      run: |\n        make EXTRA_CCFLAGS=\"-DLUA_NUMBER_INTEGRAL\"\n        mv luac.cross.int luac.cross\n      shell: bash\n    - name: Build 64bit firmware\n      if: ${{ matrix.numbers == '64bit' }}\n      run: |\n        make EXTRA_CCFLAGS=\"-DLUA_NUMBER_64BITS\"\n      shell: bash\n    - name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: luac.cross\n\n# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.\n# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153\n# => disable the Windows jobs for now\n\n  # build_luac_cross_win:\n\n  #   runs-on: windows-2022\n\n  #   steps:\n  #   - uses: actions/checkout@v4\n  #     with:\n  #       submodules: true\n  #   - name: Build luac.cross.exe\n  #     run: |\n  #       set\n  #       \"C:\\msys64\\usr\\bin\\xargs.exe\"\n  #       cd msvc\n  #       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64\n  #       mv luac-cross/x64/Release/luac.cross.exe ..\n  #     shell: cmd\n  #   - name: Upload luac.cross\n  #     if: ${{ success() }}\n  #     uses: actions/upload-artifact@v4\n  #     with:\n  #       name: luac.cross_51_float_win\n  #       path: luac.cross.exe",
+          "comments": [
+            "# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.",
+            "# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153",
+            "# => disable the Windows jobs for now",
+            "# build_luac_cross_win:",
+            "#   runs-on: windows-2022",
+            "#   steps:",
+            "#   - uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: true",
+            "#   - name: Build luac.cross.exe",
+            "#     run: |",
+            "#       set",
+            "#       \"C:\\msys64\\usr\\bin\\xargs.exe\"",
+            "#       cd msvc",
+            "#       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64",
+            "#       mv luac-cross/x64/Release/luac.cross.exe ..",
+            "#     shell: cmd",
+            "#   - name: Upload luac.cross",
+            "#     if: ${{ success() }}",
+            "#     uses: actions/upload-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_51_float_win",
+            "#       path: luac.cross.exe"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 2
+            },
+            "end_point": {
+              "row": 148,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 2180,
+              "end": 4194
+            }
+          },
+          "feature": "  compile_lua:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        filter: [ 'cat' ]\n        include:\n          - lua_ver: 51\n            numbers: 'integral'\n            filter: 'grep -v \"lua_modules/lm92/lm92.lua\\|lua_modules/hdc1000/HDC1000.lua\\|lua_examples/u8g2/graphics_test.lua\"'  \n          - lua_ver: 53\n            numbers: '64bit'  \n            filter: 'cat'\n    needs: build\n    runs-on: ubuntu-22.04\n\n    steps:\n    - name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./\n    - name: Fix file permission\n      run: chmod +x luac.cross\n    - name: compile Lua\n      run: |\n        find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo\n        find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p\n      shell: bash\n\n\n  # compile_lua_win:\n\n  #   strategy:\n  #     fail-fast: false\n  #     matrix:\n  #       lua_ver: [51]\n  #       numbers: ['float']\n  #       filter: [ 'cat' ]\n  #   needs: build_luac_cross_win\n  #   runs-on: windows-latest\n\n  #   steps:\n  #   - name: Checkout repo\n  #     uses: actions/checkout@v4\n  #     with:\n  #       submodules: false\n  #   - name: Download luac.cross\n  #     uses: actions/download-artifact@v4\n  #     with:\n  #       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win\n  #       path: ./\n  #   - name: compile Lua\n  #     run: |\n  #       PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"\n  #       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo\n  #       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p\n  #     shell: bash",
+          "comments": [
+            "# compile_lua_win:",
+            "#   strategy:",
+            "#     fail-fast: false",
+            "#     matrix:",
+            "#       lua_ver: [51]",
+            "#       numbers: ['float']",
+            "#       filter: [ 'cat' ]",
+            "#   needs: build_luac_cross_win",
+            "#   runs-on: windows-latest",
+            "#   steps:",
+            "#   - name: Checkout repo",
+            "#     uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: false",
+            "#   - name: Download luac.cross",
+            "#     uses: actions/download-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win",
+            "#       path: ./",
+            "#   - name: compile Lua",
+            "#     run: |",
+            "#       PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"",
+            "#       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo",
+            "#       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p",
+            "#     shell: bash"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 2
+            },
+            "end_point": {
+              "row": 148,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 2180,
+              "end": 4194
+            }
+          },
+          "feature": "  compile_lua:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        filter: [ 'cat' ]\n        include:\n          - lua_ver: 51\n            numbers: 'integral'\n            filter: 'grep -v \"lua_modules/lm92/lm92.lua\\|lua_modules/hdc1000/HDC1000.lua\\|lua_examples/u8g2/graphics_test.lua\"'  \n          - lua_ver: 53\n            numbers: '64bit'  \n            filter: 'cat'\n    needs: build\n    runs-on: ubuntu-22.04\n\n    steps:\n    - name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./\n    - name: Fix file permission\n      run: chmod +x luac.cross\n    - name: compile Lua\n      run: |\n        find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo\n        find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p\n      shell: bash\n\n\n  # compile_lua_win:\n\n  #   strategy:\n  #     fail-fast: false\n  #     matrix:\n  #       lua_ver: [51]\n  #       numbers: ['float']\n  #       filter: [ 'cat' ]\n  #   needs: build_luac_cross_win\n  #   runs-on: windows-latest\n\n  #   steps:\n  #   - name: Checkout repo\n  #     uses: actions/checkout@v4\n  #     with:\n  #       submodules: false\n  #   - name: Download luac.cross\n  #     uses: actions/download-artifact@v4\n  #     with:\n  #       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win\n  #       path: ./\n  #   - name: compile Lua\n  #     run: |\n  #       PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"\n  #       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo\n  #       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p\n  #     shell: bash",
+          "comments": [
+            "# compile_lua_win:",
+            "#   strategy:",
+            "#     fail-fast: false",
+            "#     matrix:",
+            "#       lua_ver: [51]",
+            "#       numbers: ['float']",
+            "#       filter: [ 'cat' ]",
+            "#   needs: build_luac_cross_win",
+            "#   runs-on: windows-latest",
+            "#   steps:",
+            "#   - name: Checkout repo",
+            "#     uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: false",
+            "#   - name: Download luac.cross",
+            "#     uses: actions/download-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win",
+            "#       path: ./",
+            "#   - name: compile Lua",
+            "#     run: |",
+            "#       PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"",
+            "#       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" echo",
+            "#       find lua_modules lua_examples tests/NTest* -iname \"*.lua\" | ${{ matrix.filter }} | xargs --delimiter=\"\\n\" ./luac.cross -p",
+            "#     shell: bash"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 151,
+              "column": 2
+            },
+            "end_point": {
+              "row": 225,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 4199,
+              "end": 6112
+            }
+          },
+          "feature": "  NTest:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        include:\n          - lua_ver: 51\n            numbers: 'integral'  \n          - lua_ver: 53\n            numbers: '64bit'  \n    needs: build\n    runs-on: ubuntu-22.04\n\n    steps:\n    - name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./\n    - name: Fix file permission\n      run: chmod +x luac.cross\n    - name: NTest selfcheck\n      run: |\n        cd tests/NTest\n        ../../luac.cross -e ../NTest/NTest_NTest.lua | tee log\n        grep \"failed. 0\" log\n      shell: bash\n    - name: NTest hosttests\n      run: |\n        cd tests\n        cp NTest/NTest.lua .\n        ../luac.cross -e NTest_lua.lua | tee log\n        (if grep  \" ==>  \" log ; then exit 1 ; fi)\n      shell: bash\n\n\n  # NTest_win:\n\n  #   strategy:\n  #     fail-fast: false\n  #     matrix:\n  #       lua_ver: [51]\n  #       numbers: ['float']\n  #   needs: build_luac_cross_win\n  #   runs-on: windows-latest\n\n  #   steps:\n  #   - name: Checkout repo\n  #     uses: actions/checkout@v4\n  #     with:\n  #       submodules: false\n  #   - name: Download luac.cross\n  #     uses: actions/download-artifact@v4\n  #     with:\n  #       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win\n  #       path: ./\n  #   - name: NTest selfcheck\n  #     run: |\n  #       cd tests/NTest\n  #       ../../luac.cross.exe -e ../NTest/NTest_NTest.lua | tee log\n  #       grep \"failed. 0\" log\n  #     shell: bash\n  #   - name: NTest hosttests\n  #     run: |\n  #       cd tests\n  #       cp NTest/NTest.lua .\n  #       ../luac.cross.exe -e NTest_lua.lua | tee log\n  #       (if grep  \" ==>  \" log ; then exit 1 ; fi)\n  #     shell: bash",
+          "comments": [
+            "# NTest_win:",
+            "#   strategy:",
+            "#     fail-fast: false",
+            "#     matrix:",
+            "#       lua_ver: [51]",
+            "#       numbers: ['float']",
+            "#   needs: build_luac_cross_win",
+            "#   runs-on: windows-latest",
+            "#   steps:",
+            "#   - name: Checkout repo",
+            "#     uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: false",
+            "#   - name: Download luac.cross",
+            "#     uses: actions/download-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win",
+            "#       path: ./",
+            "#   - name: NTest selfcheck",
+            "#     run: |",
+            "#       cd tests/NTest",
+            "#       ../../luac.cross.exe -e ../NTest/NTest_NTest.lua | tee log",
+            "#       grep \"failed. 0\" log",
+            "#     shell: bash",
+            "#   - name: NTest hosttests",
+            "#     run: |",
+            "#       cd tests",
+            "#       cp NTest/NTest.lua .",
+            "#       ../luac.cross.exe -e NTest_lua.lua | tee log",
+            "#       (if grep  \" ==>  \" log ; then exit 1 ; fi)",
+            "#     shell: bash"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 151,
+              "column": 2
+            },
+            "end_point": {
+              "row": 225,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 4199,
+              "end": 6112
+            }
+          },
+          "feature": "  NTest:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        lua_ver: [51, 53]\n        numbers: ['float']\n        include:\n          - lua_ver: 51\n            numbers: 'integral'  \n          - lua_ver: 53\n            numbers: '64bit'  \n    needs: build\n    runs-on: ubuntu-22.04\n\n    steps:\n    - name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./\n    - name: Fix file permission\n      run: chmod +x luac.cross\n    - name: NTest selfcheck\n      run: |\n        cd tests/NTest\n        ../../luac.cross -e ../NTest/NTest_NTest.lua | tee log\n        grep \"failed. 0\" log\n      shell: bash\n    - name: NTest hosttests\n      run: |\n        cd tests\n        cp NTest/NTest.lua .\n        ../luac.cross -e NTest_lua.lua | tee log\n        (if grep  \" ==>  \" log ; then exit 1 ; fi)\n      shell: bash\n\n\n  # NTest_win:\n\n  #   strategy:\n  #     fail-fast: false\n  #     matrix:\n  #       lua_ver: [51]\n  #       numbers: ['float']\n  #   needs: build_luac_cross_win\n  #   runs-on: windows-latest\n\n  #   steps:\n  #   - name: Checkout repo\n  #     uses: actions/checkout@v4\n  #     with:\n  #       submodules: false\n  #   - name: Download luac.cross\n  #     uses: actions/download-artifact@v4\n  #     with:\n  #       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win\n  #       path: ./\n  #   - name: NTest selfcheck\n  #     run: |\n  #       cd tests/NTest\n  #       ../../luac.cross.exe -e ../NTest/NTest_NTest.lua | tee log\n  #       grep \"failed. 0\" log\n  #     shell: bash\n  #   - name: NTest hosttests\n  #     run: |\n  #       cd tests\n  #       cp NTest/NTest.lua .\n  #       ../luac.cross.exe -e NTest_lua.lua | tee log\n  #       (if grep  \" ==>  \" log ; then exit 1 ; fi)\n  #     shell: bash",
+          "comments": [
+            "# NTest_win:",
+            "#   strategy:",
+            "#     fail-fast: false",
+            "#     matrix:",
+            "#       lua_ver: [51]",
+            "#       numbers: ['float']",
+            "#   needs: build_luac_cross_win",
+            "#   runs-on: windows-latest",
+            "#   steps:",
+            "#   - name: Checkout repo",
+            "#     uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: false",
+            "#   - name: Download luac.cross",
+            "#     uses: actions/download-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}_win",
+            "#       path: ./",
+            "#   - name: NTest selfcheck",
+            "#     run: |",
+            "#       cd tests/NTest",
+            "#       ../../luac.cross.exe -e ../NTest/NTest_NTest.lua | tee log",
+            "#       grep \"failed. 0\" log",
+            "#     shell: bash",
+            "#   - name: NTest hosttests",
+            "#     run: |",
+            "#       cd tests",
+            "#       cp NTest/NTest.lua .",
+            "#       ../luac.cross.exe -e NTest_lua.lua | tee log",
+            "#       (if grep  \" ==>  \" log ; then exit 1 ; fi)",
+            "#     shell: bash"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 228,
+              "column": 2
+            },
+            "end_point": {
+              "row": 257,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 6117,
+              "end": 7075
+            }
+          },
+          "feature": "  luacheck:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - os: 'linux'\n            vm: 'ubuntu-22.04'\n          - os: 'windows'\n            vm: 'windows-latest'\n    runs-on: ${{ matrix.vm }} \n      \n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: false\n    - run: sudo apt install luarocks\n      if : matrix.os == 'linux'\n      shell: bash\n    - name: get luacheck.exe  # is also done in the travis script but in this action it does not run in bash\n      if : matrix.os == 'windows'\n      run: |\n        mkdir cache\n        C:msys64\\usr\\bin\\wget.exe --tries=5 --timeout=10 --waitretry=10 --read-timeout=10 --retry-connrefused -O cache/luacheck.exe https://github.com/mpeterv/luacheck/releases/download/0.23.0/luacheck.exe\n      shell: cmd\n    - name: luacheck\n      run: |\n        PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"\n        ./tools/travis/run-luacheck-${{ matrix.os }}.sh\n      shell: bash",
+          "comments": [
+            "# is also done in the travis script but in this action it does not run in bash"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 228,
+              "column": 2
+            },
+            "end_point": {
+              "row": 257,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 6117,
+              "end": 7075
+            }
+          },
+          "feature": "  luacheck:\n\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - os: 'linux'\n            vm: 'ubuntu-22.04'\n          - os: 'windows'\n            vm: 'windows-latest'\n    runs-on: ${{ matrix.vm }} \n      \n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: false\n    - run: sudo apt install luarocks\n      if : matrix.os == 'linux'\n      shell: bash\n    - name: get luacheck.exe  # is also done in the travis script but in this action it does not run in bash\n      if : matrix.os == 'windows'\n      run: |\n        mkdir cache\n        C:msys64\\usr\\bin\\wget.exe --tries=5 --timeout=10 --waitretry=10 --read-timeout=10 --retry-connrefused -O cache/luacheck.exe https://github.com/mpeterv/luacheck/releases/download/0.23.0/luacheck.exe\n      shell: cmd\n    - name: luacheck\n      run: |\n        PATH=\"/C/Program\\ Files/Git/usr/bin:${PATH}\"\n        ./tools/travis/run-luacheck-${{ matrix.os }}.sh\n      shell: bash",
+          "comments": [
+            "# is also done in the travis script but in this action it does not run in bash"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "doc_check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 261,
+              "column": 2
+            },
+            "end_point": {
+              "row": 275,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7081,
+              "end": 7342
+            }
+          },
+          "feature": "  doc_check:\n\n    strategy:\n      fail-fast: false\n    runs-on: ubuntu-22.04\n      \n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: all_modules_linked\n      run: ./tools/check_docs_module_linkage.sh\n      shell: bash\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "doc_check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 261,
+              "column": 2
+            },
+            "end_point": {
+              "row": 275,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7081,
+              "end": 7342
+            }
+          },
+          "feature": "  doc_check:\n\n    strategy:\n      fail-fast: false\n    runs-on: ubuntu-22.04\n      \n    steps:\n    - uses: actions/checkout@v4\n      with:\n        submodules: false\n    - name: all_modules_linked\n      run: ./tools/check_docs_module_linkage.sh\n      shell: bash\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 434,
+              "end": 496
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 12
+            },
+            "end_point": {
+              "row": 28,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 440,
+              "end": 459
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 50,
+              "column": 6
+            },
+            "end_point": {
+              "row": 82,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 1061,
+              "end": 2175
+            }
+          },
+          "feature": "name: Upload luac.cross\n      if: ${{ success() }}\n      uses: actions/upload-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: luac.cross\n\n# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.\n# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153\n# => disable the Windows jobs for now\n\n  # build_luac_cross_win:\n\n  #   runs-on: windows-2022\n\n  #   steps:\n  #   - uses: actions/checkout@v4\n  #     with:\n  #       submodules: true\n  #   - name: Build luac.cross.exe\n  #     run: |\n  #       set\n  #       \"C:\\msys64\\usr\\bin\\xargs.exe\"\n  #       cd msvc\n  #       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64\n  #       mv luac-cross/x64/Release/luac.cross.exe ..\n  #     shell: cmd\n  #   - name: Upload luac.cross\n  #     if: ${{ success() }}\n  #     uses: actions/upload-artifact@v4\n  #     with:\n  #       name: luac.cross_51_float_win\n  #       path: luac.cross.exe",
+          "comments": [
+            "# The files in the 'msvc' folder would need to be updated to be compatible with VS 2022.",
+            "# Sample job (that failed): https://github.com/nodemcu/nodemcu-firmware/actions/runs/17306868602/job/49131917376#step:3:153",
+            "# => disable the Windows jobs for now",
+            "# build_luac_cross_win:",
+            "#   runs-on: windows-2022",
+            "#   steps:",
+            "#   - uses: actions/checkout@v4",
+            "#     with:",
+            "#       submodules: true",
+            "#   - name: Build luac.cross.exe",
+            "#     run: |",
+            "#       set",
+            "#       \"C:\\msys64\\usr\\bin\\xargs.exe\"",
+            "#       cd msvc",
+            "#       \"%programfiles%\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\MSBuild.exe\" /p:Configuration=Release /p:Platform=x64",
+            "#       mv luac-cross/x64/Release/luac.cross.exe ..",
+            "#     shell: cmd",
+            "#   - name: Upload luac.cross",
+            "#     if: ${{ success() }}",
+            "#     uses: actions/upload-artifact@v4",
+            "#     with:",
+            "#       name: luac.cross_51_float_win",
+            "#       path: luac.cross.exe"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 12
+            },
+            "end_point": {
+              "row": 52,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1124,
+              "end": 1150
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 104,
+              "column": 6
+            },
+            "end_point": {
+              "row": 107,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 2669,
+              "end": 2758
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 105,
+              "column": 12
+            },
+            "end_point": {
+              "row": 105,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2701,
+              "end": 2720
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 108,
+              "column": 6
+            },
+            "end_point": {
+              "row": 112,
+              "column": 16
+            },
+            "offset_span": {
+              "start": 2765,
+              "end": 2929
+            }
+          },
+          "feature": "name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "compile_lua"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 109,
+              "column": 12
+            },
+            "end_point": {
+              "row": 109,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 2803,
+              "end": 2831
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 167,
+              "column": 6
+            },
+            "end_point": {
+              "row": 170,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 4502,
+              "end": 4591
+            }
+          },
+          "feature": "name: Checkout repo\n      uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 168,
+              "column": 12
+            },
+            "end_point": {
+              "row": 168,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 4534,
+              "end": 4553
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 171,
+              "column": 6
+            },
+            "end_point": {
+              "row": 175,
+              "column": 16
+            },
+            "offset_span": {
+              "start": 4598,
+              "end": 4762
+            }
+          },
+          "feature": "name: Download luac.cross\n      uses: actions/download-artifact@v4\n      with:\n        name: luac.cross_${{ matrix.lua_ver }}_${{ matrix.numbers }}\n        path: ./",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "NTest"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 172,
+              "column": 12
+            },
+            "end_point": {
+              "row": 172,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 4636,
+              "end": 4664
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 241,
+              "column": 6
+            },
+            "end_point": {
+              "row": 243,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 6365,
+              "end": 6428
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 241,
+              "column": 12
+            },
+            "end_point": {
+              "row": 241,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 6371,
+              "end": 6390
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "doc_check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 268,
+              "column": 6
+            },
+            "end_point": {
+              "row": 270,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 7180,
+              "end": 7243
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "doc_check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 268,
+              "column": 12
+            },
+            "end_point": {
+              "row": 268,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 7186,
+              "end": 7205
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "misfeature",
+    "desc": "usage of GitHub Actions misfeatures",
+    "url": "https://docs.zizmor.sh/audits/#misfeature",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "Windows CMD shell limits analysis",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 247,
+              "column": 6
+            },
+            "end_point": {
+              "row": 247,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 6522,
+              "end": 6544
+            }
+          },
+          "feature": "name: get luacheck.exe",
+          "comments": [
+            "# is also done in the travis script but in this action it does not run in bash"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/nodemcu__nodemcu-firmware/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "shell defined here",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "luacheck"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "shell"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 252,
+              "column": 6
+            },
+            "end_point": {
+              "row": 252,
+              "column": 16
+            },
+            "offset_span": {
+              "start": 6904,
+              "end": 6914
+            }
+          },
+          "feature": "      shell: cmd",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

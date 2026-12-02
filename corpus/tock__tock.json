@@ -1,0 +1,4716 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 26,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 802,
+              "end": 827
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 26,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 802,
+              "end": 827
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 14
+            },
+            "end_point": {
+              "row": 26,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 808,
+              "end": 827
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 8
+            },
+            "end_point": {
+              "row": 30,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 836,
+              "end": 939
+            }
+          },
+          "feature": "name: Set up Python\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.x'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/benchmarks.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "benchmarks"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 14
+            },
+            "end_point": {
+              "row": 28,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 870,
+              "end": 893
+            }
+          },
+          "feature": "actions/setup-python@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 8
+            },
+            "end_point": {
+              "row": 35,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 805,
+              "end": 830
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2202,
+              "end": 2227
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "issues: write is overly broad at the workflow level",
+          "route": {
+            "route": [
+              {
+                "Key": "permissions"
+              },
+              {
+                "Key": "issues"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 2
+            },
+            "end_point": {
+              "row": 21,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 579,
+              "end": 592
+            }
+          },
+          "feature": "  issues: write",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 8
+            },
+            "end_point": {
+              "row": 35,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 805,
+              "end": 830
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 35,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 811,
+              "end": 830
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 49,
+              "column": 8
+            },
+            "end_point": {
+              "row": 53,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 1146,
+              "end": 1316
+            }
+          },
+          "feature": "name: upload-build-artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: build-artifacts-${{ matrix.os }}\n          path: tools/ci/ci-artifacts",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 50,
+              "column": 14
+            },
+            "end_point": {
+              "row": 50,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 1189,
+              "end": 1215
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 55,
+              "column": 8
+            },
+            "end_point": {
+              "row": 61,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 1326,
+              "end": 1572
+            }
+          },
+          "feature": "name: Create Issue on Failed Workflow\n        if: failure()\n        uses: JasonEtco/create-an-issue@v2\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          filename: .github/ci_nightly_failure_issue_template.md",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "JasonEtco/create-an-issue@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 14
+            },
+            "end_point": {
+              "row": 57,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1400,
+              "end": 1428
+            }
+          },
+          "feature": "JasonEtco/create-an-issue@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2202,
+              "end": 2227
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 85,
+              "column": 14
+            },
+            "end_point": {
+              "row": 85,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2208,
+              "end": 2227
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 97,
+              "column": 8
+            },
+            "end_point": {
+              "row": 104,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2537,
+              "end": 2784
+            }
+          },
+          "feature": "name: Create Issue on Failed Workflow\n        if: failure()\n        uses: JasonEtco/create-an-issue@v2\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          filename: .github/ci_nightly_failure_issue_template.md\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "JasonEtco/create-an-issue@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 99,
+              "column": 14
+            },
+            "end_point": {
+              "row": 99,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 2611,
+              "end": 2639
+            }
+          },
+          "feature": "JasonEtco/create-an-issue@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-format"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 8
+            },
+            "end_point": {
+              "row": 34,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1071,
+              "end": 1096
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-clippy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 8
+            },
+            "end_point": {
+              "row": 52,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1608,
+              "end": 1633
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 8
+            },
+            "end_point": {
+              "row": 63,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1819,
+              "end": 1844
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 157,
+              "column": 8
+            },
+            "end_point": {
+              "row": 157,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 5859,
+              "end": 5884
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-flux"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 187,
+              "column": 8
+            },
+            "end_point": {
+              "row": 187,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 6687,
+              "end": 6712
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-format"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 8
+            },
+            "end_point": {
+              "row": 34,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1071,
+              "end": 1096
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-format"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 14
+            },
+            "end_point": {
+              "row": 34,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1077,
+              "end": 1096
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-format"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 8
+            },
+            "end_point": {
+              "row": 35,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 1105,
+              "end": 1132
+            }
+          },
+          "feature": "uses: actions/setup-node@v3",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-format"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 35,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 1111,
+              "end": 1132
+            }
+          },
+          "feature": "actions/setup-node@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-clippy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 8
+            },
+            "end_point": {
+              "row": 52,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1608,
+              "end": 1633
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-clippy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 14
+            },
+            "end_point": {
+              "row": 52,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1614,
+              "end": 1633
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 8
+            },
+            "end_point": {
+              "row": 63,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1819,
+              "end": 1844
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 14
+            },
+            "end_point": {
+              "row": 63,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1825,
+              "end": 1844
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 8
+            },
+            "end_point": {
+              "row": 140,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 5299,
+              "end": 5452
+            }
+          },
+          "feature": "name: upload-build-artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: build-artifacts\n          path: tools/ci/ci-artifacts",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 137,
+              "column": 14
+            },
+            "end_point": {
+              "row": 137,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 5342,
+              "end": 5368
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 157,
+              "column": 8
+            },
+            "end_point": {
+              "row": 157,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 5859,
+              "end": 5884
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 157,
+              "column": 14
+            },
+            "end_point": {
+              "row": 157,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 5865,
+              "end": 5884
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-flux"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 187,
+              "column": 8
+            },
+            "end_point": {
+              "row": 187,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 6687,
+              "end": 6712
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-flux"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 187,
+              "column": 14
+            },
+            "end_point": {
+              "row": 187,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 6693,
+              "end": 6712
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 56,
+              "column": 8
+            },
+            "end_point": {
+              "row": 58,
+              "column": 56
+            },
+            "offset_span": {
+              "start": 3162,
+              "end": 3245
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Build the docs and ensure there are no warnings:",
+          "comments": [
+            "# Build the docs and ensure there are no warnings:"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 56,
+              "column": 8
+            },
+            "end_point": {
+              "row": 58,
+              "column": 56
+            },
+            "offset_span": {
+              "start": 3162,
+              "end": 3245
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Build the docs and ensure there are no warnings:",
+          "comments": [
+            "# Build the docs and ensure there are no warnings:"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 56,
+              "column": 14
+            },
+            "end_point": {
+              "row": 56,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3168,
+              "end": 3187
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 62,
+              "column": 8
+            },
+            "end_point": {
+              "row": 69,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 3317,
+              "end": 3685
+            }
+          },
+          "feature": "name: Upload built docs as GH pages artifact\n        uses: actions/upload-pages-artifact@v5\n        with:\n          path: doc/rustdoc/\n          # Keep artifacts around for three days, which serves as a poor man's\n          # deploy preview (we can later use a serverless function to serve\n          # these artifacts if we're so inclined).\n          retention-days: 3",
+          "comments": [
+            "# Keep artifacts around for three days, which serves as a poor man's",
+            "# deploy preview (we can later use a serverless function to serve",
+            "# these artifacts if we're so inclined)."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-pages-artifact@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 14
+            },
+            "end_point": {
+              "row": 63,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 3376,
+              "end": 3408
+            }
+          },
+          "feature": "actions/upload-pages-artifact@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 8
+            },
+            "end_point": {
+              "row": 92,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 4071,
+              "end": 4158
+            }
+          },
+          "feature": "name: Deploy to GH pages\n        id: deploy-page\n        uses: actions/deploy-pages@v5\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/docs.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs-deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/deploy-pages@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 91,
+              "column": 14
+            },
+            "end_point": {
+              "row": 91,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 4134,
+              "end": 4157
+            }
+          },
+          "feature": "actions/deploy-pages@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/labeler.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "triage"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 6
+            },
+            "end_point": {
+              "row": 21,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 458,
+              "end": 549
+            }
+          },
+          "feature": "uses: actions/labeler@v4.3.0\n      with:\n        repo-token: \"${{ secrets.GITHUB_TOKEN }}\"\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/labeler.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "triage"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/labeler@v4.3.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 12
+            },
+            "end_point": {
+              "row": 18,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 464,
+              "end": 486
+            }
+          },
+          "feature": "actions/labeler@v4.3.0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 8
+            },
+            "end_point": {
+              "row": 43,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 1365,
+              "end": 1509
+            }
+          },
+          "feature": "name: Checkout the current repository\n        uses: actions/checkout@v7\n\n      # Install basic packages required for the GitHub actions workflow",
+          "comments": [
+            "# Install basic packages required for the GitHub actions workflow"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 8
+            },
+            "end_point": {
+              "row": 74,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 2204,
+              "end": 2715
+            }
+          },
+          "feature": "name: Checkout the tock-litex repository\n        uses: actions/checkout@v7\n        with:\n          repository: lschuermann/tock-litex\n          # The pinned revision is different from the targeted release as\n          # documented in the LiteX boards, as the CI requires special patches\n          # to LiteX for interacting with the simulation:\n          ref: 2024011101-tock-ci-1\n          path: tock-litex\n\n      # Install all of the required Python packages from the tock-litex'\n      # requirements.txt file",
+          "comments": [
+            "# The pinned revision is different from the targeted release as",
+            "# documented in the LiteX boards, as the CI requires special patches",
+            "# to LiteX for interacting with the simulation:",
+            "# Install all of the required Python packages from the tock-litex'",
+            "# requirements.txt file"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 98,
+              "column": 8
+            },
+            "end_point": {
+              "row": 108,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 3747,
+              "end": 4218
+            }
+          },
+          "feature": "name: Checkout libtock-c CI revision\n        uses: actions/checkout@v7\n        with:\n          repository: tock/libtock-c\n          # Pins a libtock-c revision for LiteX CI tests. In case of\n          # bugs fixed in libtock-c, backwards-incompatible changes in\n          # Tock or new tests this might need to be updated.\n          #\n          # libtock-c of Mon Dec 9 21:35:38 2024 +0000\n          ref: 820579455300762558718510d89960fd693131c1\n          path: libtock-c",
+          "comments": [
+            "# Pins a libtock-c revision for LiteX CI tests. In case of",
+            "# bugs fixed in libtock-c, backwards-incompatible changes in",
+            "# Tock or new tests this might need to be updated.",
+            "#",
+            "# libtock-c of Mon Dec 9 21:35:38 2024 +0000"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 8
+            },
+            "end_point": {
+              "row": 43,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 1365,
+              "end": 1509
+            }
+          },
+          "feature": "name: Checkout the current repository\n        uses: actions/checkout@v7\n\n      # Install basic packages required for the GitHub actions workflow",
+          "comments": [
+            "# Install basic packages required for the GitHub actions workflow"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 14
+            },
+            "end_point": {
+              "row": 41,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1417,
+              "end": 1436
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 63,
+              "column": 8
+            },
+            "end_point": {
+              "row": 74,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 2204,
+              "end": 2715
+            }
+          },
+          "feature": "name: Checkout the tock-litex repository\n        uses: actions/checkout@v7\n        with:\n          repository: lschuermann/tock-litex\n          # The pinned revision is different from the targeted release as\n          # documented in the LiteX boards, as the CI requires special patches\n          # to LiteX for interacting with the simulation:\n          ref: 2024011101-tock-ci-1\n          path: tock-litex\n\n      # Install all of the required Python packages from the tock-litex'\n      # requirements.txt file",
+          "comments": [
+            "# The pinned revision is different from the targeted release as",
+            "# documented in the LiteX boards, as the CI requires special patches",
+            "# to LiteX for interacting with the simulation:",
+            "# Install all of the required Python packages from the tock-litex'",
+            "# requirements.txt file"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 64,
+              "column": 14
+            },
+            "end_point": {
+              "row": 64,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2259,
+              "end": 2278
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 98,
+              "column": 8
+            },
+            "end_point": {
+              "row": 108,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 3747,
+              "end": 4218
+            }
+          },
+          "feature": "name: Checkout libtock-c CI revision\n        uses: actions/checkout@v7\n        with:\n          repository: tock/libtock-c\n          # Pins a libtock-c revision for LiteX CI tests. In case of\n          # bugs fixed in libtock-c, backwards-incompatible changes in\n          # Tock or new tests this might need to be updated.\n          #\n          # libtock-c of Mon Dec 9 21:35:38 2024 +0000\n          ref: 820579455300762558718510d89960fd693131c1\n          path: libtock-c",
+          "comments": [
+            "# Pins a libtock-c revision for LiteX CI tests. In case of",
+            "# bugs fixed in libtock-c, backwards-incompatible changes in",
+            "# Tock or new tests this might need to be updated.",
+            "#",
+            "# libtock-c of Mon Dec 9 21:35:38 2024 +0000"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/litex_sim.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "litex-sim-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 99,
+              "column": 14
+            },
+            "end_point": {
+              "row": 99,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3798,
+              "end": 3817
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "qemu-virt-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 8
+            },
+            "end_point": {
+              "row": 58,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1447,
+              "end": 1518
+            }
+          },
+          "feature": "name: Checkout the current repository\n        uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "qemu-virt-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 8
+            },
+            "end_point": {
+              "row": 73,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 1747,
+              "end": 1882
+            }
+          },
+          "feature": "name: Checkout libtock-c\n        uses: actions/checkout@v7\n        with:\n          repository: tock/libtock-c\n          path: libtock-c",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "qemu-virt-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 8
+            },
+            "end_point": {
+              "row": 58,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1447,
+              "end": 1518
+            }
+          },
+          "feature": "name: Checkout the current repository\n        uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "qemu-virt-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 58,
+              "column": 14
+            },
+            "end_point": {
+              "row": 58,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1499,
+              "end": 1518
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "qemu-virt-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 8
+            },
+            "end_point": {
+              "row": 73,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 1747,
+              "end": 1882
+            }
+          },
+          "feature": "name: Checkout libtock-c\n        uses: actions/checkout@v7\n        with:\n          repository: tock/libtock-c\n          path: libtock-c",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/qemu_virt.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "qemu-virt-ci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 70,
+              "column": 14
+            },
+            "end_point": {
+              "row": 70,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1786,
+              "end": 1805
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatcher"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 8
+            },
+            "end_point": {
+              "row": 37,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 983,
+              "end": 1044
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Dispatcher business logic:",
+          "comments": [
+            "# Dispatcher business logic:"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 8
+            },
+            "end_point": {
+              "row": 90,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 2987,
+              "end": 3060
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Setup Python and install dependencies:",
+          "comments": [
+            "# Setup Python and install dependencies:"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly-dry-run"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 8
+            },
+            "end_point": {
+              "row": 124,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 4194,
+              "end": 4267
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Setup Python and install dependencies:",
+          "comments": [
+            "# Setup Python and install dependencies:"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 4,
+              "column": 0
+            },
+            "end_point": {
+              "row": 137,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 151,
+              "end": 4761
+            }
+          },
+          "feature": "name: \"Tockbot\"\n\non:\n  schedule:\n  - cron: \"0 0 * * *\"\n  workflow_dispatch:\n    inputs:\n      dispatch-job:\n        description: 'Which job to execute (choose between \"all\", \"maint-nightly\")'\n        required: true\n        default: 'all'\n      dry-run:\n        description: 'Whether to execute the jobs as dry-run'\n        required: true\n        default: true\n\njobs:\n  dispatcher:\n    runs-on: ubuntu-latest\n\n    # Do not run job on forks\n    if: github.repository == 'tock/tock'\n\n    # This job determines which other jobs should be run:\n    outputs:\n      run-maint-nightly: ${{ steps.dispatch-logic.outputs.run-maint-nightly }}\n      dry-run: ${{ steps.dispatch-logic.outputs.dry-run }}\n\n    steps:\n      # On pushes we want to check whether any changes have been made\n      # to the Tockbot code base. Disabled for now:\n      - uses: actions/checkout@v7\n\n      # Dispatcher business logic:\n      - name: Dispatch Tockbot Jobs\n        id: dispatch-logic\n        env:\n          DISPATCH_JOB: ${{ github.event.inputs.dispatch-job }}\n          DISPATCH_DRY_RUN: ${{ github.event.inputs.dry-run }}\n        run: |\n          if [ \"$GITHUB_EVENT_NAME\" == \"workflow_dispatch\" ]; then\n            if [ \"$DISPATCH_DRY_RUN\" == \"true\" ]; then\n              echo \"dry-run=true\" >> $GITHUB_OUTPUT\n            elif [ \"$DISPATCH_DRY_RUN\" == \"false\" ]; then\n              echo \"dry-run=false\" >> $GITHUB_OUTPUT\n            else\n              echo \"Error: dry-run not a boolean: \\\"$DISPATCH_DRY_RUN\\\"\" >&2\n              exit 1\n            fi\n\n            if [ \"$DISPATCH_JOB\" == \"all\" ]; then\n              echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n            elif [ \"$DISPATCH_JOB\" == \"maint-nightly\" ]; then\n              echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n            else\n              echo \"Error: unknown job \\\"$DISPATCH_JOB\\\"\" >&2\n              exit 1\n            fi\n          elif [ \"$GITHUB_EVENT_NAME\" == \"pull_request\" ]; then\n            echo \"dry-run=true\" >> $GITHUB_OUTPUT\n            echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n          elif [ \"$GITHUB_EVENT_NAME\" == \"schedule\" ]; then\n            echo \"dry-run=false\" >> $GITHUB_OUTPUT\n            echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"Error: unknown event name \\\"$GITHUB_EVENT_NAME\\\"\" >&2\n            exit 1\n          fi\n\n  maint-nightly:\n    runs-on: ubuntu-latest\n\n    # Only run this job if the dispatcher determined to schedule the\n    # \"maint-nightly\" or \"dry-run\" jobs:\n    needs: dispatcher\n    if: ${{ needs.dispatcher.outputs.run-maint-nightly == 'true' && needs.dispatcher.outputs.dry-run != 'true' }}\n\n    permissions:\n      # Give GITHUB_TOKEN write permissions to modify PRs and issues:\n      pull-requests: write\n      issues: write\n\n    steps:\n      # Requires a tock checkout to run from:\n      - uses: actions/checkout@v7\n\n      # Setup Python and install dependencies:\n      - uses: actions/setup-python@v5\n      - name: Install Python Dependencies\n        run: pip install -r tools/ci/tockbot/requirements.txt\n\n      # Run nightly tockbot maintenance:\n      - name: Nightly Tockbot Maintenance\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          DRY_RUN: ${{ needs.dispatcher.outputs.dry-run == 'true' && '-n' || '' }}\n        run: |\n          cd tools/ci/tockbot/\n          ./tockbot.py -v $DRY_RUN maint-nightly -c ./maint_nightly.yaml\n\n  # We'd like to avoid duplicating this, either by using conditionals in the\n  # permissions key, or by using YAML anchors, neither of which are supported by\n  # GH Actions...\n  maint-nightly-dry-run:\n    runs-on: ubuntu-latest\n\n    # Only run this job if the dispatcher determined to schedule the\n    # \"maint-nightly\" or \"dry-run\" jobs:\n    needs: dispatcher\n    if: ${{ needs.dispatcher.outputs.run-maint-nightly == 'true' && needs.dispatcher.outputs.dry-run == 'true' }}\n\n    permissions:\n      # Dry-run, read-only access:\n      pull-requests: read\n      issues: read\n\n    steps:\n      # Requires a tock checkout to run from:\n      - uses: actions/checkout@v7\n\n      # Setup Python and install dependencies:\n      - uses: actions/setup-python@v5\n      - name: Install Python Dependencies\n        run: pip install -r tools/ci/tockbot/requirements.txt\n\n      # Run nightly tockbot maintenance:\n      - name: Nightly Tockbot Maintenance\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          DRY_RUN: ${{ needs.dispatcher.outputs.dry-run == 'true' && '-n' || '' }}\n        run: |\n          cd tools/ci/tockbot/\n          ./tockbot.py -v $DRY_RUN maint-nightly -c ./maint_nightly.yaml\n",
+          "comments": [
+            "# Do not run job on forks",
+            "# This job determines which other jobs should be run:",
+            "# On pushes we want to check whether any changes have been made",
+            "# to the Tockbot code base. Disabled for now:",
+            "# Dispatcher business logic:",
+            "# Only run this job if the dispatcher determined to schedule the",
+            "# \"maint-nightly\" or \"dry-run\" jobs:",
+            "# Give GITHUB_TOKEN write permissions to modify PRs and issues:",
+            "# Requires a tock checkout to run from:",
+            "# Setup Python and install dependencies:",
+            "# Run nightly tockbot maintenance:",
+            "# We'd like to avoid duplicating this, either by using conditionals in the",
+            "# permissions key, or by using YAML anchors, neither of which are supported by",
+            "# GH Actions...",
+            "# Only run this job if the dispatcher determined to schedule the",
+            "# \"maint-nightly\" or \"dry-run\" jobs:",
+            "# Dry-run, read-only access:",
+            "# Requires a tock checkout to run from:",
+            "# Setup Python and install dependencies:",
+            "# Run nightly tockbot maintenance:"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatcher"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 2
+            },
+            "end_point": {
+              "row": 71,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 520,
+              "end": 2493
+            }
+          },
+          "feature": "  dispatcher:\n    runs-on: ubuntu-latest\n\n    # Do not run job on forks\n    if: github.repository == 'tock/tock'\n\n    # This job determines which other jobs should be run:\n    outputs:\n      run-maint-nightly: ${{ steps.dispatch-logic.outputs.run-maint-nightly }}\n      dry-run: ${{ steps.dispatch-logic.outputs.dry-run }}\n\n    steps:\n      # On pushes we want to check whether any changes have been made\n      # to the Tockbot code base. Disabled for now:\n      - uses: actions/checkout@v7\n\n      # Dispatcher business logic:\n      - name: Dispatch Tockbot Jobs\n        id: dispatch-logic\n        env:\n          DISPATCH_JOB: ${{ github.event.inputs.dispatch-job }}\n          DISPATCH_DRY_RUN: ${{ github.event.inputs.dry-run }}\n        run: |\n          if [ \"$GITHUB_EVENT_NAME\" == \"workflow_dispatch\" ]; then\n            if [ \"$DISPATCH_DRY_RUN\" == \"true\" ]; then\n              echo \"dry-run=true\" >> $GITHUB_OUTPUT\n            elif [ \"$DISPATCH_DRY_RUN\" == \"false\" ]; then\n              echo \"dry-run=false\" >> $GITHUB_OUTPUT\n            else\n              echo \"Error: dry-run not a boolean: \\\"$DISPATCH_DRY_RUN\\\"\" >&2\n              exit 1\n            fi\n\n            if [ \"$DISPATCH_JOB\" == \"all\" ]; then\n              echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n            elif [ \"$DISPATCH_JOB\" == \"maint-nightly\" ]; then\n              echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n            else\n              echo \"Error: unknown job \\\"$DISPATCH_JOB\\\"\" >&2\n              exit 1\n            fi\n          elif [ \"$GITHUB_EVENT_NAME\" == \"pull_request\" ]; then\n            echo \"dry-run=true\" >> $GITHUB_OUTPUT\n            echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n          elif [ \"$GITHUB_EVENT_NAME\" == \"schedule\" ]; then\n            echo \"dry-run=false\" >> $GITHUB_OUTPUT\n            echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"Error: unknown event name \\\"$GITHUB_EVENT_NAME\\\"\" >&2\n            exit 1\n          fi",
+          "comments": [
+            "# Do not run job on forks",
+            "# This job determines which other jobs should be run:",
+            "# On pushes we want to check whether any changes have been made",
+            "# to the Tockbot code base. Disabled for now:",
+            "# Dispatcher business logic:"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatcher"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 2
+            },
+            "end_point": {
+              "row": 71,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 520,
+              "end": 2493
+            }
+          },
+          "feature": "  dispatcher:\n    runs-on: ubuntu-latest\n\n    # Do not run job on forks\n    if: github.repository == 'tock/tock'\n\n    # This job determines which other jobs should be run:\n    outputs:\n      run-maint-nightly: ${{ steps.dispatch-logic.outputs.run-maint-nightly }}\n      dry-run: ${{ steps.dispatch-logic.outputs.dry-run }}\n\n    steps:\n      # On pushes we want to check whether any changes have been made\n      # to the Tockbot code base. Disabled for now:\n      - uses: actions/checkout@v7\n\n      # Dispatcher business logic:\n      - name: Dispatch Tockbot Jobs\n        id: dispatch-logic\n        env:\n          DISPATCH_JOB: ${{ github.event.inputs.dispatch-job }}\n          DISPATCH_DRY_RUN: ${{ github.event.inputs.dry-run }}\n        run: |\n          if [ \"$GITHUB_EVENT_NAME\" == \"workflow_dispatch\" ]; then\n            if [ \"$DISPATCH_DRY_RUN\" == \"true\" ]; then\n              echo \"dry-run=true\" >> $GITHUB_OUTPUT\n            elif [ \"$DISPATCH_DRY_RUN\" == \"false\" ]; then\n              echo \"dry-run=false\" >> $GITHUB_OUTPUT\n            else\n              echo \"Error: dry-run not a boolean: \\\"$DISPATCH_DRY_RUN\\\"\" >&2\n              exit 1\n            fi\n\n            if [ \"$DISPATCH_JOB\" == \"all\" ]; then\n              echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n            elif [ \"$DISPATCH_JOB\" == \"maint-nightly\" ]; then\n              echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n            else\n              echo \"Error: unknown job \\\"$DISPATCH_JOB\\\"\" >&2\n              exit 1\n            fi\n          elif [ \"$GITHUB_EVENT_NAME\" == \"pull_request\" ]; then\n            echo \"dry-run=true\" >> $GITHUB_OUTPUT\n            echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n          elif [ \"$GITHUB_EVENT_NAME\" == \"schedule\" ]; then\n            echo \"dry-run=false\" >> $GITHUB_OUTPUT\n            echo \"run-maint-nightly=true\" >> $GITHUB_OUTPUT\n          else\n            echo \"Error: unknown event name \\\"$GITHUB_EVENT_NAME\\\"\" >&2\n            exit 1\n          fi",
+          "comments": [
+            "# Do not run job on forks",
+            "# This job determines which other jobs should be run:",
+            "# On pushes we want to check whether any changes have been made",
+            "# to the Tockbot code base. Disabled for now:",
+            "# Dispatcher business logic:"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatcher"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 8
+            },
+            "end_point": {
+              "row": 37,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 983,
+              "end": 1044
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Dispatcher business logic:",
+          "comments": [
+            "# Dispatcher business logic:"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatcher"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 35,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 989,
+              "end": 1008
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 8
+            },
+            "end_point": {
+              "row": 90,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 2987,
+              "end": 3060
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Setup Python and install dependencies:",
+          "comments": [
+            "# Setup Python and install dependencies:"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 14
+            },
+            "end_point": {
+              "row": 88,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2993,
+              "end": 3012
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 91,
+              "column": 8
+            },
+            "end_point": {
+              "row": 91,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 3069,
+              "end": 3098
+            }
+          },
+          "feature": "uses: actions/setup-python@v5",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 91,
+              "column": 14
+            },
+            "end_point": {
+              "row": 91,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 3075,
+              "end": 3098
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly-dry-run"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 8
+            },
+            "end_point": {
+              "row": 124,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 4194,
+              "end": 4267
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n\n      # Setup Python and install dependencies:",
+          "comments": [
+            "# Setup Python and install dependencies:"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly-dry-run"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 14
+            },
+            "end_point": {
+              "row": 122,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 4200,
+              "end": 4219
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly-dry-run"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 125,
+              "column": 8
+            },
+            "end_point": {
+              "row": 125,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 4276,
+              "end": 4305
+            }
+          },
+          "feature": "uses: actions/setup-python@v5",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/tock__tock/.github/workflows/tockbot-nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "maint-nightly-dry-run"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 125,
+              "column": 14
+            },
+            "end_point": {
+              "row": 125,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 4282,
+              "end": 4305
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

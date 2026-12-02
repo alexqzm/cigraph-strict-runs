@@ -1,0 +1,21 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/actions/fetch-devourer/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/actions/setup-native-build/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/build_components.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/build_luckfox_sysroot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/build_pico_components.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/build_siyi_plugin.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/build_video_crypto_plugin.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/final_ci.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/fleet-video-output.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/gui.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/mavlink-compatibility.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/openhd_3_0_build_test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/prepare_cross_sysroots.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/publish_luckfox_inputs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/publish_x21_inputs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/settings-contract.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/sonar.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/terminal-dashboard.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/OpenHD__OpenHD/.github/workflows/windows_ground.yml

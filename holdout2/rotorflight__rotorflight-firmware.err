@@ -1,0 +1,9 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml

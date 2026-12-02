@@ -1,0 +1,6535 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 43,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1462,
+              "end": 1520
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 75,
+              "column": 6
+            },
+            "end_point": {
+              "row": 76,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 3036,
+              "end": 3159
+            }
+          },
+          "feature": "name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 29,
+              "fragment": {
+                "Raw": "env.GIT_PRE"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 43
+            },
+            "end_point": {
+              "row": 76,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 3121,
+              "end": 3132
+            }
+          },
+          "feature": "make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 6
+            },
+            "end_point": {
+              "row": 76,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 3084,
+              "end": 3087
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 43,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1462,
+              "end": 1520
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/dev-build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 12
+            },
+            "end_point": {
+              "row": 43,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1501,
+              "end": 1520
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 17,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 120,
+              "end": 215
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4\n      with:\n        fetch-depth: 500",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 80,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 67,
+              "end": 1975
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n      with:\n        fetch-depth: 500\n\n    - name: Delete tag\n      run: git push origin :${GITHUB_REF}\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        echo \"GIT_VER=${GITHUB_REF##*/}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GITHUB_REF##refs/tags/}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Machine details\n      run: |\n        free\n        cat /proc/cpuinfo  | grep -E '^(processor)|(vendor_id)|(model name)|(cpu MHz)|(cache size)'\n\n    - name: Build git history\n      run: |\n        testbuild()\n        {\n            echo \"Building $1\"\n            ( nice make TARGET=$1 JFLAG='-j2' || echo '**FAILURE**' ) 2>&1 > $2.$1.out\n            grep -E -H -i '(warning:)|(error:)' $2.$1.out || true\n            grep -E -H '( RAM:)|( ITCM_RAM:)|( DTCM_RAM:)|( FLASH1:)|( AXIM_FLASH1:)' $2.$1.out || true\n        }\n\n        N=${GIT_VER%%-*}\n        M=${GIT_VER##*-}\n\n        while [[ $N -lt $M ]]\n        do\n            RESULT=$(printf '%04d' $N)\n\n            git checkout ${GITHUB_REF}~$N --force --detach\n\n            rm -fr obj\n\n            testbuild STM32H743 ${RESULT} &\n            testbuild STM32F745 ${RESULT} &\n            testbuild STM32F7X2 ${RESULT} &\n            testbuild STM32F411 ${RESULT} &\n            testbuild STM32F405 ${RESULT} &\n            testbuild STM32G47X ${RESULT} &\n            testbuild MATEKH743 ${RESULT} &\n            testbuild MATEKF722 ${RESULT} &\n            testbuild MATEKF411 ${RESULT} &\n            testbuild MATEKF405 ${RESULT} &\n\n            wait\n\n            let N+=1\n        done\n\n        ! grep -F -H '**FAILURE**' *.out\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-history-${{ env.GIT_VER }}\n        path: 0*.out\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 80,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 67,
+              "end": 1975
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n      with:\n        fetch-depth: 500\n\n    - name: Delete tag\n      run: git push origin :${GITHUB_REF}\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        echo \"GIT_VER=${GITHUB_REF##*/}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GITHUB_REF##refs/tags/}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Machine details\n      run: |\n        free\n        cat /proc/cpuinfo  | grep -E '^(processor)|(vendor_id)|(model name)|(cpu MHz)|(cache size)'\n\n    - name: Build git history\n      run: |\n        testbuild()\n        {\n            echo \"Building $1\"\n            ( nice make TARGET=$1 JFLAG='-j2' || echo '**FAILURE**' ) 2>&1 > $2.$1.out\n            grep -E -H -i '(warning:)|(error:)' $2.$1.out || true\n            grep -E -H '( RAM:)|( ITCM_RAM:)|( DTCM_RAM:)|( FLASH1:)|( AXIM_FLASH1:)' $2.$1.out || true\n        }\n\n        N=${GIT_VER%%-*}\n        M=${GIT_VER##*-}\n\n        while [[ $N -lt $M ]]\n        do\n            RESULT=$(printf '%04d' $N)\n\n            git checkout ${GITHUB_REF}~$N --force --detach\n\n            rm -fr obj\n\n            testbuild STM32H743 ${RESULT} &\n            testbuild STM32F745 ${RESULT} &\n            testbuild STM32F7X2 ${RESULT} &\n            testbuild STM32F411 ${RESULT} &\n            testbuild STM32F405 ${RESULT} &\n            testbuild STM32G47X ${RESULT} &\n            testbuild MATEKH743 ${RESULT} &\n            testbuild MATEKF722 ${RESULT} &\n            testbuild MATEKF411 ${RESULT} &\n            testbuild MATEKF405 ${RESULT} &\n\n            wait\n\n            let N+=1\n        done\n\n        ! grep -F -H '**FAILURE**' *.out\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-history-${{ env.GIT_VER }}\n        path: 0*.out\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 17,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 120,
+              "end": 215
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4\n      with:\n        fetch-depth: 500",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 12
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 159,
+              "end": 178
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 75,
+              "column": 6
+            },
+            "end_point": {
+              "row": 80,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1827,
+              "end": 1975
+            }
+          },
+          "feature": "name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-history-${{ env.GIT_VER }}\n        path: 0*.out\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/history.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 12
+            },
+            "end_point": {
+              "row": 76,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1862,
+              "end": 1888
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 211,
+              "end": 269
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 155,
+              "end": 945
+            }
+          },
+          "feature": "  ci-build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        PR=${GITHUB_REF}\n        PR=${PR%%/merge}\n        PR=${PR##*/}\n        echo \"GIT_PR=${PR}\" >> ${GITHUB_ENV}\n        echo \"GIT_VER=PR${PR}-${GITHUB_SHA:0:7}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for multiple targets\n      run: make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Move HEX\n      run: mv -v obj/*STM32*.hex .\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 155,
+              "end": 945
+            }
+          },
+          "feature": "  ci-build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        PR=${GITHUB_REF}\n        PR=${PR%%/merge}\n        PR=${PR##*/}\n        echo \"GIT_PR=${PR}\" >> ${GITHUB_ENV}\n        echo \"GIT_VER=PR${PR}-${GITHUB_SHA:0:7}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for multiple targets\n      run: make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Move HEX\n      run: mv -v obj/*STM32*.hex .\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 6
+            },
+            "end_point": {
+              "row": 35,
+              "column": 92
+            },
+            "offset_span": {
+              "start": 594,
+              "end": 729
+            }
+          },
+          "feature": "name: Build HEX files for multiple targets\n      run: make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 40,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 54
+            },
+            "end_point": {
+              "row": 35,
+              "column": 65
+            },
+            "offset_span": {
+              "start": 691,
+              "end": 702
+            }
+          },
+          "feature": "make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 6
+            },
+            "end_point": {
+              "row": 35,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 643,
+              "end": 646
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 211,
+              "end": 269
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 12
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 250,
+              "end": 269
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 6
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 794,
+              "end": 945
+            }
+          },
+          "feature": "name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/pr.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 12
+            },
+            "end_point": {
+              "row": 41,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 829,
+              "end": 855
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 205,
+              "end": 263
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 42,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 149,
+              "end": 818
+            }
+          },
+          "feature": "  ci-build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        echo \"GIT_VER=CI-${GITHUB_SHA:0:7}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for multiple targets\n      run: make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Move HEX\n      run: mv -v obj/*STM32*.hex .\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 42,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 149,
+              "end": 818
+            }
+          },
+          "feature": "  ci-build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        echo \"GIT_VER=CI-${GITHUB_SHA:0:7}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for multiple targets\n      run: make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Move HEX\n      run: mv -v obj/*STM32*.hex .\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 6
+            },
+            "end_point": {
+              "row": 31,
+              "column": 92
+            },
+            "offset_span": {
+              "start": 467,
+              "end": 602
+            }
+          },
+          "feature": "name: Build HEX files for multiple targets\n      run: make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 40,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 54
+            },
+            "end_point": {
+              "row": 31,
+              "column": 65
+            },
+            "offset_span": {
+              "start": 564,
+              "end": 575
+            }
+          },
+          "feature": "make ${{ env.TARGETS }} FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 6
+            },
+            "end_point": {
+              "row": 31,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 516,
+              "end": 519
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 205,
+              "end": 263
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 12
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 244,
+              "end": 263
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 667,
+              "end": 818
+            }
+          },
+          "feature": "name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/push.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "ci-build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 12
+            },
+            "end_point": {
+              "row": 37,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 702,
+              "end": 728
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 120,
+              "end": 178
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 67,
+              "end": 1289
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        GIT_VER=${GITHUB_REF##*/}\n        GIT_TAG=${GITHUB_REF##refs/tags/}\n        if [[ ${GIT_VER} =~ ^[0-9]+[.][0-9]+[.][0-9]+[-][A-Za-z0-9]+ ]]\n        then\n          GIT_PRE=\"${GIT_VER##*-}\"\n          GH_TYPE='Release Candidate'\n        else\n          GIT_PRE=''\n          GH_TYPE='Release'\n        fi\n        echo \"GIT_VER=${GIT_VER}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GIT_TAG}\" >> ${GITHUB_ENV}\n        echo \"GIT_PRE=${GIT_PRE}\" >> ${GITHUB_ENV}\n        echo \"GH_TYPE=${GH_TYPE}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Create Release\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 67,
+              "end": 1289
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        GIT_VER=${GITHUB_REF##*/}\n        GIT_TAG=${GITHUB_REF##refs/tags/}\n        if [[ ${GIT_VER} =~ ^[0-9]+[.][0-9]+[.][0-9]+[-][A-Za-z0-9]+ ]]\n        then\n          GIT_PRE=\"${GIT_VER##*-}\"\n          GH_TYPE='Release Candidate'\n        else\n          GIT_PRE=''\n          GH_TYPE='Release'\n        fi\n        echo \"GIT_VER=${GIT_VER}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GIT_TAG}\" >> ${GITHUB_ENV}\n        echo \"GIT_PRE=${GIT_PRE}\" >> ${GITHUB_ENV}\n        echo \"GH_TYPE=${GH_TYPE}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Create Release\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 39,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 832,
+              "end": 955
+            }
+          },
+          "feature": "name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 29,
+              "fragment": {
+                "Raw": "env.GIT_PRE"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 43
+            },
+            "end_point": {
+              "row": 39,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 917,
+              "end": 928
+            }
+          },
+          "feature": "make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 39,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 880,
+              "end": 883
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 963,
+              "end": 1289
+            }
+          },
+          "feature": "name: Create Release\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 43,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 54
+            },
+            "end_point": {
+              "row": 43,
+              "column": 65
+            },
+            "offset_span": {
+              "start": 1051,
+              "end": 1062
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 990,
+              "end": 993
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 963,
+              "end": 1289
+            }
+          },
+          "feature": "name: Create Release\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 104,
+              "fragment": {
+                "Raw": "env.GIT_TAG"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 30
+            },
+            "end_point": {
+              "row": 44,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 1120,
+              "end": 1131
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 990,
+              "end": 993
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 963,
+              "end": 1289
+            }
+          },
+          "feature": "name: Create Release\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 166,
+              "fragment": {
+                "Raw": "env.GH_TYPE"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 92
+            },
+            "end_point": {
+              "row": 44,
+              "column": 103
+            },
+            "offset_span": {
+              "start": 1182,
+              "end": 1193
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 990,
+              "end": 993
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 963,
+              "end": 1289
+            }
+          },
+          "feature": "name: Create Release\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 185,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 111
+            },
+            "end_point": {
+              "row": 44,
+              "column": 122
+            },
+            "offset_span": {
+              "start": 1201,
+              "end": 1212
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --notes-file Notes.md --title \"Rotorflight ${{ env.GH_TYPE }} ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 990,
+              "end": 993
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 120,
+              "end": 178
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 12
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 159,
+              "end": 178
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 28,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 489,
+              "end": 547
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 53,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 1084,
+              "end": 1259
+            }
+          },
+          "feature": "name: Check out the flight models\n      uses: actions/checkout@v4\n      with:\n        repository: rotorflight/rotorflight-sim\n        ref: ${{ env.SIM_REF }}\n        path: sim",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 141,
+              "column": 6
+            },
+            "end_point": {
+              "row": 142,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 5877,
+              "end": 5935
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 173,
+              "column": 6
+            },
+            "end_point": {
+              "row": 174,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 7254,
+              "end": 7312
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 203,
+              "column": 6
+            },
+            "end_point": {
+              "row": 208,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 8071,
+              "end": 8246
+            }
+          },
+          "feature": "name: Check out the flight models\n      uses: actions/checkout@v4\n      with:\n        repository: rotorflight/rotorflight-sim\n        ref: ${{ env.SIM_REF }}\n        path: sim",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 283,
+              "column": 6
+            },
+            "end_point": {
+              "row": 284,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 12014,
+              "end": 12072
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 28,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 489,
+              "end": 547
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 12
+            },
+            "end_point": {
+              "row": 28,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 528,
+              "end": 547
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 6
+            },
+            "end_point": {
+              "row": 53,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 1084,
+              "end": 1259
+            }
+          },
+          "feature": "name: Check out the flight models\n      uses: actions/checkout@v4\n      with:\n        repository: rotorflight/rotorflight-sim\n        ref: ${{ env.SIM_REF }}\n        path: sim",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 49,
+              "column": 12
+            },
+            "end_point": {
+              "row": 49,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1130,
+              "end": 1149
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 23
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 120,
+              "column": 6
+            },
+            "end_point": {
+              "row": 126,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 5305,
+              "end": 5531
+            }
+          },
+          "feature": "name: Upload the heli runs' SITL logs\n      if: failure()\n      uses: actions/upload-artifact@v4\n      with:\n        name: heli-runs-linux-${{ github.sha }}\n        path: ${{ runner.temp }}/heli-runs\n        retention-days: 14",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 23
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 12
+            },
+            "end_point": {
+              "row": 122,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 5375,
+              "end": 5401
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 24
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 128,
+              "column": 6
+            },
+            "end_point": {
+              "row": 132,
+              "column": 43
+            },
+            "offset_span": {
+              "start": 5539,
+              "end": 5717
+            }
+          },
+          "feature": "name: Upload SITL executable\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-SITL-linux-${{ github.sha }}\n        path: obj/main/rotorflight_SITL.elf",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 24
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 129,
+              "column": 12
+            },
+            "end_point": {
+              "row": 129,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 5580,
+              "end": 5606
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 141,
+              "column": 6
+            },
+            "end_point": {
+              "row": 142,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 5877,
+              "end": 5935
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 142,
+              "column": 12
+            },
+            "end_point": {
+              "row": 142,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 5916,
+              "end": 5935
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 144,
+              "column": 6
+            },
+            "end_point": {
+              "row": 148,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 5943,
+              "end": 6104
+            }
+          },
+          "feature": "name: Download SITL executable\n      uses: actions/download-artifact@v4\n      with:\n        name: rotorflight-SITL-linux-${{ github.sha }}\n        path: obj/main",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 145,
+              "column": 12
+            },
+            "end_point": {
+              "row": 145,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 5986,
+              "end": 6014
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 173,
+              "column": 6
+            },
+            "end_point": {
+              "row": 174,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 7254,
+              "end": 7312
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 174,
+              "column": 12
+            },
+            "end_point": {
+              "row": 174,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 7293,
+              "end": 7312
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 176,
+              "column": 6
+            },
+            "end_point": {
+              "row": 181,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 7320,
+              "end": 7464
+            }
+          },
+          "feature": "name: Set up MSYS2\n      uses: msys2/setup-msys2@v2\n      with:\n        msystem: MSYS\n        update: false\n        install: make curl unzip git",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "msys2/setup-msys2@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 177,
+              "column": 12
+            },
+            "end_point": {
+              "row": 177,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 7351,
+              "end": 7371
+            }
+          },
+          "feature": "msys2/setup-msys2@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 203,
+              "column": 6
+            },
+            "end_point": {
+              "row": 208,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 8071,
+              "end": 8246
+            }
+          },
+          "feature": "name: Check out the flight models\n      uses: actions/checkout@v4\n      with:\n        repository: rotorflight/rotorflight-sim\n        ref: ${{ env.SIM_REF }}\n        path: sim",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 204,
+              "column": 12
+            },
+            "end_point": {
+              "row": 204,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 8117,
+              "end": 8136
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 21
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 263,
+              "column": 6
+            },
+            "end_point": {
+              "row": 269,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 11503,
+              "end": 11731
+            }
+          },
+          "feature": "name: Upload the heli runs' SITL logs\n      if: failure()\n      uses: actions/upload-artifact@v4\n      with:\n        name: heli-runs-windows-${{ github.sha }}\n        path: ${{ runner.temp }}/heli-runs\n        retention-days: 14",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 21
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 265,
+              "column": 12
+            },
+            "end_point": {
+              "row": 265,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 11573,
+              "end": 11599
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 22
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 271,
+              "column": 6
+            },
+            "end_point": {
+              "row": 275,
+              "column": 43
+            },
+            "offset_span": {
+              "start": 11739,
+              "end": 11919
+            }
+          },
+          "feature": "name: Upload SITL executable\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-SITL-windows-${{ github.sha }}\n        path: obj/main/rotorflight_SITL.elf",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 22
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 272,
+              "column": 12
+            },
+            "end_point": {
+              "row": 272,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 11780,
+              "end": 11806
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 283,
+              "column": 6
+            },
+            "end_point": {
+              "row": 284,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 12014,
+              "end": 12072
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 284,
+              "column": 12
+            },
+            "end_point": {
+              "row": 284,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 12053,
+              "end": 12072
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 286,
+              "column": 6
+            },
+            "end_point": {
+              "row": 290,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 12080,
+              "end": 12243
+            }
+          },
+          "feature": "name: Download SITL executable\n      uses: actions/download-artifact@v4\n      with:\n        name: rotorflight-SITL-windows-${{ github.sha }}\n        path: obj/main",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/sitl.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "sitl-radio-windows"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 287,
+              "column": 12
+            },
+            "end_point": {
+              "row": 287,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 12123,
+              "end": 12151
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 122,
+              "end": 180
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 45,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 69,
+              "end": 1188
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        GIT_VER=${GITHUB_REF##*/}\n        GIT_TAG=${GITHUB_REF##refs/tags/}\n        if [[ ${GIT_VER} =~ ^[0-9]+[.][0-9]+[.][0-9]+[-][A-Za-z0-9]+ ]]\n        then\n          GIT_PRE=\"${GIT_VER##*-}\"\n        else\n          GIT_PRE=\"${GIT_VER}\"\n        fi\n        echo \"GIT_VER=${GIT_VER}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GIT_TAG}\" >> ${GITHUB_ENV}\n        echo \"GIT_PRE=${GIT_PRE}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Create Snapshot\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 45,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 69,
+              "end": 1188
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        GIT_VER=${GITHUB_REF##*/}\n        GIT_TAG=${GITHUB_REF##refs/tags/}\n        if [[ ${GIT_VER} =~ ^[0-9]+[.][0-9]+[.][0-9]+[-][A-Za-z0-9]+ ]]\n        then\n          GIT_PRE=\"${GIT_VER##*-}\"\n        else\n          GIT_PRE=\"${GIT_VER}\"\n        fi\n        echo \"GIT_VER=${GIT_VER}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GIT_TAG}\" >> ${GITHUB_ENV}\n        echo \"GIT_PRE=${GIT_PRE}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Create Snapshot\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 6
+            },
+            "end_point": {
+              "row": 36,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 727,
+              "end": 850
+            }
+          },
+          "feature": "name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 29,
+              "fragment": {
+                "Raw": "env.GIT_PRE"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 43
+            },
+            "end_point": {
+              "row": 36,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 812,
+              "end": 823
+            }
+          },
+          "feature": "make unified FC_VER_SUFFIX=\"${{ env.GIT_PRE }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 6
+            },
+            "end_point": {
+              "row": 36,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 775,
+              "end": 778
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 45,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 858,
+              "end": 1188
+            }
+          },
+          "feature": "name: Create Snapshot\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 43,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 54
+            },
+            "end_point": {
+              "row": 40,
+              "column": 65
+            },
+            "offset_span": {
+              "start": 947,
+              "end": 958
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 39,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 886,
+              "end": 889
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 45,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 858,
+              "end": 1188
+            }
+          },
+          "feature": "name: Create Snapshot\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 104,
+              "fragment": {
+                "Raw": "env.GIT_TAG"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 30
+            },
+            "end_point": {
+              "row": 41,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 1016,
+              "end": 1027
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 39,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 886,
+              "end": 889
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 45,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 858,
+              "end": 1188
+            }
+          },
+          "feature": "name: Create Snapshot\n      run: |\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 188,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 114
+            },
+            "end_point": {
+              "row": 41,
+              "column": 125
+            },
+            "offset_span": {
+              "start": 1100,
+              "end": 1111
+            }
+          },
+          "feature": "|\n        .github/scripts/extract-release-notes.py \"${{ env.GIT_VER }}\" Releases.md > Notes.md\n        gh release create ${{ env.GIT_TAG }} --prerelease --notes-file Notes.md --title \"Rotorflight Snapshot ${{ env.GIT_VER }}\" obj/*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 39,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 886,
+              "end": 889
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 122,
+              "end": 180
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/snapshot.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 12
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 161,
+              "end": 180
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 120,
+              "end": 178
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 67,
+              "end": 1004
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        echo \"GIT_VER=${GITHUB_REF##*/}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GITHUB_REF##refs/tags/}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Machine details\n      run: |\n        free\n        cat /proc/cpuinfo  | grep -E '^(processor)|(vendor_id)|(model name)|(cpu MHz)|(cache size)'\n\n    - name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Move HEX\n      run: mv -v obj/*.hex .\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-test-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n    - name: Delete tag\n      run: git push origin :${GITHUB_REF}\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 67,
+              "end": 1004
+            }
+          },
+          "feature": "  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Check out repository\n      uses: actions/checkout@v4\n\n    - name: Install ARM tools\n      run: make arm_sdk_install\n\n    - name: Set build variables\n      run: |\n        echo \"GIT_VER=${GITHUB_REF##*/}\" >> ${GITHUB_ENV}\n        echo \"GIT_TAG=${GITHUB_REF##refs/tags/}\" >> ${GITHUB_ENV}\n        cat ${GITHUB_ENV}\n\n    - name: Machine details\n      run: |\n        free\n        cat /proc/cpuinfo  | grep -E '^(processor)|(vendor_id)|(model name)|(cpu MHz)|(cache size)'\n\n    - name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes\n\n    - name: Move HEX\n      run: mv -v obj/*.hex .\n\n    - name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-test-${{ env.GIT_VER }}\n        path: rotorflight*.hex\n\n    - name: Delete tag\n      run: git push origin :${GITHUB_REF}\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 600,
+              "end": 723
+            }
+          },
+          "feature": "name: Build HEX files for unified targets\n      run: make unified FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 29,
+              "fragment": {
+                "Raw": "env.GIT_VER"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 43
+            },
+            "end_point": {
+              "row": 32,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 685,
+              "end": 696
+            }
+          },
+          "feature": "make unified FC_VER_SUFFIX=\"${{ env.GIT_VER }}\" FLASH_CONFIG_ERASE=yes",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 648,
+              "end": 651
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 120,
+              "end": 178
+            }
+          },
+          "feature": "name: Check out repository\n      uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 12
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 159,
+              "end": 178
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 782,
+              "end": 936
+            }
+          },
+          "feature": "name: Upload Artifacts\n      uses: actions/upload-artifact@v4\n      with:\n        name: rotorflight-test-${{ env.GIT_VER }}\n        path: rotorflight*.hex",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/rotorflight__rotorflight-firmware/.github/workflows/testing.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 12
+            },
+            "end_point": {
+              "row": 38,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 817,
+              "end": 843
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

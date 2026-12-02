@@ -1,0 +1,10 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/dangerjs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/docker.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/issue_comment.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/new_issues.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/new_prs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/pr_approved.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/pre_commit_check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/release_zips.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/espressif__esp-idf/.github/workflows/vulnerability_scan.yml

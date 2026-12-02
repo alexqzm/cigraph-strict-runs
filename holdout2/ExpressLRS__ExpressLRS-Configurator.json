@@ -1,0 +1,2537 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 8
+            },
+            "end_point": {
+              "row": 23,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 554,
+              "end": 611
+            }
+          },
+          "feature": "name: Checkout git repo\n        uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 46,
+              "column": 8
+            },
+            "end_point": {
+              "row": 59,
+              "column": 163
+            },
+            "offset_span": {
+              "start": 1166,
+              "end": 1863
+            }
+          },
+          "feature": "name: Publish Windows releases\n        if: matrix.os == 'windows-2022'\n        shell: powershell\n        env:\n          # These values are used for auto updates signing\n          # APPLE_ID: ${{ secrets.APPLE_ID }}\n          # APPLE_ID_PASS: ${{ secrets.APPLE_ID_PASS }}\n          # CSC_LINK: ${{ secrets.CSC_LINK }}\n          # CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}\n          # This is used for uploading release assets to github\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: |\n          npm run build\n          npx electron-builder --publish always --x64 --win \"-c.publish.owner=${{ github.repository_owner }}\" \"-c.publish.repo=${{ github.event.repository.name }}\"",
+          "comments": [
+            "# These values are used for auto updates signing",
+            "# APPLE_ID: ${{ secrets.APPLE_ID }}",
+            "# APPLE_ID_PASS: ${{ secrets.APPLE_ID_PASS }}",
+            "# CSC_LINK: ${{ secrets.CSC_LINK }}",
+            "# CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}",
+            "# This is used for uploading release assets to github"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 132,
+              "fragment": {
+                "Raw": "github.event.repository.name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 131
+            },
+            "end_point": {
+              "row": 59,
+              "column": 159
+            },
+            "offset_span": {
+              "start": 1831,
+              "end": 1859
+            }
+          },
+          "feature": "|\n          npm run build\n          npx electron-builder --publish always --x64 --win \"-c.publish.owner=${{ github.repository_owner }}\" \"-c.publish.repo=${{ github.event.repository.name }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 57,
+              "column": 8
+            },
+            "end_point": {
+              "row": 57,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 1669,
+              "end": 1672
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 8
+            },
+            "end_point": {
+              "row": 87,
+              "column": 171
+            },
+            "offset_span": {
+              "start": 2094,
+              "end": 3228
+            }
+          },
+          "feature": "name: Publish macOS releases\n        if: matrix.os == 'macos-15'\n        env:\n          # Code signing and notarization secrets, see\n          # docs/macos-code-signing.md. When they are not configured the\n          # steps are skipped and the build stays unsigned, like before.\n          CSC_LINK: ${{ secrets.CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}\n          APPLE_ID: ${{ secrets.APPLE_ID }}\n          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}\n          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}\n          # This is used for uploading release assets to github\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: |\n          # electron-builder treats an empty CSC_LINK as a certificate to\n          # import, drop the signing variables when the secrets are missing\n          if [ -z \"$CSC_LINK\" ]; then\n            unset CSC_LINK CSC_KEY_PASSWORD\n          fi\n          npm run build\n          npx electron-builder --publish always --x64 --arm64 --mac \"-c.publish.owner=${{ github.repository_owner }}\" \"-c.publish.repo=${{ github.event.repository.name }}\"",
+          "comments": [
+            "# Code signing and notarization secrets, see",
+            "# docs/macos-code-signing.md. When they are not configured the",
+            "# steps are skipped and the build stays unsigned, like before.",
+            "# This is used for uploading release assets to github"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 335,
+              "fragment": {
+                "Raw": "github.event.repository.name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 139
+            },
+            "end_point": {
+              "row": 87,
+              "column": 167
+            },
+            "offset_span": {
+              "start": 3196,
+              "end": 3224
+            }
+          },
+          "feature": "|\n          # electron-builder treats an empty CSC_LINK as a certificate to\n          # import, drop the signing variables when the secrets are missing\n          if [ -z \"$CSC_LINK\" ]; then\n            unset CSC_LINK CSC_KEY_PASSWORD\n          fi\n          npm run build\n          npx electron-builder --publish always --x64 --arm64 --mac \"-c.publish.owner=${{ github.repository_owner }}\" \"-c.publish.repo=${{ github.event.repository.name }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 80,
+              "column": 8
+            },
+            "end_point": {
+              "row": 80,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 2781,
+              "end": 2784
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 8
+            },
+            "end_point": {
+              "row": 102,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3238,
+              "end": 3910
+            }
+          },
+          "feature": "name: Publish Linux releases\n        if: matrix.os == 'ubuntu-22.04'\n        env:\n          # These values are used for auto updates signing\n          # APPLE_ID: ${{ secrets.APPLE_ID }}\n          # APPLE_ID_PASS: ${{ secrets.APPLE_ID_PASS }}\n          # CSC_LINK: ${{ secrets.CSC_LINK }}\n          # CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}\n          # This is used for uploading release assets to github\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: |\n          npm run build\n          npx electron-builder --publish always --x64 --linux \"-c.publish.owner=${{ github.repository_owner }}\" \"-c.publish.repo=${{ github.event.repository.name }}\"\n",
+          "comments": [
+            "# These values are used for auto updates signing",
+            "# APPLE_ID: ${{ secrets.APPLE_ID }}",
+            "# APPLE_ID_PASS: ${{ secrets.APPLE_ID_PASS }}",
+            "# CSC_LINK: ${{ secrets.CSC_LINK }}",
+            "# CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}",
+            "# This is used for uploading release assets to github"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 134,
+              "fragment": {
+                "Raw": "github.event.repository.name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 101,
+              "column": 133
+            },
+            "end_point": {
+              "row": 101,
+              "column": 161
+            },
+            "offset_span": {
+              "start": 3877,
+              "end": 3905
+            }
+          },
+          "feature": "|\n          npm run build\n          npx electron-builder --publish always --x64 --linux \"-c.publish.owner=${{ github.repository_owner }}\" \"-c.publish.repo=${{ github.event.repository.name }}\"\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 99,
+              "column": 8
+            },
+            "end_point": {
+              "row": 99,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 3713,
+              "end": 3716
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 8
+            },
+            "end_point": {
+              "row": 23,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 554,
+              "end": 611
+            }
+          },
+          "feature": "name: Checkout git repo\n        uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 14
+            },
+            "end_point": {
+              "row": 23,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 592,
+              "end": 611
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 8
+            },
+            "end_point": {
+              "row": 32,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 621,
+              "end": 865
+            }
+          },
+          "feature": "name: Install Node and NPM\n        uses: actions/setup-node@v6\n        with:\n          node-version-file: '.nvmrc'\n          cache: 'npm'\n          cache-dependency-path: |\n            package-lock.json\n            release/app/package-lock.json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 14
+            },
+            "end_point": {
+              "row": 26,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 662,
+              "end": 683
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 8
+            },
+            "end_point": {
+              "row": 38,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 875,
+              "end": 1002
+            }
+          },
+          "feature": "uses: actions/setup-python@v6\n        with:\n          python-version: '3.11'\n\n      # required for node gyp / serialport module",
+          "comments": [
+            "# required for node gyp / serialport module"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 14
+            },
+            "end_point": {
+              "row": 34,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 881,
+              "end": 904
+            }
+          },
+          "feature": "actions/setup-python@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 27,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 472,
+              "end": 529
+            }
+          },
+          "feature": "name: Checkout git repo\n        uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 129,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 3732
+            }
+          },
+          "feature": "name: Test\n\non:\n  push:\n    branches:\n      - master\n  pull_request:\n    branches:\n      - master\n  workflow_dispatch:\n\njobs:\n  test:\n    runs-on: ${{ matrix.os }}\n\n    strategy:\n      matrix:\n        os: ['ubuntu-22.04', 'windows-2022', 'macos-latest']\n\n    steps:\n      - name: Setup apt dependencies\n        if: matrix.os == 'ubuntu-22.04'\n        run: |\n          sudo apt update\n          sudo apt-get install --no-install-recommends -y libarchive-tools rpm\n\n      - name: Checkout git repo\n        uses: actions/checkout@v6\n\n      - name: Install Node and NPM\n        uses: actions/setup-node@v6\n        with:\n          node-version-file: '.nvmrc'\n          cache: 'npm'\n          cache-dependency-path: |\n            package-lock.json\n            release/app/package-lock.json\n\n      - uses: actions/setup-python@v6\n        with:\n          python-version: '3.11'\n\n      # required for node gyp / serialport module\n      - run: pip install setuptools\n\n      - name: Install dependencies\n        run: |\n          npm ci\n\n      - name: npm run lint\n        run: |\n          npm run lint\n\n      - name: npm run typecheck\n        run: |\n          npm run typecheck\n\n      - name: npm test\n        run: |\n          npm test\n\n      - name: Download macOS portable dependencies\n        if: matrix.os == 'macos-latest'\n        run: |\n          ./dependencies/download-mac-dependencies.sh x64\n          ./dependencies/download-mac-dependencies.sh arm64\n\n      - name: npm run package\n        if: matrix.os != 'macos-latest'\n        run: |\n          npm run package\n\n      - name: npm run package (macOS x64 + arm64)\n        if: matrix.os == 'macos-latest'\n        run: |\n          npm run build\n          npx electron-builder build --publish never --x64 --arm64 --mac\n\n      - name: Upload artifacts\n        uses: actions/upload-artifact@v7\n        with:\n          name: build-${{ matrix.os }}\n          path: |\n            release/*.exe\n            release/*.dmg\n            release/*.deb\n            release/*.rpm\n            release/*.pacman\n            release/*.zip\n          if-no-files-found: ignore\n\n  comment-artifacts:\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository\n    needs: test\n    runs-on: ubuntu-latest\n    permissions:\n      pull-requests: write\n    steps:\n      - name: Post artifact links\n        uses: actions/github-script@v7\n        with:\n          script: |\n            const { owner, repo } = context.repo;\n            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;\n\n            const { data: { artifacts } } = await github.rest.actions.listWorkflowRunArtifacts({\n              owner,\n              repo,\n              run_id: context.runId,\n            });\n\n            const lines = artifacts.map(a => {\n              const url = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}/artifacts/${a.id}`;\n              return `- [${a.name}](${url}) (${(a.size_in_bytes / 1024 / 1024).toFixed(1)} MB)`;\n            });\n\n            const body = `### 📦 Build artifacts\\n\\n${lines.join('\\n')}\\n\\n[View workflow run](${runUrl})`;\n\n            const { data: comments } = await github.rest.issues.listComments({\n              owner,\n              repo,\n              issue_number: context.issue.number,\n            });\n            const existing = comments.find(c => c.body?.includes('### 📦 Build artifacts'));\n            if (existing) {\n              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });\n            } else {\n              await github.rest.issues.createComment({ owner, repo, issue_number: context.issue.number, body });\n            }\n",
+          "comments": [
+            "# required for node gyp / serialport module"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 89,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 128,
+              "end": 2103
+            }
+          },
+          "feature": "  test:\n    runs-on: ${{ matrix.os }}\n\n    strategy:\n      matrix:\n        os: ['ubuntu-22.04', 'windows-2022', 'macos-latest']\n\n    steps:\n      - name: Setup apt dependencies\n        if: matrix.os == 'ubuntu-22.04'\n        run: |\n          sudo apt update\n          sudo apt-get install --no-install-recommends -y libarchive-tools rpm\n\n      - name: Checkout git repo\n        uses: actions/checkout@v6\n\n      - name: Install Node and NPM\n        uses: actions/setup-node@v6\n        with:\n          node-version-file: '.nvmrc'\n          cache: 'npm'\n          cache-dependency-path: |\n            package-lock.json\n            release/app/package-lock.json\n\n      - uses: actions/setup-python@v6\n        with:\n          python-version: '3.11'\n\n      # required for node gyp / serialport module\n      - run: pip install setuptools\n\n      - name: Install dependencies\n        run: |\n          npm ci\n\n      - name: npm run lint\n        run: |\n          npm run lint\n\n      - name: npm run typecheck\n        run: |\n          npm run typecheck\n\n      - name: npm test\n        run: |\n          npm test\n\n      - name: Download macOS portable dependencies\n        if: matrix.os == 'macos-latest'\n        run: |\n          ./dependencies/download-mac-dependencies.sh x64\n          ./dependencies/download-mac-dependencies.sh arm64\n\n      - name: npm run package\n        if: matrix.os != 'macos-latest'\n        run: |\n          npm run package\n\n      - name: npm run package (macOS x64 + arm64)\n        if: matrix.os == 'macos-latest'\n        run: |\n          npm run build\n          npx electron-builder build --publish never --x64 --arm64 --mac\n\n      - name: Upload artifacts\n        uses: actions/upload-artifact@v7\n        with:\n          name: build-${{ matrix.os }}\n          path: |\n            release/*.exe\n            release/*.dmg\n            release/*.deb\n            release/*.rpm\n            release/*.pacman\n            release/*.zip\n          if-no-files-found: ignore",
+          "comments": [
+            "# required for node gyp / serialport module"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 89,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 128,
+              "end": 2103
+            }
+          },
+          "feature": "  test:\n    runs-on: ${{ matrix.os }}\n\n    strategy:\n      matrix:\n        os: ['ubuntu-22.04', 'windows-2022', 'macos-latest']\n\n    steps:\n      - name: Setup apt dependencies\n        if: matrix.os == 'ubuntu-22.04'\n        run: |\n          sudo apt update\n          sudo apt-get install --no-install-recommends -y libarchive-tools rpm\n\n      - name: Checkout git repo\n        uses: actions/checkout@v6\n\n      - name: Install Node and NPM\n        uses: actions/setup-node@v6\n        with:\n          node-version-file: '.nvmrc'\n          cache: 'npm'\n          cache-dependency-path: |\n            package-lock.json\n            release/app/package-lock.json\n\n      - uses: actions/setup-python@v6\n        with:\n          python-version: '3.11'\n\n      # required for node gyp / serialport module\n      - run: pip install setuptools\n\n      - name: Install dependencies\n        run: |\n          npm ci\n\n      - name: npm run lint\n        run: |\n          npm run lint\n\n      - name: npm run typecheck\n        run: |\n          npm run typecheck\n\n      - name: npm test\n        run: |\n          npm test\n\n      - name: Download macOS portable dependencies\n        if: matrix.os == 'macos-latest'\n        run: |\n          ./dependencies/download-mac-dependencies.sh x64\n          ./dependencies/download-mac-dependencies.sh arm64\n\n      - name: npm run package\n        if: matrix.os != 'macos-latest'\n        run: |\n          npm run package\n\n      - name: npm run package (macOS x64 + arm64)\n        if: matrix.os == 'macos-latest'\n        run: |\n          npm run build\n          npx electron-builder build --publish never --x64 --arm64 --mac\n\n      - name: Upload artifacts\n        uses: actions/upload-artifact@v7\n        with:\n          name: build-${{ matrix.os }}\n          path: |\n            release/*.exe\n            release/*.dmg\n            release/*.deb\n            release/*.rpm\n            release/*.pacman\n            release/*.zip\n          if-no-files-found: ignore",
+          "comments": [
+            "# required for node gyp / serialport module"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 27,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 472,
+              "end": 529
+            }
+          },
+          "feature": "name: Checkout git repo\n        uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 14
+            },
+            "end_point": {
+              "row": 27,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 510,
+              "end": 529
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 8
+            },
+            "end_point": {
+              "row": 36,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 539,
+              "end": 783
+            }
+          },
+          "feature": "name: Install Node and NPM\n        uses: actions/setup-node@v6\n        with:\n          node-version-file: '.nvmrc'\n          cache: 'npm'\n          cache-dependency-path: |\n            package-lock.json\n            release/app/package-lock.json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 30,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 580,
+              "end": 601
+            }
+          },
+          "feature": "actions/setup-node@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 8
+            },
+            "end_point": {
+              "row": 42,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 793,
+              "end": 920
+            }
+          },
+          "feature": "uses: actions/setup-python@v6\n        with:\n          python-version: '3.11'\n\n      # required for node gyp / serialport module",
+          "comments": [
+            "# required for node gyp / serialport module"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 14
+            },
+            "end_point": {
+              "row": 38,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 799,
+              "end": 822
+            }
+          },
+          "feature": "actions/setup-python@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 78,
+              "column": 8
+            },
+            "end_point": {
+              "row": 89,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 1774,
+              "end": 2103
+            }
+          },
+          "feature": "name: Upload artifacts\n        uses: actions/upload-artifact@v7\n        with:\n          name: build-${{ matrix.os }}\n          path: |\n            release/*.exe\n            release/*.dmg\n            release/*.deb\n            release/*.rpm\n            release/*.pacman\n            release/*.zip\n          if-no-files-found: ignore",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 14
+            },
+            "end_point": {
+              "row": 79,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 1811,
+              "end": 1837
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment-artifacts"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 98,
+              "column": 8
+            },
+            "end_point": {
+              "row": 129,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2346,
+              "end": 3732
+            }
+          },
+          "feature": "name: Post artifact links\n        uses: actions/github-script@v7\n        with:\n          script: |\n            const { owner, repo } = context.repo;\n            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;\n\n            const { data: { artifacts } } = await github.rest.actions.listWorkflowRunArtifacts({\n              owner,\n              repo,\n              run_id: context.runId,\n            });\n\n            const lines = artifacts.map(a => {\n              const url = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}/artifacts/${a.id}`;\n              return `- [${a.name}](${url}) (${(a.size_in_bytes / 1024 / 1024).toFixed(1)} MB)`;\n            });\n\n            const body = `### 📦 Build artifacts\\n\\n${lines.join('\\n')}\\n\\n[View workflow run](${runUrl})`;\n\n            const { data: comments } = await github.rest.issues.listComments({\n              owner,\n              repo,\n              issue_number: context.issue.number,\n            });\n            const existing = comments.find(c => c.body?.includes('### 📦 Build artifacts'));\n            if (existing) {\n              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });\n            } else {\n              await github.rest.issues.createComment({ owner, repo, issue_number: context.issue.number, body });\n            }\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/test.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment-artifacts"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 99,
+              "column": 14
+            },
+            "end_point": {
+              "row": 99,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 2386,
+              "end": 2410
+            }
+          },
+          "feature": "actions/github-script@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 8
+            },
+            "end_point": {
+              "row": 13,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 237,
+              "end": 285
+            }
+          },
+          "feature": "name: Checkout\n        uses: actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 43,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 100,
+              "end": 1761
+            }
+          },
+          "feature": "  crowdin-translations-to-pr:\n    name: Create a PR with the latest translations from Crowdin\n    runs-on: ubuntu-22.04\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v3\n\n      - name: Download Crowdin translations and create Pull Request\n        uses: crowdin/github-action@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}\n          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}\n        with:\n          crowdin_branch_name: ${{ github.ref_name }}\n\n          upload_sources: false\n          upload_translations: false\n\n          download_translations: true\n          download_translations_args: '--language=it --language=es-ES --language=ko --language=zh-CN --language=ru --language=el --language=fr --language=uk  --language=id  --language=de --language=da --language=pt-PT --language=pl  --language=ka --language=ar'\n          localization_branch_name: update-translations-crowdin\n          push_translations: true\n          commit_message: 'Update translations'\n\n          create_pull_request: true\n          pull_request_title: 'Update translations'\n          pull_request_body: |\n            **This is an automated PR.**\n\n            This PR updates the translations using the content from Crowdin. Thanks to all the translators for the really hard work!!!\n\n            If you want to help to make the localization better, or add a new language, go to [Crowdin](https://crowdin.com/project/expresslrs-configurator/) and start helping!.\n\n            [crowdin.com/expresslrs-configurator](https://crowdin.com/project/expresslrs-configurator/)\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 43,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 100,
+              "end": 1761
+            }
+          },
+          "feature": "  crowdin-translations-to-pr:\n    name: Create a PR with the latest translations from Crowdin\n    runs-on: ubuntu-22.04\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v3\n\n      - name: Download Crowdin translations and create Pull Request\n        uses: crowdin/github-action@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}\n          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}\n        with:\n          crowdin_branch_name: ${{ github.ref_name }}\n\n          upload_sources: false\n          upload_translations: false\n\n          download_translations: true\n          download_translations_args: '--language=it --language=es-ES --language=ko --language=zh-CN --language=ru --language=el --language=fr --language=uk  --language=id  --language=de --language=da --language=pt-PT --language=pl  --language=ka --language=ar'\n          localization_branch_name: update-translations-crowdin\n          push_translations: true\n          commit_message: 'Update translations'\n\n          create_pull_request: true\n          pull_request_title: 'Update translations'\n          pull_request_body: |\n            **This is an automated PR.**\n\n            This PR updates the translations using the content from Crowdin. Thanks to all the translators for the really hard work!!!\n\n            If you want to help to make the localization better, or add a new language, go to [Crowdin](https://crowdin.com/project/expresslrs-configurator/) and start helping!.\n\n            [crowdin.com/expresslrs-configurator](https://crowdin.com/project/expresslrs-configurator/)\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 8
+            },
+            "end_point": {
+              "row": 13,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 237,
+              "end": 285
+            }
+          },
+          "feature": "name: Checkout\n        uses: actions/checkout@v3",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 14
+            },
+            "end_point": {
+              "row": 13,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 266,
+              "end": 285
+            }
+          },
+          "feature": "actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 8
+            },
+            "end_point": {
+              "row": 43,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 295,
+              "end": 1761
+            }
+          },
+          "feature": "name: Download Crowdin translations and create Pull Request\n        uses: crowdin/github-action@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}\n          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}\n        with:\n          crowdin_branch_name: ${{ github.ref_name }}\n\n          upload_sources: false\n          upload_translations: false\n\n          download_translations: true\n          download_translations_args: '--language=it --language=es-ES --language=ko --language=zh-CN --language=ru --language=el --language=fr --language=uk  --language=id  --language=de --language=da --language=pt-PT --language=pl  --language=ka --language=ar'\n          localization_branch_name: update-translations-crowdin\n          push_translations: true\n          commit_message: 'Update translations'\n\n          create_pull_request: true\n          pull_request_title: 'Update translations'\n          pull_request_body: |\n            **This is an automated PR.**\n\n            This PR updates the translations using the content from Crowdin. Thanks to all the translators for the really hard work!!!\n\n            If you want to help to make the localization better, or add a new language, go to [Crowdin](https://crowdin.com/project/expresslrs-configurator/) and start helping!.\n\n            [crowdin.com/expresslrs-configurator](https://crowdin.com/project/expresslrs-configurator/)\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-pull-request.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "crowdin-translations-to-pr"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "crowdin/github-action@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 14
+            },
+            "end_point": {
+              "row": 16,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 369,
+              "end": 393
+            }
+          },
+          "feature": "crowdin/github-action@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 287,
+              "end": 335
+            }
+          },
+          "feature": "name: Checkout\n        uses: actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 33,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 175,
+              "end": 789
+            }
+          },
+          "feature": "  upload-message-keys-to-crowdin:\n    name: Messages file to Crowdin\n    runs-on: ubuntu-22.04\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v3\n\n      - name: Upload messages file\n        uses: crowdin/github-action@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}\n          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}\n        with:\n          crowdin_branch_name: ${{ github.ref_name }}\n\n          upload_sources: true\n          upload_translations: false\n\n          download_translations: false\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 33,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 175,
+              "end": 789
+            }
+          },
+          "feature": "  upload-message-keys-to-crowdin:\n    name: Messages file to Crowdin\n    runs-on: ubuntu-22.04\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v3\n\n      - name: Upload messages file\n        uses: crowdin/github-action@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}\n          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}\n        with:\n          crowdin_branch_name: ${{ github.ref_name }}\n\n          upload_sources: true\n          upload_translations: false\n\n          download_translations: false\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 287,
+              "end": 335
+            }
+          },
+          "feature": "name: Checkout\n        uses: actions/checkout@v3",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 14
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 316,
+              "end": 335
+            }
+          },
+          "feature": "actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 8
+            },
+            "end_point": {
+              "row": 33,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 345,
+              "end": 789
+            }
+          },
+          "feature": "name: Upload messages file\n        uses: crowdin/github-action@v1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}\n          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}\n        with:\n          crowdin_branch_name: ${{ github.ref_name }}\n\n          upload_sources: true\n          upload_translations: false\n\n          download_translations: false\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/ExpressLRS__ExpressLRS-Configurator/.github/workflows/translations-upload.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "upload-message-keys-to-crowdin"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "crowdin/github-action@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 14
+            },
+            "end_point": {
+              "row": 21,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 386,
+              "end": 410
+            }
+          },
+          "feature": "crowdin/github-action@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

@@ -1,0 +1,16 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/auto-close.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/build-release.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/deploy.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/deploy_cloudflare.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/hide-artifact-links.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/manual-build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/msp-codes.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/stale.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/tauri-nightly.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/tauri-release-assets.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/translations-pr.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/betaflight__betaflight-configurator/.github/workflows/translations-upload.yml

@@ -1,0 +1,9 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+fatal: no audit was performed
+error: no inputs collected
+ |
+ = help: collection yielded no auditable inputs
+ = help: at least one valid, auditable input must be given
+
+Caused by:
+    no inputs collected

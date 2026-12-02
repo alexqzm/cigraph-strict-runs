@@ -1,0 +1,16 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/build-one.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/cleanup.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/gcc-compat.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/image.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/issue-labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/lint.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/manifest.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/qodo-gate.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/shell-tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/stale-approvals.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/toolchain-asan.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/toolchain.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/uboot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/OpenIPC__firmware/.github/workflows/vendor-abi.yml

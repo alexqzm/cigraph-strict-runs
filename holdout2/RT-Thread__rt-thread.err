@@ -1,0 +1,29 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ WARN collect_inputs:collect_from_dir{path="/tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/"}:collect_from_generic_dir{path="/tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/" root=None}: zizmor::registry::input: failed to validate file:///tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/ci_results_comment.yml as workflow: input does not match expected validation schema
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/action_runner.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/action_tools.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/auto_assign_reviewers.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/auto_labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/bsp_buildings.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/compile_bsp_with_drivers.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/doxygen.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/format_check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/issue_automation_tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/issue_claim.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/issue_labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/manual_bsp_build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/manual_dist.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/manual_trigger_scons_except_STM32_all.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/manual_trigger_scons_fail_bsp_all.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/manual_trigger_update_all.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/membrowse-comment.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/membrowse-onboard.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/membrowse-report.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/pkgs_test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/pr_clang_format.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/pr_format_bot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/scheduled-ci-trigger.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/similar_issues.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/similar_issues_backfill.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/static_code_analysis.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/RT-Thread__rt-thread/.github/workflows/utest_auto_run.yml

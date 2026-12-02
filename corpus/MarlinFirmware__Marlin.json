@@ -1,0 +1,1267 @@
+[
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 4
+            },
+            "end_point": {
+              "row": 8,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 86,
+              "end": 119
+            }
+          },
+          "feature": "package-ecosystem: github-actions",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/bump-date.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "bump_date"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 28,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 364,
+              "end": 505
+            }
+          },
+          "feature": "name: Check out bugfix-2.0.x\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n      with:\n        ref: bugfix-2.0.x",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/bump-date.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/bump-date.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "bump_date"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 1195,
+              "end": 1336
+            }
+          },
+          "feature": "name: Check out bugfix-2.1.x\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n      with:\n        ref: bugfix-2.1.x",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/bump-date.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/check-pr.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 0
+            },
+            "end_point": {
+              "row": 13,
+              "column": 11
+            },
+            "offset_span": {
+              "start": 82,
+              "end": 178
+            }
+          },
+          "feature": "on:\n  pull_request_target:\n    types: [opened]\n    branches:\n    - 1.0.x\n    - 1.1.x\n    - 2.0.x",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/check-pr.yml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 8,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 88,
+              "end": 107
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-build-tests.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test_builds"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 199,
+              "column": 6
+            },
+            "end_point": {
+              "row": 200,
+              "column": 74
+            },
+            "offset_span": {
+              "start": 4050,
+              "end": 4147
+            }
+          },
+          "feature": "name: Check out the PR\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-build-tests.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-unit-tests.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "run_unit_tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 50,
+              "column": 6
+            },
+            "end_point": {
+              "row": 51,
+              "column": 74
+            },
+            "offset_span": {
+              "start": 1321,
+              "end": 1418
+            }
+          },
+          "feature": "name: Check out the PR\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-unit-tests.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-boards.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_pins_files"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 37,
+              "column": 8
+            },
+            "end_point": {
+              "row": 38,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 866,
+              "end": 965
+            }
+          },
+          "feature": "name: Check out the PR\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-boards.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 8
+            },
+            "end_point": {
+              "row": 32,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 531,
+              "end": 587
+            }
+          },
+          "feature": "name: Check out the PR\n        uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 2
+            },
+            "end_point": {
+              "row": 55,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 376,
+              "end": 1176
+            }
+          },
+          "feature": "  validate_conditionals:\n    name: Validate Conditionals\n    if: github.repository == 'MarlinFirmware/Marlin'\n\n    runs-on: ubuntu-22.04\n\n    steps:\n      - name: Check out the PR\n        uses: actions/checkout@v7\n\n      - name: Cache pip\n        uses: actions/cache@v6\n        with:\n          path: ~/.cache/pip\n          key: ${{ runner.os }}-pip-validation-v1\n          restore-keys: |\n            ${{ runner.os }}-pip-validation-\n\n      - name: Select Python 3.9\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.9\"\n          architecture: \"x64\"\n\n      - name: Self-test the checker\n        run: |\n          buildroot/share/make/validate_conditionals.py --selftest\n\n      - name: Validate preprocessor conditionals\n        run: |\n          make validate-conditionals\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 2
+            },
+            "end_point": {
+              "row": 55,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 376,
+              "end": 1176
+            }
+          },
+          "feature": "  validate_conditionals:\n    name: Validate Conditionals\n    if: github.repository == 'MarlinFirmware/Marlin'\n\n    runs-on: ubuntu-22.04\n\n    steps:\n      - name: Check out the PR\n        uses: actions/checkout@v7\n\n      - name: Cache pip\n        uses: actions/cache@v6\n        with:\n          path: ~/.cache/pip\n          key: ${{ runner.os }}-pip-validation-v1\n          restore-keys: |\n            ${{ runner.os }}-pip-validation-\n\n      - name: Select Python 3.9\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.9\"\n          architecture: \"x64\"\n\n      - name: Self-test the checker\n        run: |\n          buildroot/share/make/validate_conditionals.py --selftest\n\n      - name: Validate preprocessor conditionals\n        run: |\n          make validate-conditionals\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 8
+            },
+            "end_point": {
+              "row": 32,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 531,
+              "end": 587
+            }
+          },
+          "feature": "name: Check out the PR\n        uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 14
+            },
+            "end_point": {
+              "row": 32,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 568,
+              "end": 587
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 8
+            },
+            "end_point": {
+              "row": 40,
+              "column": 44
+            },
+            "offset_span": {
+              "start": 597,
+              "end": 807
+            }
+          },
+          "feature": "name: Cache pip\n        uses: actions/cache@v6\n        with:\n          path: ~/.cache/pip\n          key: ${{ runner.os }}-pip-validation-v1\n          restore-keys: |\n            ${{ runner.os }}-pip-validation-",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 14
+            },
+            "end_point": {
+              "row": 35,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 627,
+              "end": 643
+            }
+          },
+          "feature": "actions/cache@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 8
+            },
+            "end_point": {
+              "row": 46,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 817,
+              "end": 954
+            }
+          },
+          "feature": "name: Select Python 3.9\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.9\"\n          architecture: \"x64\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_conditionals"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 14
+            },
+            "end_point": {
+              "row": 43,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 855,
+              "end": 878
+            }
+          },
+          "feature": "actions/setup-python@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-lines.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_source_files"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 8
+            },
+            "end_point": {
+              "row": 35,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 729,
+              "end": 828
+            }
+          },
+          "feature": "name: Check out the PR\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-lines.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-pins.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "validate_pins_files"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 8
+            },
+            "end_point": {
+              "row": 41,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 960,
+              "end": 1059
+            }
+          },
+          "feature": "name: Check out the PR\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7",
+          "comments": [
+            "# v7"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-pins.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/clean-closed.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 0
+            },
+            "end_point": {
+              "row": 11,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 99,
+              "end": 175
+            }
+          },
+          "feature": "on:\n  pull_request_target:\n    types: [closed]\n  issues:\n    types: [closed]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/clean-closed.yml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 8,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 105,
+              "end": 124
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

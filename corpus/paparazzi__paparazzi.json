@@ -1,0 +1,1074 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 283,
+              "end": 329
+            }
+          },
+          "feature": "name: checkout\n      uses: actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 36,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 219,
+              "end": 819
+            }
+          },
+          "feature": "  build_docker_image:\n    runs-on: ubuntu-latest\n    steps:\n    - name: checkout\n      uses: actions/checkout@v3\n    \n    - name: Build docker images\n      run: make -C docker build\n    \n    - name: Log in to Docker Hub\n      uses: docker/login-action@v2\n      with:\n        username: ${{ secrets.DOCKER_USERNAME }}\n        password: ${{ secrets.DOCKER_PASSWORD }}\n    \n    - name: Docker Push dep\n      run: docker push paparazziuav/pprz-dep\n      \n    - name: Docker Push ci\n      run: docker push paparazziuav/pprz-ci\n      \n    - name: Docker Push dev\n      run: docker push paparazziuav/pprz-dev\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 36,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 219,
+              "end": 819
+            }
+          },
+          "feature": "  build_docker_image:\n    runs-on: ubuntu-latest\n    steps:\n    - name: checkout\n      uses: actions/checkout@v3\n    \n    - name: Build docker images\n      run: make -C docker build\n    \n    - name: Log in to Docker Hub\n      uses: docker/login-action@v2\n      with:\n        username: ${{ secrets.DOCKER_USERNAME }}\n        password: ${{ secrets.DOCKER_PASSWORD }}\n    \n    - name: Docker Push dep\n      run: docker push paparazziuav/pprz-dep\n      \n    - name: Docker Push ci\n      run: docker push paparazziuav/pprz-ci\n      \n    - name: Docker Push dev\n      run: docker push paparazziuav/pprz-dev\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 6
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 283,
+              "end": 329
+            }
+          },
+          "feature": "name: checkout\n      uses: actions/checkout@v3",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 12
+            },
+            "end_point": {
+              "row": 16,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 310,
+              "end": 329
+            }
+          },
+          "feature": "actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 410,
+              "end": 581
+            }
+          },
+          "feature": "name: Log in to Docker Hub\n      uses: docker/login-action@v2\n      with:\n        username: ${{ secrets.DOCKER_USERNAME }}\n        password: ${{ secrets.DOCKER_PASSWORD }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/docker.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_docker_image"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "docker/login-action@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 12
+            },
+            "end_point": {
+              "row": 22,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 449,
+              "end": 471
+            }
+          },
+          "feature": "docker/login-action@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 291,
+              "end": 390
+            }
+          },
+          "feature": "uses: actions/checkout@v2\n        with:\n          path: ./paparazzi\n          submodules: recursive",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 8
+            },
+            "end_point": {
+              "row": 26,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 400,
+              "end": 560
+            }
+          },
+          "feature": "uses: actions/checkout@v2\n        with:\n          repository: 'paparazzi/paparazzi.github.com'\n          path: ./site\n          token: ${{ secrets.PUSH_TOKEN }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 75,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 238,
+              "end": 2523
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n        with:\n          path: ./paparazzi\n          submodules: recursive\n\n      - uses: actions/checkout@v2\n        with:\n          repository: 'paparazzi/paparazzi.github.com'\n          path: ./site\n          token: ${{ secrets.PUSH_TOKEN }}\n          \n      - name: Set env\n        run: |\n          BRANCH_NAME=${GITHUB_REF_NAME/master/latest}\n          echo \"build doc for $BRANCH_NAME...\"\n          echo \"BRANCH_NAME=$BRANCH_NAME\" >> $GITHUB_ENV\n      \n      - name: Install dependencies\n        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz doxygen-latex\n      \n      - name: Generate doc for modules and messages from XML files\n        run: |\n          export PAPARAZZI_HOME=$(realpath -e paparazzi)\n          export PAPARAZZI_SRC=$(realpath -e paparazzi)\n          ./paparazzi/sw/tools/doxygen_gen/gen_modules_doc.py -pv\n          ./paparazzi/sw/tools/doxygen_gen/gen_messages_doc.py -pv\n\n      - name: prepare doxygen conf\n        run: |\n          echo \"OUTPUT_DIRECTORY=$(realpath output)\" >> paparazzi/Doxyfile\n          echo \"HTML_OUTPUT=./\" >> paparazzi/Doxyfile\n          echo \"PROJECT_NUMBER=$(./paparazzi/paparazzi_version)\" >> paparazzi/Doxyfile\n          echo \"QUIET=YES\" >> paparazzi/Doxyfile\n       \n      - name: build doxygen\n        run: cd paparazzi && doxygen\n      \n      - name: copy and commit changes\n        run: |\n          rm -rf site/$BRANCH_NAME\n          cp -r output site/$BRANCH_NAME\n          cd site\n          git config --local user.email \"github-actions[bot]@users.noreply.github.com\"\n          git config --local user.name \"github-actions[bot]\"\n          git add -A\n          git commit -m \"Generated doxygen docs for $BRANCH_NAME.\"\n          # each branch only writes its own folder, so a rebase on newer docs never conflicts\n          for i in 1 2 3; do\n            git pull --rebase https://$USERNAME:$REPO_KEY@github.com/paparazzi/paparazzi.github.com.git master &&\n              git push https://$USERNAME:$REPO_KEY@github.com/paparazzi/paparazzi.github.com.git HEAD:master && exit 0\n            sleep 10\n          done\n          exit 1\n        env:\n          REPO_KEY: ${{secrets.PUSH_TOKEN}}\n          USERNAME: github-actions[bot]\n\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 75,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 238,
+              "end": 2523
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n        with:\n          path: ./paparazzi\n          submodules: recursive\n\n      - uses: actions/checkout@v2\n        with:\n          repository: 'paparazzi/paparazzi.github.com'\n          path: ./site\n          token: ${{ secrets.PUSH_TOKEN }}\n          \n      - name: Set env\n        run: |\n          BRANCH_NAME=${GITHUB_REF_NAME/master/latest}\n          echo \"build doc for $BRANCH_NAME...\"\n          echo \"BRANCH_NAME=$BRANCH_NAME\" >> $GITHUB_ENV\n      \n      - name: Install dependencies\n        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz doxygen-latex\n      \n      - name: Generate doc for modules and messages from XML files\n        run: |\n          export PAPARAZZI_HOME=$(realpath -e paparazzi)\n          export PAPARAZZI_SRC=$(realpath -e paparazzi)\n          ./paparazzi/sw/tools/doxygen_gen/gen_modules_doc.py -pv\n          ./paparazzi/sw/tools/doxygen_gen/gen_messages_doc.py -pv\n\n      - name: prepare doxygen conf\n        run: |\n          echo \"OUTPUT_DIRECTORY=$(realpath output)\" >> paparazzi/Doxyfile\n          echo \"HTML_OUTPUT=./\" >> paparazzi/Doxyfile\n          echo \"PROJECT_NUMBER=$(./paparazzi/paparazzi_version)\" >> paparazzi/Doxyfile\n          echo \"QUIET=YES\" >> paparazzi/Doxyfile\n       \n      - name: build doxygen\n        run: cd paparazzi && doxygen\n      \n      - name: copy and commit changes\n        run: |\n          rm -rf site/$BRANCH_NAME\n          cp -r output site/$BRANCH_NAME\n          cd site\n          git config --local user.email \"github-actions[bot]@users.noreply.github.com\"\n          git config --local user.name \"github-actions[bot]\"\n          git add -A\n          git commit -m \"Generated doxygen docs for $BRANCH_NAME.\"\n          # each branch only writes its own folder, so a rebase on newer docs never conflicts\n          for i in 1 2 3; do\n            git pull --rebase https://$USERNAME:$REPO_KEY@github.com/paparazzi/paparazzi.github.com.git master &&\n              git push https://$USERNAME:$REPO_KEY@github.com/paparazzi/paparazzi.github.com.git HEAD:master && exit 0\n            sleep 10\n          done\n          exit 1\n        env:\n          REPO_KEY: ${{secrets.PUSH_TOKEN}}\n          USERNAME: github-actions[bot]\n\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 291,
+              "end": 390
+            }
+          },
+          "feature": "uses: actions/checkout@v2\n        with:\n          path: ./paparazzi\n          submodules: recursive",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 14
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 297,
+              "end": 316
+            }
+          },
+          "feature": "actions/checkout@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 8
+            },
+            "end_point": {
+              "row": 26,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 400,
+              "end": 560
+            }
+          },
+          "feature": "uses: actions/checkout@v2\n        with:\n          repository: 'paparazzi/paparazzi.github.com'\n          path: ./site\n          token: ${{ secrets.PUSH_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/doxygen.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 14
+            },
+            "end_point": {
+              "row": 22,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 406,
+              "end": 425
+            }
+          },
+          "feature": "actions/checkout@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/issues_due_date.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Ubuntu"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 5,
+              "column": 2
+            },
+            "end_point": {
+              "row": 14,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 71,
+              "end": 320
+            }
+          },
+          "feature": "  Ubuntu:\n    name: Add labels to issues\n    runs-on: ubuntu-latest\n    steps:\n      - name: GitHub Issue Due Dates Action\n        uses: alexleventer/github-issue-due-dates-action@1.1.0\n        with:\n          GH_TOKEN: \"${{ secrets.GITHUB_TOKEN }}\"\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/issues_due_date.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Ubuntu"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 5,
+              "column": 2
+            },
+            "end_point": {
+              "row": 14,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 71,
+              "end": 320
+            }
+          },
+          "feature": "  Ubuntu:\n    name: Add labels to issues\n    runs-on: ubuntu-latest\n    steps:\n      - name: GitHub Issue Due Dates Action\n        uses: alexleventer/github-issue-due-dates-action@1.1.0\n        with:\n          GH_TOKEN: \"${{ secrets.GITHUB_TOKEN }}\"\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/issues_due_date.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Ubuntu"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 8
+            },
+            "end_point": {
+              "row": 14,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 156,
+              "end": 320
+            }
+          },
+          "feature": "name: GitHub Issue Due Dates Action\n        uses: alexleventer/github-issue-due-dates-action@1.1.0\n        with:\n          GH_TOKEN: \"${{ secrets.GITHUB_TOKEN }}\"\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/paparazzi__paparazzi/.github/workflows/issues_due_date.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "Ubuntu"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "alexleventer/github-issue-due-dates-action@1.1.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 14
+            },
+            "end_point": {
+              "row": 10,
+              "column": 62
+            },
+            "offset_span": {
+              "start": 206,
+              "end": 254
+            }
+          },
+          "feature": "alexleventer/github-issue-due-dates-action@1.1.0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

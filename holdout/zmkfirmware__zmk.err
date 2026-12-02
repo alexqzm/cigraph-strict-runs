@@ -1,0 +1,11 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/ble-test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/build-user-config.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/doc-checks.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/hardware-metadata-validation.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/pre-commit.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/release-please.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/zmkfirmware__zmk/.github/workflows/test.yml

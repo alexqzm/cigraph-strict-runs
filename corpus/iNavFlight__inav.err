@@ -1,0 +1,14 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/ci-size-report.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/ci.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/cleanup-pr-test-builds-scheduled.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/cleanup-pr-test-builds.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/msp.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/nightly-build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/non-code-change.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/pg-version-check-comment.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/pg-version-check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/pr-branch-suggestion.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/pr-test-builds.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/iNavFlight__inav/.github/workflows/sync-maintenance-branches.yml

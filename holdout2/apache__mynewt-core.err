@@ -1,0 +1,20 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/cache-cleanup/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/ccache-restore/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/ccache-save/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/gcc-target-build/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/mynewt-format-check/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/mynewt-format-comments/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/newt-install/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/newt-project/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/actions/newt-project-restore/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/build_bootloader_main.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/check_compliance.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/mynewt_format_comments.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/pr_maintenance.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/update_hw_ci_badges.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/apache__mynewt-core/.github/workflows/validate_bsp_folder.yml

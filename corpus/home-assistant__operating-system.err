@@ -1,0 +1,13 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/actions/bump-rpi-imager-version/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/actions/haos-builder-command/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/actions-lock.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/artifacts-index.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/build-pr.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/build.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/label-actions.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/lock.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/pr-checks.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/release-drafter.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/home-assistant__operating-system/.github/workflows/test.yaml

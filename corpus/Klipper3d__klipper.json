@@ -1,0 +1,3415 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 6
+            },
+            "end_point": {
+              "row": 8,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 169,
+              "end": 194
+            }
+          },
+          "feature": "uses: actions/checkout@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 5,
+              "column": 2
+            },
+            "end_point": {
+              "row": 27,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 119,
+              "end": 638
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-22.04\n    steps:\n    - uses: actions/checkout@v5\n\n    - name: Setup cache\n      uses: actions/cache@v5\n      with:\n        path: ci_cache\n        key: ${{ runner.os }}-build-${{ hashFiles('scripts/ci-install.sh') }}\n\n    - name: Prepare tests\n      run: ./scripts/ci-install.sh\n\n    - name: Test\n      run: ./scripts/ci-build.sh 2>&1\n\n    - name: Upload micro-controller data dictionaries\n      uses: actions/upload-artifact@v4\n      with:\n        name: data-dict\n        path: ci_build/dict\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 5,
+              "column": 2
+            },
+            "end_point": {
+              "row": 27,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 119,
+              "end": 638
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-22.04\n    steps:\n    - uses: actions/checkout@v5\n\n    - name: Setup cache\n      uses: actions/cache@v5\n      with:\n        path: ci_cache\n        key: ${{ runner.os }}-build-${{ hashFiles('scripts/ci-install.sh') }}\n\n    - name: Prepare tests\n      run: ./scripts/ci-install.sh\n\n    - name: Test\n      run: ./scripts/ci-build.sh 2>&1\n\n    - name: Upload micro-controller data dictionaries\n      uses: actions/upload-artifact@v4\n      with:\n        name: data-dict\n        path: ci_build/dict\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 6
+            },
+            "end_point": {
+              "row": 8,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 169,
+              "end": 194
+            }
+          },
+          "feature": "uses: actions/checkout@v5",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 12
+            },
+            "end_point": {
+              "row": 8,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 175,
+              "end": 194
+            }
+          },
+          "feature": "actions/checkout@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 6
+            },
+            "end_point": {
+              "row": 14,
+              "column": 77
+            },
+            "offset_span": {
+              "start": 202,
+              "end": 361
+            }
+          },
+          "feature": "name: Setup cache\n      uses: actions/cache@v5\n      with:\n        path: ci_cache\n        key: ${{ runner.os }}-build-${{ hashFiles('scripts/ci-install.sh') }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 12
+            },
+            "end_point": {
+              "row": 11,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 232,
+              "end": 248
+            }
+          },
+          "feature": "actions/cache@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 6
+            },
+            "end_point": {
+              "row": 27,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 487,
+              "end": 638
+            }
+          },
+          "feature": "name: Upload micro-controller data dictionaries\n      uses: actions/upload-artifact@v4\n      with:\n        name: data-dict\n        path: ci_build/dict\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/build-test.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 12
+            },
+            "end_point": {
+              "row": 23,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 547,
+              "end": 573
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/invalid-label-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 43,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 169,
+              "end": 1793
+            }
+          },
+          "feature": "  comment:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            if (context.payload.label.name != \"not on github\")\n              return;\n            msg = \"It looks like this ticket is a request for help\"\n                + \" (or similar).\"\n                + \" Many helpful people will not see your message here and you\"\n                + \" are unlikely to get a useful response.\"\n                + \" Instead, see the contact directions at:\"\n                + \" https://www.klipper3d.org/Contact.html\"\n                + \"\\n\\n\"\n                + \"We use github to share the results of work done to\"\n                + \" improve Klipper. We don't use github for requests.\"\n                + \" (In particular, we don't use github for feature\"\n                + \" requests, to answer questions, nor to help diagnose\"\n                + \" problems with a printer.)\"\n                + \"\\n\\n\"\n                + \"Please follow the directions at:\"\n                + \" https://www.klipper3d.org/Contact.html\"\n                + \"\\n\\n\"\n                + \"This ticket will be automatically closed.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            github.rest.issues.createComment({\n              issue_number: context.issue.number,\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              body: msg\n            })\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/invalid-label-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 43,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 169,
+              "end": 1793
+            }
+          },
+          "feature": "  comment:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            if (context.payload.label.name != \"not on github\")\n              return;\n            msg = \"It looks like this ticket is a request for help\"\n                + \" (or similar).\"\n                + \" Many helpful people will not see your message here and you\"\n                + \" are unlikely to get a useful response.\"\n                + \" Instead, see the contact directions at:\"\n                + \" https://www.klipper3d.org/Contact.html\"\n                + \"\\n\\n\"\n                + \"We use github to share the results of work done to\"\n                + \" improve Klipper. We don't use github for requests.\"\n                + \" (In particular, we don't use github for feature\"\n                + \" requests, to answer questions, nor to help diagnose\"\n                + \" problems with a printer.)\"\n                + \"\\n\\n\"\n                + \"Please follow the directions at:\"\n                + \" https://www.klipper3d.org/Contact.html\"\n                + \"\\n\\n\"\n                + \"This ticket will be automatically closed.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            github.rest.issues.createComment({\n              issue_number: context.issue.number,\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              body: msg\n            })\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/invalid-label-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 8
+            },
+            "end_point": {
+              "row": 43,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 273,
+              "end": 1793
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            if (context.payload.label.name != \"not on github\")\n              return;\n            msg = \"It looks like this ticket is a request for help\"\n                + \" (or similar).\"\n                + \" Many helpful people will not see your message here and you\"\n                + \" are unlikely to get a useful response.\"\n                + \" Instead, see the contact directions at:\"\n                + \" https://www.klipper3d.org/Contact.html\"\n                + \"\\n\\n\"\n                + \"We use github to share the results of work done to\"\n                + \" improve Klipper. We don't use github for requests.\"\n                + \" (In particular, we don't use github for feature\"\n                + \" requests, to answer questions, nor to help diagnose\"\n                + \" problems with a printer.)\"\n                + \"\\n\\n\"\n                + \"Please follow the directions at:\"\n                + \" https://www.klipper3d.org/Contact.html\"\n                + \"\\n\\n\"\n                + \"This ticket will be automatically closed.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            github.rest.issues.createComment({\n              issue_number: context.issue.number,\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              body: msg\n            })\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/invalid-label-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 14
+            },
+            "end_point": {
+              "row": 10,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 279,
+              "end": 303
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 8
+            },
+            "end_point": {
+              "row": 14,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 236,
+              "end": 261
+            }
+          },
+          "feature": "uses: actions/checkout@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 34,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 183,
+              "end": 1009
+            }
+          },
+          "feature": "  deploy:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v5\n      - name: Setup python\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.8'\n      - uses: actions/cache@v5\n        with:\n          path: ~/.cache/pip\n          key: ${{ runner.os }}-pip-${{ hashFiles('docs/_klipper3d/mkdocs-requirements.txt') }}\n          restore-keys: |\n            ${{ runner.os }}-pip-\n      - name: Install dependencies\n        run: pip install -r docs/_klipper3d/mkdocs-requirements.txt\n      - name: Build MkDocs Pages\n        run: docs/_klipper3d/build-website.sh\n      - name: Deploy\n        uses: JamesIves/github-pages-deploy-action@v4.4.3\n        with:\n          branch: gh-pages # The branch the action should deploy to.\n          folder: site # The folder the action should deploy.\n",
+          "comments": [
+            "# The branch the action should deploy to.",
+            "# The folder the action should deploy."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 34,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 183,
+              "end": 1009
+            }
+          },
+          "feature": "  deploy:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v5\n      - name: Setup python\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.8'\n      - uses: actions/cache@v5\n        with:\n          path: ~/.cache/pip\n          key: ${{ runner.os }}-pip-${{ hashFiles('docs/_klipper3d/mkdocs-requirements.txt') }}\n          restore-keys: |\n            ${{ runner.os }}-pip-\n      - name: Install dependencies\n        run: pip install -r docs/_klipper3d/mkdocs-requirements.txt\n      - name: Build MkDocs Pages\n        run: docs/_klipper3d/build-website.sh\n      - name: Deploy\n        uses: JamesIves/github-pages-deploy-action@v4.4.3\n        with:\n          branch: gh-pages # The branch the action should deploy to.\n          folder: site # The folder the action should deploy.\n",
+          "comments": [
+            "# The branch the action should deploy to.",
+            "# The folder the action should deploy."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 8
+            },
+            "end_point": {
+              "row": 14,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 236,
+              "end": 261
+            }
+          },
+          "feature": "uses: actions/checkout@v5",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 14
+            },
+            "end_point": {
+              "row": 14,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 242,
+              "end": 261
+            }
+          },
+          "feature": "actions/checkout@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 8
+            },
+            "end_point": {
+              "row": 18,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 270,
+              "end": 372
+            }
+          },
+          "feature": "name: Setup python\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.8'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 14
+            },
+            "end_point": {
+              "row": 16,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 303,
+              "end": 326
+            }
+          },
+          "feature": "actions/setup-python@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 8
+            },
+            "end_point": {
+              "row": 24,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 381,
+              "end": 602
+            }
+          },
+          "feature": "uses: actions/cache@v5\n        with:\n          path: ~/.cache/pip\n          key: ${{ runner.os }}-pip-${{ hashFiles('docs/_klipper3d/mkdocs-requirements.txt') }}\n          restore-keys: |\n            ${{ runner.os }}-pip-",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 387,
+              "end": 403
+            }
+          },
+          "feature": "actions/cache@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 8
+            },
+            "end_point": {
+              "row": 34,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 793,
+              "end": 1009
+            }
+          },
+          "feature": "name: Deploy\n        uses: JamesIves/github-pages-deploy-action@v4.4.3\n        with:\n          branch: gh-pages # The branch the action should deploy to.\n          folder: site # The folder the action should deploy.\n",
+          "comments": [
+            "# The branch the action should deploy to.",
+            "# The folder the action should deploy."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/klipper3d-deploy.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "JamesIves/github-pages-deploy-action@v4.4.3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 30,
+              "column": 57
+            },
+            "offset_span": {
+              "start": 820,
+              "end": 863
+            }
+          },
+          "feature": "JamesIves/github-pages-deploy-action@v4.4.3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add_comment"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 180,
+              "end": 3452
+            }
+          },
+          "feature": "  add_comment:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            if (context.payload.label.name != \"reviewer needed\")\n              return;\n            if (context.payload.pull_request.assignees.length > 0)\n              return;\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            github.rest.issues.createComment({\n              issue_number: context.issue.number,\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              body: msg\n            })\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add_comment"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 6,
+              "column": 2
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 180,
+              "end": 3452
+            }
+          },
+          "feature": "  add_comment:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            if (context.payload.label.name != \"reviewer needed\")\n              return;\n            if (context.payload.pull_request.assignees.length > 0)\n              return;\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            github.rest.issues.createComment({\n              issue_number: context.issue.number,\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              body: msg\n            })\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 4,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 122,
+              "end": 171
+            }
+          },
+          "feature": "on:\n  pull_request_target:\n      types: [labeled]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 3,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 128,
+              "end": 147
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add_comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 8
+            },
+            "end_point": {
+              "row": 66,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 288,
+              "end": 3452
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            if (context.payload.label.name != \"reviewer needed\")\n              return;\n            if (context.payload.pull_request.assignees.length > 0)\n              return;\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            github.rest.issues.createComment({\n              issue_number: context.issue.number,\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              body: msg\n            })\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/reviewer-needed-label.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add_comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 14
+            },
+            "end_point": {
+              "row": 10,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 294,
+              "end": 318
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 342,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 51,
+              "end": 14161
+            }
+          },
+          "feature": "name: \"Close stale tickets\"\non:\n  schedule:\n    - cron: '0 */12 * * *'\njobs:\n  # Check for stale issues (no updates in 5 weeks)\n  stale:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/stale@v8\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        stale-issue-message: |\n          Hello,\n\n          It looks like there hasn't been any recent updates on this\n          Klipper github issue.  If you created this issue and no\n          longer consider it open, then please login to github and\n          close the issue.  Otherwise, if there is no further activity\n          on this thread then it will be automatically closed in a few\n          days.\n\n          Best regards,\n\n          ~ Your friendly GitIssueBot\n\n          PS: I'm just an automated script, not a human being.\n\n        exempt-issue-labels: 'enhancement,bug'\n        days-before-stale: 35\n        days-before-close: 7\n        days-before-pr-stale: -1\n        days-before-pr-close: -1\n  # Close tickets marked with \"not on github\" label\n  close_not_on_github:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            const expireMillis = 1000 * 60 * 60 * 36;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not on github',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks\n#  close_reviewer_needed:\n#    if: github.repository == 'Klipper3d/klipper'\n#    runs-on: ubuntu-latest\n#    steps:\n#      - uses: actions/github-script@v6\n#        with:\n#          script: |\n#            const issues = await github.rest.issues.listForRepo({\n#              owner: context.repo.owner,\n#              repo: context.repo.repo,\n#              state: 'open',\n#              labels: 'reviewer needed',\n#              assignee: 'none',\n#              per_page: 100,\n#              page: 1\n#            });\n#            msg = \"Unfortunately a reviewer has not assigned themselves to\"\n#                + \" this GitHub Pull Request and it is therefore being\"\n#                + \" closed. It is a good idea to move\"\n#                + \" further discussion to the [Klipper Discourse]\"\n#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n#                + \" server. Reviewers can reach out on that forum to let you\"\n#                + \" know if they are interested and when they are available.\"\n#                + \"\\n\\n\"\n#                + \"Best regards,\\n\"\n#                + \"~ Your friendly GitIssueBot\"\n#                + \"\\n\\n\"\n#                + \"PS: I'm just an automated script, not a human being.\";\n#            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n#            const curtime = new Date().getTime();\n#            for (const issue of issues.data.values()) {\n#              const updatetime = new Date(issue.updated_at).getTime();\n#              if (curtime < updatetime + expireMillis)\n#                continue;\n#              await github.rest.issues.createComment({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                body: msg\n#              });\n#              await github.rest.issues.update({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                state: 'closed'\n#              });\n#            }\n  # Mark unassigned PRs that are idle for 2 weeks\n  mark_reviewer_needed:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const create_check = new Date(\"2022-03-01T00:00:00Z\").getTime();\n            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n            const curtime = new Date().getTime();\n            const pulls_req = await github.rest.pulls.list({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              per_page: 100,\n              page: 1\n            });\n            for (const pr of pulls_req.data.values()) {\n              const createtime = new Date(pr.created_at).getTime();\n              if (createtime < create_check)\n                continue;\n              const updatetime = new Date(pr.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              if (pr.labels.length > 0)\n                continue;\n              if (pr.assignees.length > 0)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                body: msg\n              });\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                labels: ['reviewer needed']\n              });\n            }\n  # Close tickets marked with \"resolved\" label\n  close_resolved:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This ticket is being closed because the underlying issue\"\n                + \" is now thought to be resolved.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'resolved',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Close PRs marked with \"not mainline\" label\n  close_not_mainline:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This PR is being closed because it is currently not\"\n                + \" considered a good match for the master Klipper\"\n                + \" repository.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not mainline',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Mark (and close) PRs with \"pending feedback\" for 3+ weeks\n  mark_inactive:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"It looks like this GitHub Pull Request has become\"\n                + \" inactive.  If there are any further updates, you can\"\n                + \" add a comment here or open a new ticket.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 21;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'pending feedback',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                labels: ['inactive']\n              });\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Lock closed issues after 6 months of inactivity and PRs after 1 year.\n  lock:\n    name: Lock Closed Issues\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n    - uses: dessant/lock-threads@v6\n      with:\n        issue-inactive-days: '180'\n        issue-lock-reason: ''\n        pr-inactive-days: '365'\n        pr-lock-reason: ''\n",
+          "comments": [
+            "# Check for stale issues (no updates in 5 weeks)",
+            "# Close tickets marked with \"not on github\" label",
+            "#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks",
+            "#  close_reviewer_needed:",
+            "#    if: github.repository == 'Klipper3d/klipper'",
+            "#    runs-on: ubuntu-latest",
+            "#    steps:",
+            "#      - uses: actions/github-script@v6",
+            "#        with:",
+            "#          script: |",
+            "#            const issues = await github.rest.issues.listForRepo({",
+            "#              owner: context.repo.owner,",
+            "#              repo: context.repo.repo,",
+            "#              state: 'open',",
+            "#              labels: 'reviewer needed',",
+            "#              assignee: 'none',",
+            "#              per_page: 100,",
+            "#              page: 1",
+            "#            });",
+            "#            msg = \"Unfortunately a reviewer has not assigned themselves to\"",
+            "#                + \" this GitHub Pull Request and it is therefore being\"",
+            "#                + \" closed. It is a good idea to move\"",
+            "#                + \" further discussion to the [Klipper Discourse]\"",
+            "#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"",
+            "#                + \" server. Reviewers can reach out on that forum to let you\"",
+            "#                + \" know if they are interested and when they are available.\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"Best regards,\\n\"",
+            "#                + \"~ Your friendly GitIssueBot\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"PS: I'm just an automated script, not a human being.\";",
+            "#            const expireMillis = 1000 * 60 * 60 * 24 * 14;",
+            "#            const curtime = new Date().getTime();",
+            "#            for (const issue of issues.data.values()) {",
+            "#              const updatetime = new Date(issue.updated_at).getTime();",
+            "#              if (curtime < updatetime + expireMillis)",
+            "#                continue;",
+            "#              await github.rest.issues.createComment({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                body: msg",
+            "#              });",
+            "#              await github.rest.issues.update({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                state: 'closed'",
+            "#              });",
+            "#            }",
+            "# Mark unassigned PRs that are idle for 2 weeks",
+            "# Close tickets marked with \"resolved\" label",
+            "# Close PRs marked with \"not mainline\" label",
+            "# Mark (and close) PRs with \"pending feedback\" for 3+ weeks",
+            "# Lock closed issues after 6 months of inactivity and PRs after 1 year."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 181,
+              "end": 1125
+            }
+          },
+          "feature": "  stale:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/stale@v8\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        stale-issue-message: |\n          Hello,\n\n          It looks like there hasn't been any recent updates on this\n          Klipper github issue.  If you created this issue and no\n          longer consider it open, then please login to github and\n          close the issue.  Otherwise, if there is no further activity\n          on this thread then it will be automatically closed in a few\n          days.\n\n          Best regards,\n\n          ~ Your friendly GitIssueBot\n\n          PS: I'm just an automated script, not a human being.\n\n        exempt-issue-labels: 'enhancement,bug'\n        days-before-stale: 35\n        days-before-close: 7\n        days-before-pr-stale: -1\n        days-before-pr-close: -1\n  # Close tickets marked with \"not on github\" label",
+          "comments": [
+            "# Close tickets marked with \"not on github\" label"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 181,
+              "end": 1125
+            }
+          },
+          "feature": "  stale:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/stale@v8\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        stale-issue-message: |\n          Hello,\n\n          It looks like there hasn't been any recent updates on this\n          Klipper github issue.  If you created this issue and no\n          longer consider it open, then please login to github and\n          close the issue.  Otherwise, if there is no further activity\n          on this thread then it will be automatically closed in a few\n          days.\n\n          Best regards,\n\n          ~ Your friendly GitIssueBot\n\n          PS: I'm just an automated script, not a human being.\n\n        exempt-issue-labels: 'enhancement,bug'\n        days-before-stale: 35\n        days-before-close: 7\n        days-before-pr-stale: -1\n        days-before-pr-close: -1\n  # Close tickets marked with \"not on github\" label",
+          "comments": [
+            "# Close tickets marked with \"not on github\" label"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_on_github"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 2
+            },
+            "end_point": {
+              "row": 112,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 1128,
+              "end": 4301
+            }
+          },
+          "feature": "  close_not_on_github:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            const expireMillis = 1000 * 60 * 60 * 36;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not on github',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks\n#  close_reviewer_needed:\n#    if: github.repository == 'Klipper3d/klipper'\n#    runs-on: ubuntu-latest\n#    steps:\n#      - uses: actions/github-script@v6\n#        with:\n#          script: |\n#            const issues = await github.rest.issues.listForRepo({\n#              owner: context.repo.owner,\n#              repo: context.repo.repo,\n#              state: 'open',\n#              labels: 'reviewer needed',\n#              assignee: 'none',\n#              per_page: 100,\n#              page: 1\n#            });\n#            msg = \"Unfortunately a reviewer has not assigned themselves to\"\n#                + \" this GitHub Pull Request and it is therefore being\"\n#                + \" closed. It is a good idea to move\"\n#                + \" further discussion to the [Klipper Discourse]\"\n#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n#                + \" server. Reviewers can reach out on that forum to let you\"\n#                + \" know if they are interested and when they are available.\"\n#                + \"\\n\\n\"\n#                + \"Best regards,\\n\"\n#                + \"~ Your friendly GitIssueBot\"\n#                + \"\\n\\n\"\n#                + \"PS: I'm just an automated script, not a human being.\";\n#            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n#            const curtime = new Date().getTime();\n#            for (const issue of issues.data.values()) {\n#              const updatetime = new Date(issue.updated_at).getTime();\n#              if (curtime < updatetime + expireMillis)\n#                continue;\n#              await github.rest.issues.createComment({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                body: msg\n#              });\n#              await github.rest.issues.update({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                state: 'closed'\n#              });\n#            }\n  # Mark unassigned PRs that are idle for 2 weeks",
+          "comments": [
+            "#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks",
+            "#  close_reviewer_needed:",
+            "#    if: github.repository == 'Klipper3d/klipper'",
+            "#    runs-on: ubuntu-latest",
+            "#    steps:",
+            "#      - uses: actions/github-script@v6",
+            "#        with:",
+            "#          script: |",
+            "#            const issues = await github.rest.issues.listForRepo({",
+            "#              owner: context.repo.owner,",
+            "#              repo: context.repo.repo,",
+            "#              state: 'open',",
+            "#              labels: 'reviewer needed',",
+            "#              assignee: 'none',",
+            "#              per_page: 100,",
+            "#              page: 1",
+            "#            });",
+            "#            msg = \"Unfortunately a reviewer has not assigned themselves to\"",
+            "#                + \" this GitHub Pull Request and it is therefore being\"",
+            "#                + \" closed. It is a good idea to move\"",
+            "#                + \" further discussion to the [Klipper Discourse]\"",
+            "#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"",
+            "#                + \" server. Reviewers can reach out on that forum to let you\"",
+            "#                + \" know if they are interested and when they are available.\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"Best regards,\\n\"",
+            "#                + \"~ Your friendly GitIssueBot\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"PS: I'm just an automated script, not a human being.\";",
+            "#            const expireMillis = 1000 * 60 * 60 * 24 * 14;",
+            "#            const curtime = new Date().getTime();",
+            "#            for (const issue of issues.data.values()) {",
+            "#              const updatetime = new Date(issue.updated_at).getTime();",
+            "#              if (curtime < updatetime + expireMillis)",
+            "#                continue;",
+            "#              await github.rest.issues.createComment({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                body: msg",
+            "#              });",
+            "#              await github.rest.issues.update({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                state: 'closed'",
+            "#              });",
+            "#            }",
+            "# Mark unassigned PRs that are idle for 2 weeks"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_on_github"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 2
+            },
+            "end_point": {
+              "row": 112,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 1128,
+              "end": 4301
+            }
+          },
+          "feature": "  close_not_on_github:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            const expireMillis = 1000 * 60 * 60 * 36;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not on github',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks\n#  close_reviewer_needed:\n#    if: github.repository == 'Klipper3d/klipper'\n#    runs-on: ubuntu-latest\n#    steps:\n#      - uses: actions/github-script@v6\n#        with:\n#          script: |\n#            const issues = await github.rest.issues.listForRepo({\n#              owner: context.repo.owner,\n#              repo: context.repo.repo,\n#              state: 'open',\n#              labels: 'reviewer needed',\n#              assignee: 'none',\n#              per_page: 100,\n#              page: 1\n#            });\n#            msg = \"Unfortunately a reviewer has not assigned themselves to\"\n#                + \" this GitHub Pull Request and it is therefore being\"\n#                + \" closed. It is a good idea to move\"\n#                + \" further discussion to the [Klipper Discourse]\"\n#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n#                + \" server. Reviewers can reach out on that forum to let you\"\n#                + \" know if they are interested and when they are available.\"\n#                + \"\\n\\n\"\n#                + \"Best regards,\\n\"\n#                + \"~ Your friendly GitIssueBot\"\n#                + \"\\n\\n\"\n#                + \"PS: I'm just an automated script, not a human being.\";\n#            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n#            const curtime = new Date().getTime();\n#            for (const issue of issues.data.values()) {\n#              const updatetime = new Date(issue.updated_at).getTime();\n#              if (curtime < updatetime + expireMillis)\n#                continue;\n#              await github.rest.issues.createComment({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                body: msg\n#              });\n#              await github.rest.issues.update({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                state: 'closed'\n#              });\n#            }\n  # Mark unassigned PRs that are idle for 2 weeks",
+          "comments": [
+            "#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks",
+            "#  close_reviewer_needed:",
+            "#    if: github.repository == 'Klipper3d/klipper'",
+            "#    runs-on: ubuntu-latest",
+            "#    steps:",
+            "#      - uses: actions/github-script@v6",
+            "#        with:",
+            "#          script: |",
+            "#            const issues = await github.rest.issues.listForRepo({",
+            "#              owner: context.repo.owner,",
+            "#              repo: context.repo.repo,",
+            "#              state: 'open',",
+            "#              labels: 'reviewer needed',",
+            "#              assignee: 'none',",
+            "#              per_page: 100,",
+            "#              page: 1",
+            "#            });",
+            "#            msg = \"Unfortunately a reviewer has not assigned themselves to\"",
+            "#                + \" this GitHub Pull Request and it is therefore being\"",
+            "#                + \" closed. It is a good idea to move\"",
+            "#                + \" further discussion to the [Klipper Discourse]\"",
+            "#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"",
+            "#                + \" server. Reviewers can reach out on that forum to let you\"",
+            "#                + \" know if they are interested and when they are available.\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"Best regards,\\n\"",
+            "#                + \"~ Your friendly GitIssueBot\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"PS: I'm just an automated script, not a human being.\";",
+            "#            const expireMillis = 1000 * 60 * 60 * 24 * 14;",
+            "#            const curtime = new Date().getTime();",
+            "#            for (const issue of issues.data.values()) {",
+            "#              const updatetime = new Date(issue.updated_at).getTime();",
+            "#              if (curtime < updatetime + expireMillis)",
+            "#                continue;",
+            "#              await github.rest.issues.createComment({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                body: msg",
+            "#              });",
+            "#              await github.rest.issues.update({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                state: 'closed'",
+            "#              });",
+            "#            }",
+            "# Mark unassigned PRs that are idle for 2 weeks"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_reviewer_needed"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 113,
+              "column": 2
+            },
+            "end_point": {
+              "row": 196,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 4304,
+              "end": 8588
+            }
+          },
+          "feature": "  mark_reviewer_needed:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const create_check = new Date(\"2022-03-01T00:00:00Z\").getTime();\n            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n            const curtime = new Date().getTime();\n            const pulls_req = await github.rest.pulls.list({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              per_page: 100,\n              page: 1\n            });\n            for (const pr of pulls_req.data.values()) {\n              const createtime = new Date(pr.created_at).getTime();\n              if (createtime < create_check)\n                continue;\n              const updatetime = new Date(pr.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              if (pr.labels.length > 0)\n                continue;\n              if (pr.assignees.length > 0)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                body: msg\n              });\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                labels: ['reviewer needed']\n              });\n            }\n  # Close tickets marked with \"resolved\" label",
+          "comments": [
+            "# Close tickets marked with \"resolved\" label"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_reviewer_needed"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 113,
+              "column": 2
+            },
+            "end_point": {
+              "row": 196,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 4304,
+              "end": 8588
+            }
+          },
+          "feature": "  mark_reviewer_needed:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const create_check = new Date(\"2022-03-01T00:00:00Z\").getTime();\n            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n            const curtime = new Date().getTime();\n            const pulls_req = await github.rest.pulls.list({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              per_page: 100,\n              page: 1\n            });\n            for (const pr of pulls_req.data.values()) {\n              const createtime = new Date(pr.created_at).getTime();\n              if (createtime < create_check)\n                continue;\n              const updatetime = new Date(pr.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              if (pr.labels.length > 0)\n                continue;\n              if (pr.assignees.length > 0)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                body: msg\n              });\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                labels: ['reviewer needed']\n              });\n            }\n  # Close tickets marked with \"resolved\" label",
+          "comments": [
+            "# Close tickets marked with \"resolved\" label"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_resolved"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 197,
+              "column": 2
+            },
+            "end_point": {
+              "row": 238,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 8591,
+              "end": 10209
+            }
+          },
+          "feature": "  close_resolved:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This ticket is being closed because the underlying issue\"\n                + \" is now thought to be resolved.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'resolved',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Close PRs marked with \"not mainline\" label",
+          "comments": [
+            "# Close PRs marked with \"not mainline\" label"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_resolved"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 197,
+              "column": 2
+            },
+            "end_point": {
+              "row": 238,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 8591,
+              "end": 10209
+            }
+          },
+          "feature": "  close_resolved:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This ticket is being closed because the underlying issue\"\n                + \" is now thought to be resolved.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'resolved',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Close PRs marked with \"not mainline\" label",
+          "comments": [
+            "# Close PRs marked with \"not mainline\" label"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_mainline"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 239,
+              "column": 2
+            },
+            "end_point": {
+              "row": 281,
+              "column": 61
+            },
+            "offset_span": {
+              "start": 10212,
+              "end": 11897
+            }
+          },
+          "feature": "  close_not_mainline:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This PR is being closed because it is currently not\"\n                + \" considered a good match for the master Klipper\"\n                + \" repository.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not mainline',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Mark (and close) PRs with \"pending feedback\" for 3+ weeks",
+          "comments": [
+            "# Mark (and close) PRs with \"pending feedback\" for 3+ weeks"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_mainline"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 239,
+              "column": 2
+            },
+            "end_point": {
+              "row": 281,
+              "column": 61
+            },
+            "offset_span": {
+              "start": 10212,
+              "end": 11897
+            }
+          },
+          "feature": "  close_not_mainline:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This PR is being closed because it is currently not\"\n                + \" considered a good match for the master Klipper\"\n                + \" repository.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not mainline',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Mark (and close) PRs with \"pending feedback\" for 3+ weeks",
+          "comments": [
+            "# Mark (and close) PRs with \"pending feedback\" for 3+ weeks"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_inactive"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 282,
+              "column": 2
+            },
+            "end_point": {
+              "row": 330,
+              "column": 73
+            },
+            "offset_span": {
+              "start": 11900,
+              "end": 13864
+            }
+          },
+          "feature": "  mark_inactive:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"It looks like this GitHub Pull Request has become\"\n                + \" inactive.  If there are any further updates, you can\"\n                + \" add a comment here or open a new ticket.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 21;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'pending feedback',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                labels: ['inactive']\n              });\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Lock closed issues after 6 months of inactivity and PRs after 1 year.",
+          "comments": [
+            "# Lock closed issues after 6 months of inactivity and PRs after 1 year."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_inactive"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 282,
+              "column": 2
+            },
+            "end_point": {
+              "row": 330,
+              "column": 73
+            },
+            "offset_span": {
+              "start": 11900,
+              "end": 13864
+            }
+          },
+          "feature": "  mark_inactive:\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"It looks like this GitHub Pull Request has become\"\n                + \" inactive.  If there are any further updates, you can\"\n                + \" add a comment here or open a new ticket.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 21;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'pending feedback',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                labels: ['inactive']\n              });\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Lock closed issues after 6 months of inactivity and PRs after 1 year.",
+          "comments": [
+            "# Lock closed issues after 6 months of inactivity and PRs after 1 year."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lock"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 331,
+              "column": 2
+            },
+            "end_point": {
+              "row": 342,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 13867,
+              "end": 14161
+            }
+          },
+          "feature": "  lock:\n    name: Lock Closed Issues\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n    - uses: dessant/lock-threads@v6\n      with:\n        issue-inactive-days: '180'\n        issue-lock-reason: ''\n        pr-inactive-days: '365'\n        pr-lock-reason: ''\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lock"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 331,
+              "column": 2
+            },
+            "end_point": {
+              "row": 342,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 13867,
+              "end": 14161
+            }
+          },
+          "feature": "  lock:\n    name: Lock Closed Issues\n    if: github.repository == 'Klipper3d/klipper'\n    runs-on: ubuntu-latest\n    steps:\n    - uses: dessant/lock-threads@v6\n      with:\n        issue-inactive-days: '180'\n        issue-lock-reason: ''\n        pr-inactive-days: '365'\n        pr-lock-reason: ''\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 6
+            },
+            "end_point": {
+              "row": 35,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 281,
+              "end": 1125
+            }
+          },
+          "feature": "uses: actions/stale@v8\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        stale-issue-message: |\n          Hello,\n\n          It looks like there hasn't been any recent updates on this\n          Klipper github issue.  If you created this issue and no\n          longer consider it open, then please login to github and\n          close the issue.  Otherwise, if there is no further activity\n          on this thread then it will be automatically closed in a few\n          days.\n\n          Best regards,\n\n          ~ Your friendly GitIssueBot\n\n          PS: I'm just an automated script, not a human being.\n\n        exempt-issue-labels: 'enhancement,bug'\n        days-before-stale: 35\n        days-before-close: 7\n        days-before-pr-stale: -1\n        days-before-pr-close: -1\n  # Close tickets marked with \"not on github\" label",
+          "comments": [
+            "# Close tickets marked with \"not on github\" label"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 12
+            },
+            "end_point": {
+              "row": 11,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 287,
+              "end": 303
+            }
+          },
+          "feature": "actions/stale@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_on_github"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 8
+            },
+            "end_point": {
+              "row": 112,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 1244,
+              "end": 4301
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            const expireMillis = 1000 * 60 * 60 * 36;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not on github',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks\n#  close_reviewer_needed:\n#    if: github.repository == 'Klipper3d/klipper'\n#    runs-on: ubuntu-latest\n#    steps:\n#      - uses: actions/github-script@v6\n#        with:\n#          script: |\n#            const issues = await github.rest.issues.listForRepo({\n#              owner: context.repo.owner,\n#              repo: context.repo.repo,\n#              state: 'open',\n#              labels: 'reviewer needed',\n#              assignee: 'none',\n#              per_page: 100,\n#              page: 1\n#            });\n#            msg = \"Unfortunately a reviewer has not assigned themselves to\"\n#                + \" this GitHub Pull Request and it is therefore being\"\n#                + \" closed. It is a good idea to move\"\n#                + \" further discussion to the [Klipper Discourse]\"\n#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n#                + \" server. Reviewers can reach out on that forum to let you\"\n#                + \" know if they are interested and when they are available.\"\n#                + \"\\n\\n\"\n#                + \"Best regards,\\n\"\n#                + \"~ Your friendly GitIssueBot\"\n#                + \"\\n\\n\"\n#                + \"PS: I'm just an automated script, not a human being.\";\n#            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n#            const curtime = new Date().getTime();\n#            for (const issue of issues.data.values()) {\n#              const updatetime = new Date(issue.updated_at).getTime();\n#              if (curtime < updatetime + expireMillis)\n#                continue;\n#              await github.rest.issues.createComment({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                body: msg\n#              });\n#              await github.rest.issues.update({\n#                owner: context.repo.owner,\n#                repo: context.repo.repo,\n#                issue_number: issue.number,\n#                state: 'closed'\n#              });\n#            }\n  # Mark unassigned PRs that are idle for 2 weeks",
+          "comments": [
+            "#  # Close tickets marked with \"reviewer needed\" label for 2+ weeks",
+            "#  close_reviewer_needed:",
+            "#    if: github.repository == 'Klipper3d/klipper'",
+            "#    runs-on: ubuntu-latest",
+            "#    steps:",
+            "#      - uses: actions/github-script@v6",
+            "#        with:",
+            "#          script: |",
+            "#            const issues = await github.rest.issues.listForRepo({",
+            "#              owner: context.repo.owner,",
+            "#              repo: context.repo.repo,",
+            "#              state: 'open',",
+            "#              labels: 'reviewer needed',",
+            "#              assignee: 'none',",
+            "#              per_page: 100,",
+            "#              page: 1",
+            "#            });",
+            "#            msg = \"Unfortunately a reviewer has not assigned themselves to\"",
+            "#                + \" this GitHub Pull Request and it is therefore being\"",
+            "#                + \" closed. It is a good idea to move\"",
+            "#                + \" further discussion to the [Klipper Discourse]\"",
+            "#                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"",
+            "#                + \" server. Reviewers can reach out on that forum to let you\"",
+            "#                + \" know if they are interested and when they are available.\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"Best regards,\\n\"",
+            "#                + \"~ Your friendly GitIssueBot\"",
+            "#                + \"\\n\\n\"",
+            "#                + \"PS: I'm just an automated script, not a human being.\";",
+            "#            const expireMillis = 1000 * 60 * 60 * 24 * 14;",
+            "#            const curtime = new Date().getTime();",
+            "#            for (const issue of issues.data.values()) {",
+            "#              const updatetime = new Date(issue.updated_at).getTime();",
+            "#              if (curtime < updatetime + expireMillis)",
+            "#                continue;",
+            "#              await github.rest.issues.createComment({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                body: msg",
+            "#              });",
+            "#              await github.rest.issues.update({",
+            "#                owner: context.repo.owner,",
+            "#                repo: context.repo.repo,",
+            "#                issue_number: issue.number,",
+            "#                state: 'closed'",
+            "#              });",
+            "#            }",
+            "# Mark unassigned PRs that are idle for 2 weeks"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_on_github"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 14
+            },
+            "end_point": {
+              "row": 40,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1250,
+              "end": 1274
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_reviewer_needed"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 117,
+              "column": 8
+            },
+            "end_point": {
+              "row": 196,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 4421,
+              "end": 8588
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"Thank you for your contribution to Klipper.\"\n                + \" Unfortunately, a reviewer has not assigned themselves to\"\n                + \" this GitHub Pull Request. All Pull Requests are reviewed\"\n                + \" before merging, and a reviewer will need to volunteer.\"\n                + \" Further information is available at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html\"\n                + \"\\n\\n\"\n                + \"There are some steps that you can take now:\"\n                + \"\\n\"\n                + \"1. Perform a self-review of your Pull Request by following\"\n                + \" the steps at:\"\n                + \" https://www.klipper3d.org/CONTRIBUTING.html#what-to-expect-in-a-review\"\n                + \"\\n\"\n                + \"  If you have completed a self-review, be sure to state the\"\n                + \" results of that self-review explicitly in the Pull Request\"\n                + \" comments. A reviewer is more likely to participate if the\"\n                + \" bulk of a review has already been completed.\"\n                + \"\\n\"\n                + \"2. Consider opening a topic on the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server to discuss this work. The Discourse server is a good\"\n                + \" place to discuss development ideas and to engage users\"\n                + \" interested in testing. Reviewers are more likely to\"\n                + \" prioritize Pull Requests with an active community of users.\"\n                + \"\\n\"\n                + \"3. Consider helping out reviewers by reviewing other Klipper\"\n                + \" Pull Requests. Taking the time to perform a careful and\"\n                + \" detailed review of others work is appreciated. Regular\"\n                + \" contributors are more likely to prioritize the\"\n                + \" contributions of other regular contributors.\"\n                + \"\\n\\n\"\n                + \"Unfortunately, if a reviewer does not assign themselves to\"\n                + \" this GitHub Pull Request then it will be automatically\"\n                + \" closed. If this happens, then it is a good idea to move\"\n                + \" further discussion to the [Klipper Discourse]\"\n                + \"(https://www.klipper3d.org/Contact.html#discourse-forum)\"\n                + \" server. Reviewers can reach out on that forum to let you\"\n                + \" know if they are interested and when they are available.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const create_check = new Date(\"2022-03-01T00:00:00Z\").getTime();\n            const expireMillis = 1000 * 60 * 60 * 24 * 14;\n            const curtime = new Date().getTime();\n            const pulls_req = await github.rest.pulls.list({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              per_page: 100,\n              page: 1\n            });\n            for (const pr of pulls_req.data.values()) {\n              const createtime = new Date(pr.created_at).getTime();\n              if (createtime < create_check)\n                continue;\n              const updatetime = new Date(pr.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              if (pr.labels.length > 0)\n                continue;\n              if (pr.assignees.length > 0)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                body: msg\n              });\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: pr.number,\n                labels: ['reviewer needed']\n              });\n            }\n  # Close tickets marked with \"resolved\" label",
+          "comments": [
+            "# Close tickets marked with \"resolved\" label"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_reviewer_needed"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 117,
+              "column": 14
+            },
+            "end_point": {
+              "row": 117,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 4427,
+              "end": 4451
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_resolved"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 201,
+              "column": 8
+            },
+            "end_point": {
+              "row": 238,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 8702,
+              "end": 10209
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This ticket is being closed because the underlying issue\"\n                + \" is now thought to be resolved.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'resolved',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Close PRs marked with \"not mainline\" label",
+          "comments": [
+            "# Close PRs marked with \"not mainline\" label"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_resolved"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 201,
+              "column": 14
+            },
+            "end_point": {
+              "row": 201,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 8708,
+              "end": 8732
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_mainline"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 243,
+              "column": 8
+            },
+            "end_point": {
+              "row": 281,
+              "column": 61
+            },
+            "offset_span": {
+              "start": 10327,
+              "end": 11897
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"This PR is being closed because it is currently not\"\n                + \" considered a good match for the master Klipper\"\n                + \" repository.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 7;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'not mainline',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Mark (and close) PRs with \"pending feedback\" for 3+ weeks",
+          "comments": [
+            "# Mark (and close) PRs with \"pending feedback\" for 3+ weeks"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "close_not_mainline"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 243,
+              "column": 14
+            },
+            "end_point": {
+              "row": 243,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 10333,
+              "end": 10357
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_inactive"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 286,
+              "column": 8
+            },
+            "end_point": {
+              "row": 330,
+              "column": 73
+            },
+            "offset_span": {
+              "start": 12010,
+              "end": 13864
+            }
+          },
+          "feature": "uses: actions/github-script@v6\n        with:\n          script: |\n            msg = \"It looks like this GitHub Pull Request has become\"\n                + \" inactive.  If there are any further updates, you can\"\n                + \" add a comment here or open a new ticket.\"\n                + \"\\n\\n\"\n                + \"Best regards,\\n\"\n                + \"~ Your friendly GitIssueBot\"\n                + \"\\n\\n\"\n                + \"PS: I'm just an automated script, not a human being.\";\n            const expireMillis = 1000 * 60 * 60 * 24 * 21;\n            const curtime = new Date().getTime();\n            const issues = await github.rest.issues.listForRepo({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              state: 'open',\n              labels: 'pending feedback',\n              per_page: 100,\n              page: 1\n            });\n            for (const issue of issues.data.values()) {\n              const updatetime = new Date(issue.updated_at).getTime();\n              if (curtime < updatetime + expireMillis)\n                continue;\n              await github.rest.issues.addLabels({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                labels: ['inactive']\n              });\n              await github.rest.issues.createComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                body: msg\n              });\n              await github.rest.issues.update({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: issue.number,\n                state: 'closed'\n              });\n            }\n  # Lock closed issues after 6 months of inactivity and PRs after 1 year.",
+          "comments": [
+            "# Lock closed issues after 6 months of inactivity and PRs after 1 year."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "mark_inactive"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 286,
+              "column": 14
+            },
+            "end_point": {
+              "row": 286,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 12016,
+              "end": 12040
+            }
+          },
+          "feature": "actions/github-script@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lock"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 336,
+              "column": 6
+            },
+            "end_point": {
+              "row": 342,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 13995,
+              "end": 14161
+            }
+          },
+          "feature": "uses: dessant/lock-threads@v6\n      with:\n        issue-inactive-days: '180'\n        issue-lock-reason: ''\n        pr-inactive-days: '365'\n        pr-lock-reason: ''\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/Klipper3d__klipper/.github/workflows/stale-issue-bot.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lock"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "dessant/lock-threads@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 336,
+              "column": 12
+            },
+            "end_point": {
+              "row": 336,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 14001,
+              "end": 14024
+            }
+          },
+          "feature": "dessant/lock-threads@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

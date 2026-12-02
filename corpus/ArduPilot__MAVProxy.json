@@ -1,0 +1,2914 @@
+[
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 5,
+              "column": 4
+            },
+            "end_point": {
+              "row": 5,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 360,
+              "end": 393
+            }
+          },
+          "feature": "package-ecosystem: github-actions",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 8
+            },
+            "end_point": {
+              "row": 16,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 257,
+              "end": 330
+            }
+          },
+          "feature": "uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 8
+            },
+            "end_point": {
+              "row": 33,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 823,
+              "end": 848
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests-pymavlink-master"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 8
+            },
+            "end_point": {
+              "row": 51,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1710,
+              "end": 1735
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 65,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 2599
+            }
+          },
+          "feature": "name: test Python cleanliness\n\non: [push, pull_request, workflow_dispatch]\n\nconcurrency:\n  group: ci-${{github.workflow}}-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  build:\n    runs-on: ubuntu-22.04\n\n    steps:\n      # git checkout the PR\n      - uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'\n\n      - name: Install dependencies\n        run: |\n          python -m pip install -U flake8\n\n      - name: Check Python with Flake8\n        run: |\n            scripts/run_flake8.py MAVProxy\n\n  tests:\n    # noble's ffmpeg 6.1 accepts the escaped SEI bitstream filter the video tests need\n    runs-on: ubuntu-24.04\n    # these tests are about processes which fail to exit, so do not let\n    # one hang the job until the platform's own six hour limit\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v6\n      - name: Install test dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y python3-venv python3-wxgtk4.0 xvfb ffmpeg\n          python3 -m venv --system-site-packages test-venv\n          test-venv/bin/pip install pytest 'numpy<2' 'opencv-python-headless<4.12' av matplotlib defusedxml pyserial pynmeagps pexpect PyYAML requests\n          # Exercise the released dialect, which lacks some newer extensions.\n          test-venv/bin/pip install 'pymavlink==2.4.49'\n      - name: Run regression tests with released pymavlink\n        run: xvfb-run -a test-venv/bin/python -m pytest -q -rfsE tests/\n\n  tests-pymavlink-master:\n    # the job above pins the released pymavlink; this one is what\n    # developers run, and is the first to see a dialect change\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v6\n      - name: Install test dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y python3-venv python3-wxgtk4.0 xvfb ffmpeg\n          python3 -m venv --system-site-packages test-venv\n          test-venv/bin/pip install pytest 'numpy<2' 'opencv-python-headless<4.12' av matplotlib defusedxml pyserial pynmeagps pexpect PyYAML requests\n      - name: Install pymavlink from the mavlink repository\n        run: |\n          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/ArduPilot/mavlink.git \"$RUNNER_TEMP/mavlink\"\n          cd \"$RUNNER_TEMP/mavlink/pymavlink\"\n          MDEF=\"$RUNNER_TEMP/mavlink/message_definitions\" \"$GITHUB_WORKSPACE/test-venv/bin/pip\" install .\n      - name: Run regression tests with pymavlink master\n        run: xvfb-run -a test-venv/bin/python -m pytest -q -rfsE tests/\n",
+          "comments": [
+            "# git checkout the PR",
+            "# noble's ffmpeg 6.1 accepts the escaped SEI bitstream filter the video tests need",
+            "# these tests are about processes which fail to exit, so do not let",
+            "# one hang the job until the platform's own six hour limit",
+            "# the job above pins the released pymavlink; this one is what",
+            "# developers run, and is the first to see a dialect change"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 24,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 176,
+              "end": 521
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-22.04\n\n    steps:\n      # git checkout the PR\n      - uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'\n\n      - name: Install dependencies\n        run: |\n          python -m pip install -U flake8\n\n      - name: Check Python with Flake8\n        run: |\n            scripts/run_flake8.py MAVProxy",
+          "comments": [
+            "# git checkout the PR"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 24,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 176,
+              "end": 521
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-22.04\n\n    steps:\n      # git checkout the PR\n      - uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'\n\n      - name: Install dependencies\n        run: |\n          python -m pip install -U flake8\n\n      - name: Check Python with Flake8\n        run: |\n            scripts/run_flake8.py MAVProxy",
+          "comments": [
+            "# git checkout the PR"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 2
+            },
+            "end_point": {
+              "row": 43,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 525,
+              "end": 1484
+            }
+          },
+          "feature": "  tests:\n    # noble's ffmpeg 6.1 accepts the escaped SEI bitstream filter the video tests need\n    runs-on: ubuntu-24.04\n    # these tests are about processes which fail to exit, so do not let\n    # one hang the job until the platform's own six hour limit\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v6\n      - name: Install test dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y python3-venv python3-wxgtk4.0 xvfb ffmpeg\n          python3 -m venv --system-site-packages test-venv\n          test-venv/bin/pip install pytest 'numpy<2' 'opencv-python-headless<4.12' av matplotlib defusedxml pyserial pynmeagps pexpect PyYAML requests\n          # Exercise the released dialect, which lacks some newer extensions.\n          test-venv/bin/pip install 'pymavlink==2.4.49'\n      - name: Run regression tests with released pymavlink\n        run: xvfb-run -a test-venv/bin/python -m pytest -q -rfsE tests/",
+          "comments": [
+            "# noble's ffmpeg 6.1 accepts the escaped SEI bitstream filter the video tests need",
+            "# these tests are about processes which fail to exit, so do not let",
+            "# one hang the job until the platform's own six hour limit"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 2
+            },
+            "end_point": {
+              "row": 43,
+              "column": 71
+            },
+            "offset_span": {
+              "start": 525,
+              "end": 1484
+            }
+          },
+          "feature": "  tests:\n    # noble's ffmpeg 6.1 accepts the escaped SEI bitstream filter the video tests need\n    runs-on: ubuntu-24.04\n    # these tests are about processes which fail to exit, so do not let\n    # one hang the job until the platform's own six hour limit\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v6\n      - name: Install test dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y python3-venv python3-wxgtk4.0 xvfb ffmpeg\n          python3 -m venv --system-site-packages test-venv\n          test-venv/bin/pip install pytest 'numpy<2' 'opencv-python-headless<4.12' av matplotlib defusedxml pyserial pynmeagps pexpect PyYAML requests\n          # Exercise the released dialect, which lacks some newer extensions.\n          test-venv/bin/pip install 'pymavlink==2.4.49'\n      - name: Run regression tests with released pymavlink\n        run: xvfb-run -a test-venv/bin/python -m pytest -q -rfsE tests/",
+          "comments": [
+            "# noble's ffmpeg 6.1 accepts the escaped SEI bitstream filter the video tests need",
+            "# these tests are about processes which fail to exit, so do not let",
+            "# one hang the job until the platform's own six hour limit"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests-pymavlink-master"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 2
+            },
+            "end_point": {
+              "row": 65,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1488,
+              "end": 2599
+            }
+          },
+          "feature": "  tests-pymavlink-master:\n    # the job above pins the released pymavlink; this one is what\n    # developers run, and is the first to see a dialect change\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v6\n      - name: Install test dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y python3-venv python3-wxgtk4.0 xvfb ffmpeg\n          python3 -m venv --system-site-packages test-venv\n          test-venv/bin/pip install pytest 'numpy<2' 'opencv-python-headless<4.12' av matplotlib defusedxml pyserial pynmeagps pexpect PyYAML requests\n      - name: Install pymavlink from the mavlink repository\n        run: |\n          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/ArduPilot/mavlink.git \"$RUNNER_TEMP/mavlink\"\n          cd \"$RUNNER_TEMP/mavlink/pymavlink\"\n          MDEF=\"$RUNNER_TEMP/mavlink/message_definitions\" \"$GITHUB_WORKSPACE/test-venv/bin/pip\" install .\n      - name: Run regression tests with pymavlink master\n        run: xvfb-run -a test-venv/bin/python -m pytest -q -rfsE tests/\n",
+          "comments": [
+            "# the job above pins the released pymavlink; this one is what",
+            "# developers run, and is the first to see a dialect change"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests-pymavlink-master"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 45,
+              "column": 2
+            },
+            "end_point": {
+              "row": 65,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1488,
+              "end": 2599
+            }
+          },
+          "feature": "  tests-pymavlink-master:\n    # the job above pins the released pymavlink; this one is what\n    # developers run, and is the first to see a dialect change\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v6\n      - name: Install test dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y python3-venv python3-wxgtk4.0 xvfb ffmpeg\n          python3 -m venv --system-site-packages test-venv\n          test-venv/bin/pip install pytest 'numpy<2' 'opencv-python-headless<4.12' av matplotlib defusedxml pyserial pynmeagps pexpect PyYAML requests\n      - name: Install pymavlink from the mavlink repository\n        run: |\n          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/ArduPilot/mavlink.git \"$RUNNER_TEMP/mavlink\"\n          cd \"$RUNNER_TEMP/mavlink/pymavlink\"\n          MDEF=\"$RUNNER_TEMP/mavlink/message_definitions\" \"$GITHUB_WORKSPACE/test-venv/bin/pip\" install .\n      - name: Run regression tests with pymavlink master\n        run: xvfb-run -a test-venv/bin/python -m pytest -q -rfsE tests/\n",
+          "comments": [
+            "# the job above pins the released pymavlink; this one is what",
+            "# developers run, and is the first to see a dialect change"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 8
+            },
+            "end_point": {
+              "row": 16,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 257,
+              "end": 330
+            }
+          },
+          "feature": "uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 14
+            },
+            "end_point": {
+              "row": 14,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 263,
+              "end": 282
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 8
+            },
+            "end_point": {
+              "row": 33,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 823,
+              "end": 848
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 14
+            },
+            "end_point": {
+              "row": 33,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 829,
+              "end": 848
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests-pymavlink-master"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 8
+            },
+            "end_point": {
+              "row": 51,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1710,
+              "end": 1735
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-cleanliness.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tests-pymavlink-master"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 14
+            },
+            "end_point": {
+              "row": 51,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1716,
+              "end": 1735
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 375,
+              "end": 400
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 321,
+              "end": 986
+            }
+          },
+          "feature": "  deploy:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v6\n    - name: Set up Python\n      uses: actions/setup-python@v6\n      with:\n        python-version: '3.10'\n    - name: Install dependencies\n      run: |\n        python -m pip install -U pip\n        python -m pip install -U wheel\n        python -m pip install -U pymavlink\n        pip install build\n        pip install -U .\n        git submodule update --recursive --init\n    - name: Build package\n      run: python -m build\n    - name: Publish package\n      uses: pypa/gh-action-pypi-publish@release/v1\n      with:\n        user: __token__\n        password: ${{ secrets.PYPI_API_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 321,
+              "end": 986
+            }
+          },
+          "feature": "  deploy:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v6\n    - name: Set up Python\n      uses: actions/setup-python@v6\n      with:\n        python-version: '3.10'\n    - name: Install dependencies\n      run: |\n        python -m pip install -U pip\n        python -m pip install -U wheel\n        python -m pip install -U pymavlink\n        pip install build\n        pip install -U .\n        git submodule update --recursive --init\n    - name: Build package\n      run: python -m build\n    - name: Publish package\n      uses: pypa/gh-action-pypi-publish@release/v1\n      with:\n        user: __token__\n        password: ${{ secrets.PYPI_API_TOKEN }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "use-trusted-publishing",
+    "desc": "prefer trusted publishing for authentication",
+    "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 6
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 829,
+              "end": 986
+            }
+          },
+          "feature": "name: Publish package\n      uses: pypa/gh-action-pypi-publish@release/v1\n      with:\n        user: __token__\n        password: ${{ secrets.PYPI_API_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 6
+            },
+            "end_point": {
+              "row": 31,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 857,
+              "end": 901
+            }
+          },
+          "feature": "      uses: pypa/gh-action-pypi-publish@release/v1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "uses a manually-configured credential instead of Trusted Publishing",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "password"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 8
+            },
+            "end_point": {
+              "row": 34,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 946,
+              "end": 985
+            }
+          },
+          "feature": "        password: ${{ secrets.PYPI_API_TOKEN }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 6
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 375,
+              "end": 400
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 12
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 381,
+              "end": 400
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 6
+            },
+            "end_point": {
+              "row": 19,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 407,
+              "end": 505
+            }
+          },
+          "feature": "name: Set up Python\n      uses: actions/setup-python@v6\n      with:\n        python-version: '3.10'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 12
+            },
+            "end_point": {
+              "row": 17,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 439,
+              "end": 462
+            }
+          },
+          "feature": "actions/setup-python@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 6
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 829,
+              "end": 986
+            }
+          },
+          "feature": "name: Publish package\n      uses: pypa/gh-action-pypi-publish@release/v1\n      with:\n        user: __token__\n        password: ${{ secrets.PYPI_API_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/python-publish.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "pypa/gh-action-pypi-publish@release/v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 31,
+              "column": 12
+            },
+            "end_point": {
+              "row": 31,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 863,
+              "end": 901
+            }
+          },
+          "feature": "pypa/gh-action-pypi-publish@release/v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 291,
+              "end": 364
+            }
+          },
+          "feature": "uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 373,
+              "end": 398
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 83,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 165,
+              "end": 3447
+            }
+          },
+          "feature": "  build:\n    runs-on: 'windows-latest'\n    strategy:\n      matrix:\n        python-version: ['3.10']\n        \n    steps:\n      - uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'\n      - uses: actions/checkout@v6\n      - name: Set up Python ${{ matrix.python-version }}\n        uses: actions/setup-python@v6\n        with:\n          python-version: ${{ matrix.python-version }}\n      - name: Install dependencies\n        run: |\n          python3 -m pip install -U wheel setuptools pip\n          python3 -m pip install -U pywin32 lxml pymavlink numpy matplotlib pyserial opencv-python PyYAML Pygame Pillow wxpython prompt-toolkit scipy av\n          python3 -m pip install -U openai pyaudio\n          python3 -m pip install -U pyinstaller==6.7.0 packaging \n      - name: Download Inno Setup installer\n        run: curl -L -o installer.exe https://github.com/jrsoftware/issrc/releases/download/is-6_7_1/innosetup-6.7.1.exe\n      - name: Install Inno Setup\n        run: ./installer.exe /verysilent /allusers /dir=inst\n      - name: Build MAVProxy\n        run: |\n          python3 -m pip install .[recommended,map3d] --user\n          python3 -m pip list\n      - name: Prepare installer\n        run: |\n          cd MAVProxy\n          copy ..\\\\windows\\\\mavproxy.spec\n          pyinstaller --clean mavproxy.spec\n          del mavproxy.spec\n      - name: Download parameters\n        run: |          \n          mkdir Parameters\n          $wc = New-Object System.Net.WebClient\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Rover/apm.pdef.xml', 'Parameters\\Rover.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Copter/apm.pdef.xml', 'Parameters\\Copter.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Plane/apm.pdef.xml', 'Parameters\\Plane.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Sub/apm.pdef.xml', 'Parameters\\Sub.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/AntennaTracker/apm.pdef.xml', 'Parameters\\AntennaTracker.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Heli/apm.pdef.xml', 'Parameters\\Heli.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Blimp/apm.pdef.xml', 'Parameters\\Blimp.xml')\n      - name: Build installer\n        run: |\n          cd  windows\n          $env:VERSION=$(python returnVersion.py)\n          python3 returnVersion.py > version.txt\n          ISCC.exe /dMyAppVersion=$env:VERSION mavproxy.iss\n          ls Output\n      - name: Archive build\n        uses: actions/upload-artifact@v6\n        with:\n           name: MAVProxyInstaller\n           path: windows/Output\n           retention-days: 7\n      - name: Pre Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: github.ref == 'refs/heads/master'\n        with:\n          prerelease: true\n          name: \"Development Build\"\n          tag_name: \"latest\"\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"\n      - name: Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: startsWith(github.ref, 'refs/tags/v')\n        with:\n          prerelease: false\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 83,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 165,
+              "end": 3447
+            }
+          },
+          "feature": "  build:\n    runs-on: 'windows-latest'\n    strategy:\n      matrix:\n        python-version: ['3.10']\n        \n    steps:\n      - uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'\n      - uses: actions/checkout@v6\n      - name: Set up Python ${{ matrix.python-version }}\n        uses: actions/setup-python@v6\n        with:\n          python-version: ${{ matrix.python-version }}\n      - name: Install dependencies\n        run: |\n          python3 -m pip install -U wheel setuptools pip\n          python3 -m pip install -U pywin32 lxml pymavlink numpy matplotlib pyserial opencv-python PyYAML Pygame Pillow wxpython prompt-toolkit scipy av\n          python3 -m pip install -U openai pyaudio\n          python3 -m pip install -U pyinstaller==6.7.0 packaging \n      - name: Download Inno Setup installer\n        run: curl -L -o installer.exe https://github.com/jrsoftware/issrc/releases/download/is-6_7_1/innosetup-6.7.1.exe\n      - name: Install Inno Setup\n        run: ./installer.exe /verysilent /allusers /dir=inst\n      - name: Build MAVProxy\n        run: |\n          python3 -m pip install .[recommended,map3d] --user\n          python3 -m pip list\n      - name: Prepare installer\n        run: |\n          cd MAVProxy\n          copy ..\\\\windows\\\\mavproxy.spec\n          pyinstaller --clean mavproxy.spec\n          del mavproxy.spec\n      - name: Download parameters\n        run: |          \n          mkdir Parameters\n          $wc = New-Object System.Net.WebClient\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Rover/apm.pdef.xml', 'Parameters\\Rover.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Copter/apm.pdef.xml', 'Parameters\\Copter.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Plane/apm.pdef.xml', 'Parameters\\Plane.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Sub/apm.pdef.xml', 'Parameters\\Sub.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/AntennaTracker/apm.pdef.xml', 'Parameters\\AntennaTracker.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Heli/apm.pdef.xml', 'Parameters\\Heli.xml')\n          $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Blimp/apm.pdef.xml', 'Parameters\\Blimp.xml')\n      - name: Build installer\n        run: |\n          cd  windows\n          $env:VERSION=$(python returnVersion.py)\n          python3 returnVersion.py > version.txt\n          ISCC.exe /dMyAppVersion=$env:VERSION mavproxy.iss\n          ls Output\n      - name: Archive build\n        uses: actions/upload-artifact@v6\n        with:\n           name: MAVProxyInstaller\n           path: windows/Output\n           retention-days: 7\n      - name: Pre Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: github.ref == 'refs/heads/master'\n        with:\n          prerelease: true\n          name: \"Development Build\"\n          tag_name: \"latest\"\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"\n      - name: Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: startsWith(github.ref, 'refs/tags/v')\n        with:\n          prerelease: false\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 291,
+              "end": 364
+            }
+          },
+          "feature": "uses: actions/checkout@v6\n        with:\n          submodules: 'recursive'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 14
+            },
+            "end_point": {
+              "row": 15,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 297,
+              "end": 316
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 8
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 373,
+              "end": 398
+            }
+          },
+          "feature": "uses: actions/checkout@v6",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 14
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 379,
+              "end": 398
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 8
+            },
+            "end_point": {
+              "row": 22,
+              "column": 54
+            },
+            "offset_span": {
+              "start": 407,
+              "end": 562
+            }
+          },
+          "feature": "name: Set up Python ${{ matrix.python-version }}\n        uses: actions/setup-python@v6\n        with:\n          python-version: ${{ matrix.python-version }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 14
+            },
+            "end_point": {
+              "row": 20,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 470,
+              "end": 493
+            }
+          },
+          "feature": "actions/setup-python@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 8
+            },
+            "end_point": {
+              "row": 66,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 2724,
+              "end": 2894
+            }
+          },
+          "feature": "name: Archive build\n        uses: actions/upload-artifact@v6\n        with:\n           name: MAVProxyInstaller\n           path: windows/Output\n           retention-days: 7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 62,
+              "column": 14
+            },
+            "end_point": {
+              "row": 62,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 2758,
+              "end": 2784
+            }
+          },
+          "feature": "actions/upload-artifact@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 8
+            },
+            "end_point": {
+              "row": 75,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 2903,
+              "end": 3202
+            }
+          },
+          "feature": "name: Pre Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: github.ref == 'refs/heads/master'\n        with:\n          prerelease: true\n          name: \"Development Build\"\n          tag_name: \"latest\"\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 68,
+              "column": 15
+            },
+            "end_point": {
+              "row": 68,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 2936,
+              "end": 2966
+            }
+          },
+          "feature": "\"softprops/action-gh-release@v2\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 8
+            },
+            "end_point": {
+              "row": 83,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3211,
+              "end": 3447
+            }
+          },
+          "feature": "name: Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: startsWith(github.ref, 'refs/tags/v')\n        with:\n          prerelease: false\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 77,
+              "column": 15
+            },
+            "end_point": {
+              "row": 77,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 3240,
+              "end": 3270
+            }
+          },
+          "feature": "\"softprops/action-gh-release@v2\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 8
+            },
+            "end_point": {
+              "row": 67,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 2903,
+              "end": 2920
+            }
+          },
+          "feature": "name: Pre Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 68,
+              "column": 15
+            },
+            "end_point": {
+              "row": 68,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 2936,
+              "end": 2966
+            }
+          },
+          "feature": "\"softprops/action-gh-release@v2\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 8
+            },
+            "end_point": {
+              "row": 75,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 2903,
+              "end": 3202
+            }
+          },
+          "feature": "name: Pre Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: github.ref == 'refs/heads/master'\n        with:\n          prerelease: true\n          name: \"Development Build\"\n          tag_name: \"latest\"\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 8
+            },
+            "end_point": {
+              "row": 76,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 3211,
+              "end": 3224
+            }
+          },
+          "feature": "name: Release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 77,
+              "column": 15
+            },
+            "end_point": {
+              "row": 77,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 3240,
+              "end": 3270
+            }
+          },
+          "feature": "\"softprops/action-gh-release@v2\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/ArduPilot__MAVProxy/.github/workflows/windows_build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 12
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 8
+            },
+            "end_point": {
+              "row": 83,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3211,
+              "end": 3447
+            }
+          },
+          "feature": "name: Release\n        uses: \"softprops/action-gh-release@v2\"\n        if: startsWith(github.ref, 'refs/tags/v')\n        with:\n          prerelease: false\n          files: windows/Output/*.*\n          token: \"${{ secrets.GITHUB_TOKEN }}\"\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

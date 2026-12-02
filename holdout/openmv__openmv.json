@@ -1,0 +1,5765 @@
+[
+  {
+    "ident": "dependabot-cooldown",
+    "desc": "insufficient cooldown in Dependabot updates",
+    "url": "https://docs.zizmor.sh/audits/#dependabot-cooldown",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/dependabot.yml"
+            }
+          },
+          "annotation": "insufficient implicit default-days (less than 7)",
+          "route": {
+            "route": [
+              {
+                "Key": "updates"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "package-ecosystem"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 4
+            },
+            "end_point": {
+              "row": 3,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 65,
+              "end": 100
+            }
+          },
+          "feature": "package-ecosystem: \"github-actions\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "add cooldown configuration",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/dependabot.yml"
+          }
+        },
+        "disposition": "safe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "post-code-report"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 49,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 128,
+              "end": 1577
+            }
+          },
+          "feature": "  post-code-report:\n    if: >\n      github.event.workflow_run.event == 'pull_request' &&\n      github.event.workflow_run.conclusion == 'success'\n\n    runs-on: ubuntu-24.04\n    steps:\n    - name: '↓ Download code size report'\n      uses: actions/download-artifact@v8\n      with:\n        name: code-size-report\n        run-id: ${{ github.event.workflow_run.id }}\n        github-token: ${{ github.token }}\n\n    - name: '📝 Check report'\n      id: generate_report\n      run: |\n        # Get the filename matching the pattern *.md\n        CODE_SIZE_REPORT=$(ls ${GITHUB_WORKSPACE}/*.md)\n        echo \"Code Size Report: ${CODE_SIZE_REPORT}\"\n    \n        # Extract the PR number from the filename\n        # Assuming the filename format is <pr_number>.md\n        PR_NUMBER=$(basename \"${CODE_SIZE_REPORT}\" .md)\n        echo \"Pull Request Number: $PR_NUMBER\"\n    \n        # Set the outputs for the following step\n        if [ -s \"${CODE_SIZE_REPORT}\" ]; then\n          echo \"pr_number=${PR_NUMBER}\" >> $GITHUB_OUTPUT\n          echo \"code_size_report=${CODE_SIZE_REPORT}\" >> $GITHUB_OUTPUT\n        fi\n\n    - name: '📝 Post report'\n      if: steps.generate_report.outputs.code_size_report != ''\n      uses: thollander/actions-comment-pull-request@v3.0.1\n      with:\n        mode: upsert\n        comment-tag: codesize\n        pr-number: ${{ steps.generate_report.outputs.pr_number }}\n        file-path: ${{ steps.generate_report.outputs.code_size_report }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "post-code-report"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 49,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 128,
+              "end": 1577
+            }
+          },
+          "feature": "  post-code-report:\n    if: >\n      github.event.workflow_run.event == 'pull_request' &&\n      github.event.workflow_run.conclusion == 'success'\n\n    runs-on: ubuntu-24.04\n    steps:\n    - name: '↓ Download code size report'\n      uses: actions/download-artifact@v8\n      with:\n        name: code-size-report\n        run-id: ${{ github.event.workflow_run.id }}\n        github-token: ${{ github.token }}\n\n    - name: '📝 Check report'\n      id: generate_report\n      run: |\n        # Get the filename matching the pattern *.md\n        CODE_SIZE_REPORT=$(ls ${GITHUB_WORKSPACE}/*.md)\n        echo \"Code Size Report: ${CODE_SIZE_REPORT}\"\n    \n        # Extract the PR number from the filename\n        # Assuming the filename format is <pr_number>.md\n        PR_NUMBER=$(basename \"${CODE_SIZE_REPORT}\" .md)\n        echo \"Pull Request Number: $PR_NUMBER\"\n    \n        # Set the outputs for the following step\n        if [ -s \"${CODE_SIZE_REPORT}\" ]; then\n          echo \"pr_number=${PR_NUMBER}\" >> $GITHUB_OUTPUT\n          echo \"code_size_report=${CODE_SIZE_REPORT}\" >> $GITHUB_OUTPUT\n        fi\n\n    - name: '📝 Post report'\n      if: steps.generate_report.outputs.code_size_report != ''\n      uses: thollander/actions-comment-pull-request@v3.0.1\n      with:\n        mode: upsert\n        comment-tag: codesize\n        pr-number: ${{ steps.generate_report.outputs.pr_number }}\n        file-path: ${{ steps.generate_report.outputs.code_size_report }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 6,
+              "column": 17
+            },
+            "offset_span": {
+              "start": 31,
+              "end": 118
+            }
+          },
+          "feature": "on:\n  workflow_run:\n    workflows: ['🔥 Firmware Build']\n    types:\n      - completed",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "workflow_run is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "workflow_run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 3,
+              "column": 14
+            },
+            "offset_span": {
+              "start": 37,
+              "end": 49
+            }
+          },
+          "feature": "workflow_run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "post-code-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 6
+            },
+            "end_point": {
+              "row": 21,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 315,
+              "end": 530
+            }
+          },
+          "feature": "name: '↓ Download code size report'\n      uses: actions/download-artifact@v8\n      with:\n        name: code-size-report\n        run-id: ${{ github.event.workflow_run.id }}\n        github-token: ${{ github.token }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "post-code-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 12
+            },
+            "end_point": {
+              "row": 17,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 365,
+              "end": 393
+            }
+          },
+          "feature": "actions/download-artifact@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "post-code-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 49,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1228,
+              "end": 1577
+            }
+          },
+          "feature": "name: '📝 Post report'\n      if: steps.generate_report.outputs.code_size_report != ''\n      uses: thollander/actions-comment-pull-request@v3.0.1\n      with:\n        mode: upsert\n        comment-tag: codesize\n        pr-number: ${{ steps.generate_report.outputs.pr_number }}\n        file-path: ${{ steps.generate_report.outputs.code_size_report }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/code-size-report.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "post-code-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "thollander/actions-comment-pull-request@v3.0.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 12
+            },
+            "end_point": {
+              "row": 43,
+              "column": 58
+            },
+            "offset_span": {
+              "start": 1328,
+              "end": 1374
+            }
+          },
+          "feature": "thollander/actions-comment-pull-request@v3.0.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/codeformat.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 2
+            },
+            "end_point": {
+              "row": 54,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 340,
+              "end": 1070
+            }
+          },
+          "feature": "  formatting-check:\n    runs-on: ubuntu-24.04\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n        persist-credentials: false\n        fetch-depth: 50\n\n    - name: '🔎 Check code formatting'\n      uses: openmv/uncrustify-action@v1\n      with:\n        config-path: 'tools/uncrustify.cfg'\n        extensions: 'c,cc,h'\n        exclude-patterns: |\n          cubeai/**\n          docker/**\n          docs/**\n          drivers/**\n          !drivers/sensors/**\n          lib/**\n          !lib/imlib/**\n          !lib/tflm/**\n          !lib/stai/stai_backend.c\n          scripts/**\n          tools/**\n        uncrustify-version: '0.75.0'\n        fail-on-error: true\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/codeformat.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 2
+            },
+            "end_point": {
+              "row": 54,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 340,
+              "end": 1070
+            }
+          },
+          "feature": "  formatting-check:\n    runs-on: ubuntu-24.04\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n        persist-credentials: false\n        fetch-depth: 50\n\n    - name: '🔎 Check code formatting'\n      uses: openmv/uncrustify-action@v1\n      with:\n        config-path: 'tools/uncrustify.cfg'\n        extensions: 'c,cc,h'\n        exclude-patterns: |\n          cubeai/**\n          docker/**\n          docs/**\n          drivers/**\n          !drivers/sensors/**\n          lib/**\n          !lib/imlib/**\n          !lib/tflm/**\n          !lib/stai/stai_backend.c\n          scripts/**\n          tools/**\n        uncrustify-version: '0.75.0'\n        fail-on-error: true\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/codeformat.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 23
+            },
+            "offset_span": {
+              "start": 401,
+              "end": 561
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n        persist-credentials: false\n        fetch-depth: 50",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/codeformat.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 12
+            },
+            "end_point": {
+              "row": 29,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 445,
+              "end": 464
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/codeformat.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 6
+            },
+            "end_point": {
+              "row": 54,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 569,
+              "end": 1070
+            }
+          },
+          "feature": "name: '🔎 Check code formatting'\n      uses: openmv/uncrustify-action@v1\n      with:\n        config-path: 'tools/uncrustify.cfg'\n        extensions: 'c,cc,h'\n        exclude-patterns: |\n          cubeai/**\n          docker/**\n          docs/**\n          drivers/**\n          !drivers/sensors/**\n          lib/**\n          !lib/imlib/**\n          !lib/tflm/**\n          !lib/stai/stai_backend.c\n          scripts/**\n          tools/**\n        uncrustify-version: '0.75.0'\n        fail-on-error: true\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/codeformat.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "openmv/uncrustify-action@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 12
+            },
+            "end_point": {
+              "row": 36,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 616,
+              "end": 643
+            }
+          },
+          "feature": "openmv/uncrustify-action@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/commit.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-commit-messages"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 178,
+              "end": 1076
+            }
+          },
+          "feature": "  check-commit-messages:\n    runs-on: ubuntu-24.04\n    steps:\n      - name: '📜 Check commit messages format'\n        uses: gsactions/commit-message-checker@v2\n        with:\n          pattern: '^[^!]+: [A-Za-z]+.+ .+$'\n          flags: 'gm'\n          error: 'Commit subject line must match the following pattern: <scope>: <description>'\n          excludeTitle: 'false'\n          excludeDescription: 'true'\n          checkAllCommitMessages: 'true'\n          accessToken: ${{ secrets.GITHUB_TOKEN }}\n      - name: '📜 Check commit messages length'\n        uses: gsactions/commit-message-checker@v2\n        with:\n          pattern: '^[^#].{10,78}$'\n          error: 'Commit subject line maximum line length of 78 characters is exceeded.'\n          excludeTitle: 'false'\n          excludeDescription: 'true'\n          checkAllCommitMessages: 'true'\n          accessToken: ${{ secrets.GITHUB_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/commit.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-commit-messages"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 178,
+              "end": 1076
+            }
+          },
+          "feature": "  check-commit-messages:\n    runs-on: ubuntu-24.04\n    steps:\n      - name: '📜 Check commit messages format'\n        uses: gsactions/commit-message-checker@v2\n        with:\n          pattern: '^[^!]+: [A-Za-z]+.+ .+$'\n          flags: 'gm'\n          error: 'Commit subject line must match the following pattern: <scope>: <description>'\n          excludeTitle: 'false'\n          excludeDescription: 'true'\n          checkAllCommitMessages: 'true'\n          accessToken: ${{ secrets.GITHUB_TOKEN }}\n      - name: '📜 Check commit messages length'\n        uses: gsactions/commit-message-checker@v2\n        with:\n          pattern: '^[^#].{10,78}$'\n          error: 'Commit subject line maximum line length of 78 characters is exceeded.'\n          excludeTitle: 'false'\n          excludeDescription: 'true'\n          checkAllCommitMessages: 'true'\n          accessToken: ${{ secrets.GITHUB_TOKEN }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/commit.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-commit-messages"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 8
+            },
+            "end_point": {
+              "row": 25,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 246,
+              "end": 675
+            }
+          },
+          "feature": "name: '📜 Check commit messages format'\n        uses: gsactions/commit-message-checker@v2\n        with:\n          pattern: '^[^!]+: [A-Za-z]+.+ .+$'\n          flags: 'gm'\n          error: 'Commit subject line must match the following pattern: <scope>: <description>'\n          excludeTitle: 'false'\n          excludeDescription: 'true'\n          checkAllCommitMessages: 'true'\n          accessToken: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/commit.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-commit-messages"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "gsactions/commit-message-checker@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 14
+            },
+            "end_point": {
+              "row": 17,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 302,
+              "end": 337
+            }
+          },
+          "feature": "gsactions/commit-message-checker@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/commit.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-commit-messages"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 35,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 684,
+              "end": 1076
+            }
+          },
+          "feature": "name: '📜 Check commit messages length'\n        uses: gsactions/commit-message-checker@v2\n        with:\n          pattern: '^[^#].{10,78}$'\n          error: 'Commit subject line maximum line length of 78 characters is exceeded.'\n          excludeTitle: 'false'\n          excludeDescription: 'true'\n          checkAllCommitMessages: 'true'\n          accessToken: ${{ secrets.GITHUB_TOKEN }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/commit.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-commit-messages"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "gsactions/commit-message-checker@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 14
+            },
+            "end_point": {
+              "row": 27,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 740,
+              "end": 775
+            }
+          },
+          "feature": "gsactions/commit-message-checker@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/examples-check.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-examples-index"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 25,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 202,
+              "end": 517
+            }
+          },
+          "feature": "  check-examples-index:\n    runs-on: ubuntu-24.04\n    steps:\n      - name: '⏳ Checkout repository'\n        uses: actions/checkout@v7\n        with:\n          submodules: false\n          persist-credentials: false\n\n      - name: '🔎 Check examples index coverage'\n        run: python3 tools/check_examples_index.py\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/examples-check.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-examples-index"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 2
+            },
+            "end_point": {
+              "row": 25,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 202,
+              "end": 517
+            }
+          },
+          "feature": "  check-examples-index:\n    runs-on: ubuntu-24.04\n    steps:\n      - name: '⏳ Checkout repository'\n        uses: actions/checkout@v7\n        with:\n          submodules: false\n          persist-credentials: false\n\n      - name: '🔎 Check examples index coverage'\n        run: python3 tools/check_examples_index.py\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/examples-check.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-examples-index"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 21,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 269,
+              "end": 413
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n        uses: actions/checkout@v7\n        with:\n          submodules: false\n          persist-credentials: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/examples-check.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "check-examples-index"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 14
+            },
+            "end_point": {
+              "row": 18,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 315,
+              "end": 334
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 77,
+              "column": 6
+            },
+            "end_point": {
+              "row": 80,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 1767,
+              "end": 1868
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 141,
+              "column": 6
+            },
+            "end_point": {
+              "row": 144,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 3679,
+              "end": 3780
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 191,
+              "column": 6
+            },
+            "end_point": {
+              "row": 194,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 5132,
+              "end": 5233
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 234,
+              "column": 6
+            },
+            "end_point": {
+              "row": 237,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 6401,
+              "end": 6502
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 281,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 7825
+            }
+          },
+          "feature": "name: '🔥 Firmware Build'\n\non:\n  push:\n    tags:\n      - 'v*.*.*'\n    branches:    \n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'\n\n  pull_request:\n    branches:\n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'\n\njobs:\n  build-firmware:\n    name: \"${{ matrix.target }}${{ matrix.qemu && ' (QEMU)' || '' }}${{ matrix.fvp && ' (FVP)' || '' }}${{ matrix.profile == 1 && ' (PROFILE=1)' || '' }}\"\n    runs-on: ubuntu-24.04\n    strategy:\n      matrix:\n        target:\n          - OPENMV2\n          - OPENMV3\n          - OPENMV4\n          - OPENMV4P\n          - OPENMVPT\n          - OPENMV_RT1060\n          - OPENMV_AE3\n          - OPENMV_N6\n          - ARDUINO_PORTENTA_H7\n          - ARDUINO_GIGA\n          - ARDUINO_NICLA_VISION\n        qemu: [false]\n        fvp: [false]\n        profile: [0]\n        artifacts: [true]\n        include:\n          - target: DOCKER\n            qemu: false\n            profile: 0\n            artifacts: false\n          - target: OPENMV_N6\n            qemu: false\n            profile: 1\n            artifacts: false\n          - target: MPS2_AN500\n            qemu: true\n            profile: 0\n            artifacts: false\n          - target: MPS3_AN547\n            qemu: false\n            fvp: true\n            profile: 0\n            artifacts: false\n      fail-fast: false\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '🧱 Update submodules'\n      run: source tools/ci.sh && ci_update_submodules\n\n    - name: 'Read SDK version'\n      id: sdk-ver\n      run: echo \"version=$(cat SDK_VERSION)\" >> \"$GITHUB_OUTPUT\"\n\n    - name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-${{ steps.sdk-ver.outputs.version }}\n        key: openmv-sdk-${{ steps.sdk-ver.outputs.version }}-linux-x86_64\n\n    - name: '🛠 Install dependencies'\n      run: |\n        sudo apt-get update\n        sudo apt-get install -y qemu-system-arm\n\n    - name: '🛠 Install SDK'\n      if: steps.sdk-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_sdk\n\n    - name: '♻ Cache FVP'\n      if: matrix.fvp\n      uses: actions/cache@v6.1.0\n      id: fvp-cache\n      with:\n        path: ~/fvp-11.31.28\n        key: fvp-11.31.28-linux-x86_64\n\n    - name: '🛠 Install FVP'\n      if: matrix.fvp && steps.fvp-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_fvp\n\n    - name: '🏗 Build firmware'\n      run: source tools/ci.sh && ci_build_target ${{ matrix.target }} ${{ matrix.qemu }} ${{ matrix.profile }} ${{ matrix.artifacts }}\n\n    - name: '🧪 Run QEMU tests'\n      if: matrix.qemu\n      run: source tools/ci.sh && ci_run_qemu_tests ${{ matrix.target }}\n\n    - name: '🧪 Run FVP tests'\n      if: matrix.fvp\n      run: source tools/ci.sh && ci_run_fvp_tests ${{ matrix.target }}\n\n    - name: '⬆ Upload artifacts'\n      if: matrix.artifacts\n      uses: actions/upload-artifact@v7\n      with:\n        name: ${{ matrix.target }}\n        path: ${{ matrix.target }}\n        if-no-files-found: error\n\n  code-size-report:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'pull_request'\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-1.0.0\n        key: openmv-sdk-1.0.0-linux-x86_64\n\n    - name: '🛠 Install SDK'\n      if: steps.sdk-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_sdk\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: new_firmware\n        merge-multiple: false\n\n    - name: '↓ Download release'\n      uses: robinraju/release-downloader@v1\n      with:\n        repository: 'openmv/openmv'\n        tag: 'development'\n        fileName: '*.zip'\n        extract: false\n        out-file-path: 'old_firmware'\n\n    - name: '📝 Generate report'\n      run: |\n        SDK_DIR=\"${HOME}/openmv-sdk-1.0.0\"\n        export PATH=\"${SDK_DIR}/gcc/bin:${SDK_DIR}/python/bin:${PATH}\"\n        python3 tools/code_size.py > ${GITHUB_WORKSPACE}/${{ github.event.pull_request.number }}.md\n\n    - name: '⬆ Upload report'\n      uses: actions/upload-artifact@v7\n      with:\n        overwrite: true\n        name: code-size-report\n        path: ${{ github.event.pull_request.number }}.md\n        if-no-files-found: error\n\n  stable-release:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: firmware\n\n    - name: '📦 Package firmware'\n      run: source tools/ci.sh && ci_package_firmware_release ${{github.ref_name}}\n\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: mikepenz/release-changelog-builder-action@v6\n      with:\n        toTag: ${{ github.ref_name }}\n        configuration: '.github/workflows/changelog.json'\n        token: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🔥 Create stable release'\n      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64\n      with:\n        draft: true\n        files: firmware_*.zip\n        body: ${{steps.changelog.outputs.changelog}}\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🧹 Remove artifacts'\n      uses: geekyeggo/delete-artifact@v6\n      with:\n        name: firmware\n        failOnError: false\n\n  development-release:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') == false\n    permissions:\n      contents: write\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: firmware\n\n    - name: '📦 Package firmware'\n      run: source tools/ci.sh && ci_package_firmware_development\n\n    - name: '🧹 Delete old release'\n      uses: dev-drprasad/delete-tag-and-release@v1.1\n      with:\n        delete_release: true\n        tag_name: development\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: mikepenz/release-changelog-builder-action@v6\n      with:\n        toTag: ${{ github.sha }}\n        configuration: '.github/workflows/changelog.json'\n        token: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🔥 Create development release'\n      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64\n      with:\n        draft: false\n        name: Development Release\n        tag_name: development\n        body: |\n            **⚠️ This is a development release, and it may be unstable.**\n            ${{steps.changelog.outputs.changelog}}\n        files: firmware/firmware_*.zip\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🧹 Remove artifacts'\n      uses: geekyeggo/delete-artifact@v6\n      with:\n        name: firmware\n        failOnError: false\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 2
+            },
+            "end_point": {
+              "row": 134,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 672,
+              "end": 3544
+            }
+          },
+          "feature": "  build-firmware:\n    name: \"${{ matrix.target }}${{ matrix.qemu && ' (QEMU)' || '' }}${{ matrix.fvp && ' (FVP)' || '' }}${{ matrix.profile == 1 && ' (PROFILE=1)' || '' }}\"\n    runs-on: ubuntu-24.04\n    strategy:\n      matrix:\n        target:\n          - OPENMV2\n          - OPENMV3\n          - OPENMV4\n          - OPENMV4P\n          - OPENMVPT\n          - OPENMV_RT1060\n          - OPENMV_AE3\n          - OPENMV_N6\n          - ARDUINO_PORTENTA_H7\n          - ARDUINO_GIGA\n          - ARDUINO_NICLA_VISION\n        qemu: [false]\n        fvp: [false]\n        profile: [0]\n        artifacts: [true]\n        include:\n          - target: DOCKER\n            qemu: false\n            profile: 0\n            artifacts: false\n          - target: OPENMV_N6\n            qemu: false\n            profile: 1\n            artifacts: false\n          - target: MPS2_AN500\n            qemu: true\n            profile: 0\n            artifacts: false\n          - target: MPS3_AN547\n            qemu: false\n            fvp: true\n            profile: 0\n            artifacts: false\n      fail-fast: false\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '🧱 Update submodules'\n      run: source tools/ci.sh && ci_update_submodules\n\n    - name: 'Read SDK version'\n      id: sdk-ver\n      run: echo \"version=$(cat SDK_VERSION)\" >> \"$GITHUB_OUTPUT\"\n\n    - name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-${{ steps.sdk-ver.outputs.version }}\n        key: openmv-sdk-${{ steps.sdk-ver.outputs.version }}-linux-x86_64\n\n    - name: '🛠 Install dependencies'\n      run: |\n        sudo apt-get update\n        sudo apt-get install -y qemu-system-arm\n\n    - name: '🛠 Install SDK'\n      if: steps.sdk-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_sdk\n\n    - name: '♻ Cache FVP'\n      if: matrix.fvp\n      uses: actions/cache@v6.1.0\n      id: fvp-cache\n      with:\n        path: ~/fvp-11.31.28\n        key: fvp-11.31.28-linux-x86_64\n\n    - name: '🛠 Install FVP'\n      if: matrix.fvp && steps.fvp-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_fvp\n\n    - name: '🏗 Build firmware'\n      run: source tools/ci.sh && ci_build_target ${{ matrix.target }} ${{ matrix.qemu }} ${{ matrix.profile }} ${{ matrix.artifacts }}\n\n    - name: '🧪 Run QEMU tests'\n      if: matrix.qemu\n      run: source tools/ci.sh && ci_run_qemu_tests ${{ matrix.target }}\n\n    - name: '🧪 Run FVP tests'\n      if: matrix.fvp\n      run: source tools/ci.sh && ci_run_fvp_tests ${{ matrix.target }}\n\n    - name: '⬆ Upload artifacts'\n      if: matrix.artifacts\n      uses: actions/upload-artifact@v7\n      with:\n        name: ${{ matrix.target }}\n        path: ${{ matrix.target }}\n        if-no-files-found: error",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 2
+            },
+            "end_point": {
+              "row": 134,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 672,
+              "end": 3544
+            }
+          },
+          "feature": "  build-firmware:\n    name: \"${{ matrix.target }}${{ matrix.qemu && ' (QEMU)' || '' }}${{ matrix.fvp && ' (FVP)' || '' }}${{ matrix.profile == 1 && ' (PROFILE=1)' || '' }}\"\n    runs-on: ubuntu-24.04\n    strategy:\n      matrix:\n        target:\n          - OPENMV2\n          - OPENMV3\n          - OPENMV4\n          - OPENMV4P\n          - OPENMVPT\n          - OPENMV_RT1060\n          - OPENMV_AE3\n          - OPENMV_N6\n          - ARDUINO_PORTENTA_H7\n          - ARDUINO_GIGA\n          - ARDUINO_NICLA_VISION\n        qemu: [false]\n        fvp: [false]\n        profile: [0]\n        artifacts: [true]\n        include:\n          - target: DOCKER\n            qemu: false\n            profile: 0\n            artifacts: false\n          - target: OPENMV_N6\n            qemu: false\n            profile: 1\n            artifacts: false\n          - target: MPS2_AN500\n            qemu: true\n            profile: 0\n            artifacts: false\n          - target: MPS3_AN547\n            qemu: false\n            fvp: true\n            profile: 0\n            artifacts: false\n      fail-fast: false\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '🧱 Update submodules'\n      run: source tools/ci.sh && ci_update_submodules\n\n    - name: 'Read SDK version'\n      id: sdk-ver\n      run: echo \"version=$(cat SDK_VERSION)\" >> \"$GITHUB_OUTPUT\"\n\n    - name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-${{ steps.sdk-ver.outputs.version }}\n        key: openmv-sdk-${{ steps.sdk-ver.outputs.version }}-linux-x86_64\n\n    - name: '🛠 Install dependencies'\n      run: |\n        sudo apt-get update\n        sudo apt-get install -y qemu-system-arm\n\n    - name: '🛠 Install SDK'\n      if: steps.sdk-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_sdk\n\n    - name: '♻ Cache FVP'\n      if: matrix.fvp\n      uses: actions/cache@v6.1.0\n      id: fvp-cache\n      with:\n        path: ~/fvp-11.31.28\n        key: fvp-11.31.28-linux-x86_64\n\n    - name: '🛠 Install FVP'\n      if: matrix.fvp && steps.fvp-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_fvp\n\n    - name: '🏗 Build firmware'\n      run: source tools/ci.sh && ci_build_target ${{ matrix.target }} ${{ matrix.qemu }} ${{ matrix.profile }} ${{ matrix.artifacts }}\n\n    - name: '🧪 Run QEMU tests'\n      if: matrix.qemu\n      run: source tools/ci.sh && ci_run_qemu_tests ${{ matrix.target }}\n\n    - name: '🧪 Run FVP tests'\n      if: matrix.fvp\n      run: source tools/ci.sh && ci_run_fvp_tests ${{ matrix.target }}\n\n    - name: '⬆ Upload artifacts'\n      if: matrix.artifacts\n      uses: actions/upload-artifact@v7\n      with:\n        name: ${{ matrix.target }}\n        path: ${{ matrix.target }}\n        if-no-files-found: error",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 2
+            },
+            "end_point": {
+              "row": 184,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3548,
+              "end": 4966
+            }
+          },
+          "feature": "  code-size-report:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'pull_request'\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-1.0.0\n        key: openmv-sdk-1.0.0-linux-x86_64\n\n    - name: '🛠 Install SDK'\n      if: steps.sdk-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_sdk\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: new_firmware\n        merge-multiple: false\n\n    - name: '↓ Download release'\n      uses: robinraju/release-downloader@v1\n      with:\n        repository: 'openmv/openmv'\n        tag: 'development'\n        fileName: '*.zip'\n        extract: false\n        out-file-path: 'old_firmware'\n\n    - name: '📝 Generate report'\n      run: |\n        SDK_DIR=\"${HOME}/openmv-sdk-1.0.0\"\n        export PATH=\"${SDK_DIR}/gcc/bin:${SDK_DIR}/python/bin:${PATH}\"\n        python3 tools/code_size.py > ${GITHUB_WORKSPACE}/${{ github.event.pull_request.number }}.md\n\n    - name: '⬆ Upload report'\n      uses: actions/upload-artifact@v7\n      with:\n        overwrite: true\n        name: code-size-report\n        path: ${{ github.event.pull_request.number }}.md\n        if-no-files-found: error",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 2
+            },
+            "end_point": {
+              "row": 184,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3548,
+              "end": 4966
+            }
+          },
+          "feature": "  code-size-report:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'pull_request'\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-1.0.0\n        key: openmv-sdk-1.0.0-linux-x86_64\n\n    - name: '🛠 Install SDK'\n      if: steps.sdk-cache.outputs.cache-hit != 'true'\n      run: source tools/ci.sh && ci_install_sdk\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: new_firmware\n        merge-multiple: false\n\n    - name: '↓ Download release'\n      uses: robinraju/release-downloader@v1\n      with:\n        repository: 'openmv/openmv'\n        tag: 'development'\n        fileName: '*.zip'\n        extract: false\n        out-file-path: 'old_firmware'\n\n    - name: '📝 Generate report'\n      run: |\n        SDK_DIR=\"${HOME}/openmv-sdk-1.0.0\"\n        export PATH=\"${SDK_DIR}/gcc/bin:${SDK_DIR}/python/bin:${PATH}\"\n        python3 tools/code_size.py > ${GITHUB_WORKSPACE}/${{ github.event.pull_request.number }}.md\n\n    - name: '⬆ Upload report'\n      uses: actions/upload-artifact@v7\n      with:\n        overwrite: true\n        name: code-size-report\n        path: ${{ github.event.pull_request.number }}.md\n        if-no-files-found: error",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 186,
+              "column": 2
+            },
+            "end_point": {
+              "row": 225,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 4970,
+              "end": 6182
+            }
+          },
+          "feature": "  stable-release:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: firmware\n\n    - name: '📦 Package firmware'\n      run: source tools/ci.sh && ci_package_firmware_release ${{github.ref_name}}\n\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: mikepenz/release-changelog-builder-action@v6\n      with:\n        toTag: ${{ github.ref_name }}\n        configuration: '.github/workflows/changelog.json'\n        token: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🔥 Create stable release'\n      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64\n      with:\n        draft: true\n        files: firmware_*.zip\n        body: ${{steps.changelog.outputs.changelog}}\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🧹 Remove artifacts'\n      uses: geekyeggo/delete-artifact@v6\n      with:\n        name: firmware\n        failOnError: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 186,
+              "column": 2
+            },
+            "end_point": {
+              "row": 225,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 4970,
+              "end": 6182
+            }
+          },
+          "feature": "  stable-release:\n    needs: build-firmware\n    runs-on: ubuntu-24.04\n    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    - name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: firmware\n\n    - name: '📦 Package firmware'\n      run: source tools/ci.sh && ci_package_firmware_release ${{github.ref_name}}\n\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: mikepenz/release-changelog-builder-action@v6\n      with:\n        toTag: ${{ github.ref_name }}\n        configuration: '.github/workflows/changelog.json'\n        token: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🔥 Create stable release'\n      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64\n      with:\n        draft: true\n        files: firmware_*.zip\n        body: ${{steps.changelog.outputs.changelog}}\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n    - name: '🧹 Remove artifacts'\n      uses: geekyeggo/delete-artifact@v6\n      with:\n        name: firmware\n        failOnError: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 201,
+              "column": 6
+            },
+            "end_point": {
+              "row": 202,
+              "column": 81
+            },
+            "offset_span": {
+              "start": 5355,
+              "end": 5466
+            }
+          },
+          "feature": "name: '📦 Package firmware'\n      run: source tools/ci.sh && ci_package_firmware_release ${{github.ref_name}}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 50,
+              "fragment": {
+                "Raw": "github.ref_name"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 202,
+              "column": 64
+            },
+            "end_point": {
+              "row": 202,
+              "column": 79
+            },
+            "offset_span": {
+              "start": 5449,
+              "end": 5464
+            }
+          },
+          "feature": "source tools/ci.sh && ci_package_firmware_release ${{github.ref_name}}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 202,
+              "column": 6
+            },
+            "end_point": {
+              "row": 202,
+              "column": 9
+            },
+            "offset_span": {
+              "start": 5391,
+              "end": 5394
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 77,
+              "column": 6
+            },
+            "end_point": {
+              "row": 80,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 1767,
+              "end": 1868
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 78,
+              "column": 12
+            },
+            "end_point": {
+              "row": 78,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1811,
+              "end": 1830
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 6
+            },
+            "end_point": {
+              "row": 94,
+              "column": 73
+            },
+            "offset_span": {
+              "start": 2083,
+              "end": 2307
+            }
+          },
+          "feature": "name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-${{ steps.sdk-ver.outputs.version }}\n        key: openmv-sdk-${{ steps.sdk-ver.outputs.version }}-linux-x86_64",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v6.1.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 90,
+              "column": 12
+            },
+            "end_point": {
+              "row": 90,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 2117,
+              "end": 2137
+            }
+          },
+          "feature": "actions/cache@v6.1.0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 105,
+              "column": 6
+            },
+            "end_point": {
+              "row": 111,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 2579,
+              "end": 2754
+            }
+          },
+          "feature": "name: '♻ Cache FVP'\n      if: matrix.fvp\n      uses: actions/cache@v6.1.0\n      id: fvp-cache\n      with:\n        path: ~/fvp-11.31.28\n        key: fvp-11.31.28-linux-x86_64",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v6.1.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 107,
+              "column": 12
+            },
+            "end_point": {
+              "row": 107,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 2634,
+              "end": 2654
+            }
+          },
+          "feature": "actions/cache@v6.1.0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 128,
+              "column": 6
+            },
+            "end_point": {
+              "row": 134,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3335,
+              "end": 3544
+            }
+          },
+          "feature": "name: '⬆ Upload artifacts'\n      if: matrix.artifacts\n      uses: actions/upload-artifact@v7\n      with:\n        name: ${{ matrix.target }}\n        path: ${{ matrix.target }}\n        if-no-files-found: error",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 11
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 130,
+              "column": 12
+            },
+            "end_point": {
+              "row": 130,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 3403,
+              "end": 3429
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 141,
+              "column": 6
+            },
+            "end_point": {
+              "row": 144,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 3679,
+              "end": 3780
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 142,
+              "column": 12
+            },
+            "end_point": {
+              "row": 142,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3723,
+              "end": 3742
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 146,
+              "column": 6
+            },
+            "end_point": {
+              "row": 151,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 3788,
+              "end": 3950
+            }
+          },
+          "feature": "name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-1.0.0\n        key: openmv-sdk-1.0.0-linux-x86_64",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v6.1.0"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 147,
+              "column": 12
+            },
+            "end_point": {
+              "row": 147,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3822,
+              "end": 3842
+            }
+          },
+          "feature": "actions/cache@v6.1.0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 157,
+              "column": 6
+            },
+            "end_point": {
+              "row": 161,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 4092,
+              "end": 4232
+            }
+          },
+          "feature": "name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: new_firmware\n        merge-multiple: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 158,
+              "column": 12
+            },
+            "end_point": {
+              "row": 158,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 4135,
+              "end": 4163
+            }
+          },
+          "feature": "actions/download-artifact@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 163,
+              "column": 6
+            },
+            "end_point": {
+              "row": 170,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 4240,
+              "end": 4474
+            }
+          },
+          "feature": "name: '↓ Download release'\n      uses: robinraju/release-downloader@v1\n      with:\n        repository: 'openmv/openmv'\n        tag: 'development'\n        fileName: '*.zip'\n        extract: false\n        out-file-path: 'old_firmware'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "robinraju/release-downloader@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 164,
+              "column": 12
+            },
+            "end_point": {
+              "row": 164,
+              "column": 43
+            },
+            "offset_span": {
+              "start": 4281,
+              "end": 4312
+            }
+          },
+          "feature": "robinraju/release-downloader@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 178,
+              "column": 6
+            },
+            "end_point": {
+              "row": 184,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 4745,
+              "end": 4966
+            }
+          },
+          "feature": "name: '⬆ Upload report'\n      uses: actions/upload-artifact@v7\n      with:\n        overwrite: true\n        name: code-size-report\n        path: ${{ github.event.pull_request.number }}.md\n        if-no-files-found: error",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 179,
+              "column": 12
+            },
+            "end_point": {
+              "row": 179,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 4783,
+              "end": 4809
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 191,
+              "column": 6
+            },
+            "end_point": {
+              "row": 194,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 5132,
+              "end": 5233
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 192,
+              "column": 12
+            },
+            "end_point": {
+              "row": 192,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 5176,
+              "end": 5195
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 196,
+              "column": 6
+            },
+            "end_point": {
+              "row": 199,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 5241,
+              "end": 5347
+            }
+          },
+          "feature": "name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: firmware",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 197,
+              "column": 12
+            },
+            "end_point": {
+              "row": 197,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 5284,
+              "end": 5312
+            }
+          },
+          "feature": "actions/download-artifact@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 204,
+              "column": 6
+            },
+            "end_point": {
+              "row": 210,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 5474,
+              "end": 5743
+            }
+          },
+          "feature": "name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: mikepenz/release-changelog-builder-action@v6\n      with:\n        toTag: ${{ github.ref_name }}\n        configuration: '.github/workflows/changelog.json'\n        token: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "mikepenz/release-changelog-builder-action@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 206,
+              "column": 12
+            },
+            "end_point": {
+              "row": 206,
+              "column": 56
+            },
+            "offset_span": {
+              "start": 5548,
+              "end": 5592
+            }
+          },
+          "feature": "mikepenz/release-changelog-builder-action@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 221,
+              "column": 6
+            },
+            "end_point": {
+              "row": 225,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 6050,
+              "end": 6182
+            }
+          },
+          "feature": "name: '🧹 Remove artifacts'\n      uses: geekyeggo/delete-artifact@v6\n      with:\n        name: firmware\n        failOnError: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "geekyeggo/delete-artifact@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 222,
+              "column": 12
+            },
+            "end_point": {
+              "row": 222,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 6092,
+              "end": 6120
+            }
+          },
+          "feature": "geekyeggo/delete-artifact@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 234,
+              "column": 6
+            },
+            "end_point": {
+              "row": 237,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 6401,
+              "end": 6502
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n      with:\n        submodules: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 235,
+              "column": 12
+            },
+            "end_point": {
+              "row": 235,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 6445,
+              "end": 6464
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 239,
+              "column": 6
+            },
+            "end_point": {
+              "row": 242,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 6510,
+              "end": 6616
+            }
+          },
+          "feature": "name: '↓ Download artifacts'\n      uses: actions/download-artifact@v8\n      with:\n        path: firmware",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v8"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 240,
+              "column": 12
+            },
+            "end_point": {
+              "row": 240,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 6553,
+              "end": 6581
+            }
+          },
+          "feature": "actions/download-artifact@v8",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 247,
+              "column": 6
+            },
+            "end_point": {
+              "row": 253,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 6726,
+              "end": 6942
+            }
+          },
+          "feature": "name: '🧹 Delete old release'\n      uses: dev-drprasad/delete-tag-and-release@v1.1\n      with:\n        delete_release: true\n        tag_name: development\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "dev-drprasad/delete-tag-and-release@v1.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 248,
+              "column": 12
+            },
+            "end_point": {
+              "row": 248,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 6770,
+              "end": 6810
+            }
+          },
+          "feature": "dev-drprasad/delete-tag-and-release@v1.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 255,
+              "column": 6
+            },
+            "end_point": {
+              "row": 261,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 6950,
+              "end": 7214
+            }
+          },
+          "feature": "name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: mikepenz/release-changelog-builder-action@v6\n      with:\n        toTag: ${{ github.sha }}\n        configuration: '.github/workflows/changelog.json'\n        token: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "mikepenz/release-changelog-builder-action@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 257,
+              "column": 12
+            },
+            "end_point": {
+              "row": 257,
+              "column": 56
+            },
+            "offset_span": {
+              "start": 7024,
+              "end": 7068
+            }
+          },
+          "feature": "mikepenz/release-changelog-builder-action@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 276,
+              "column": 6
+            },
+            "end_point": {
+              "row": 281,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7692,
+              "end": 7825
+            }
+          },
+          "feature": "name: '🧹 Remove artifacts'\n      uses: geekyeggo/delete-artifact@v6\n      with:\n        name: firmware\n        failOnError: false\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "geekyeggo/delete-artifact@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 277,
+              "column": 12
+            },
+            "end_point": {
+              "row": 277,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 7734,
+              "end": 7762
+            }
+          },
+          "feature": "geekyeggo/delete-artifact@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 33,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 29,
+              "end": 662
+            }
+          },
+          "feature": "on:\n  push:\n    tags:\n      - 'v*.*.*'\n    branches:    \n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'\n\n  pull_request:\n    branches:\n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "omitting `lookup-only` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 90,
+              "column": 6
+            },
+            "end_point": {
+              "row": 90,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 2111,
+              "end": 2137
+            }
+          },
+          "feature": "      uses: actions/cache@v6.1.0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 6
+            },
+            "end_point": {
+              "row": 94,
+              "column": 73
+            },
+            "offset_span": {
+              "start": 2083,
+              "end": 2307
+            }
+          },
+          "feature": "name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-${{ steps.sdk-ver.outputs.version }}\n        key: openmv-sdk-${{ steps.sdk-ver.outputs.version }}-linux-x86_64",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "Set lookup-only: true to disable caching",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 33,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 29,
+              "end": 662
+            }
+          },
+          "feature": "on:\n  push:\n    tags:\n      - 'v*.*.*'\n    branches:    \n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'\n\n  pull_request:\n    branches:\n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "omitting `lookup-only` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 107,
+              "column": 6
+            },
+            "end_point": {
+              "row": 107,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 2628,
+              "end": 2654
+            }
+          },
+          "feature": "      uses: actions/cache@v6.1.0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-firmware"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 105,
+              "column": 6
+            },
+            "end_point": {
+              "row": 111,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 2579,
+              "end": 2754
+            }
+          },
+          "feature": "name: '♻ Cache FVP'\n      if: matrix.fvp\n      uses: actions/cache@v6.1.0\n      id: fvp-cache\n      with:\n        path: ~/fvp-11.31.28\n        key: fvp-11.31.28-linux-x86_64",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "Set lookup-only: true to disable caching",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "cache-poisoning",
+    "desc": "runtime artifacts potentially vulnerable to a cache poisoning attack",
+    "url": "https://docs.zizmor.sh/audits/#cache-poisoning",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "generally used when publishing artifacts generated at runtime",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 33,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 29,
+              "end": 662
+            }
+          },
+          "feature": "on:\n  push:\n    tags:\n      - 'v*.*.*'\n    branches:    \n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'\n\n  pull_request:\n    branches:\n      - 'master'\n    paths:\n      - '**'\n      - '.github/workflows/*.yml'\n      - '.github/workflows/*.json'\n      - '!**.md'\n      - '!**.rst'\n      - '!**.md'\n      - '!cubeai**'\n      - '!scripts/examples**'\n      - 'scripts/libraries/**'\n      - 'scripts/unittest/**'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "omitting `lookup-only` enables caching",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 147,
+              "column": 6
+            },
+            "end_point": {
+              "row": 147,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3816,
+              "end": 3842
+            }
+          },
+          "feature": "      uses: actions/cache@v6.1.0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 146,
+              "column": 6
+            },
+            "end_point": {
+              "row": 151,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 3788,
+              "end": 3950
+            }
+          },
+          "feature": "name: '♻ Cache SDK'\n      uses: actions/cache@v6.1.0\n      id: sdk-cache\n      with:\n        path: ~/openmv-sdk-1.0.0\n        key: openmv-sdk-1.0.0-linux-x86_64",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "Set lookup-only: true to disable caching",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 163,
+              "column": 6
+            },
+            "end_point": {
+              "row": 163,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 4240,
+              "end": 4268
+            }
+          },
+          "feature": "name: '↓ Download release'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "use `gh release download` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "robinraju/release-downloader@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 164,
+              "column": 12
+            },
+            "end_point": {
+              "row": 164,
+              "column": 43
+            },
+            "offset_span": {
+              "start": 4281,
+              "end": 4312
+            }
+          },
+          "feature": "robinraju/release-downloader@v1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "code-size-report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 163,
+              "column": 6
+            },
+            "end_point": {
+              "row": 170,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 4240,
+              "end": 4474
+            }
+          },
+          "feature": "name: '↓ Download release'\n      uses: robinraju/release-downloader@v1\n      with:\n        repository: 'openmv/openmv'\n        tag: 'development'\n        fileName: '*.zip'\n        extract: false\n        out-file-path: 'old_firmware'",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 212,
+              "column": 6
+            },
+            "end_point": {
+              "row": 212,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 5751,
+              "end": 5785
+            }
+          },
+          "feature": "name: '🔥 Create stable release'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 213,
+              "column": 12
+            },
+            "end_point": {
+              "row": 213,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 5798,
+              "end": 5866
+            }
+          },
+          "feature": "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stable-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 212,
+              "column": 6
+            },
+            "end_point": {
+              "row": 219,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 5751,
+              "end": 6042
+            }
+          },
+          "feature": "name: '🔥 Create stable release'\n      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64\n      with:\n        draft: true\n        files: firmware_*.zip\n        body: ${{steps.changelog.outputs.changelog}}\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 263,
+              "column": 6
+            },
+            "end_point": {
+              "row": 263,
+              "column": 45
+            },
+            "offset_span": {
+              "start": 7222,
+              "end": 7261
+            }
+          },
+          "feature": "name: '🔥 Create development release'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 264,
+              "column": 12
+            },
+            "end_point": {
+              "row": 264,
+              "column": 80
+            },
+            "offset_span": {
+              "start": 7274,
+              "end": 7342
+            }
+          },
+          "feature": "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/firmware.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "development-release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 263,
+              "column": 6
+            },
+            "end_point": {
+              "row": 274,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 7222,
+              "end": 7684
+            }
+          },
+          "feature": "name: '🔥 Create development release'\n      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64\n      with:\n        draft: false\n        name: Development Release\n        tag_name: development\n        body: |\n            **⚠️ This is a development release, and it may be unstable.**\n            ${{steps.changelog.outputs.changelog}}\n        files: firmware/firmware_*.zip\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 6
+            },
+            "end_point": {
+              "row": 27,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 606,
+              "end": 669
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 460,
+              "end": 1448
+            }
+          },
+          "feature": "  formatting-check:\n    runs-on: ubuntu-22.04\n    strategy:\n      fail-fast: false\n      matrix:\n        python-version: [\"3.10\"]\n\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n\n    - name: '🐍 Set up Python ${{ matrix.python-version }}'\n      uses: actions/setup-python@v7\n      with:\n        cache: 'pip'\n        python-version: ${{ matrix.python-version }}\n\n    - name: '🛠 Install dependencies'\n      run: |\n        pip install -r .github/workflows/requirements.txt\n        flake8 --version\n        pytest --version\n\n    - name: '😾 Lint with flake8'\n      run: |\n        # stop the build if there are Python syntax errors or undefined names\n        flake8 --count --select=E9,F63,F7,F82 --ignore=F821 --show-source --statistics scripts/libraries/ scripts/examples/\n        flake8 --count --max-complexity=15 --max-line-length=120 --ignore=F821,E722,E741,C901,E713,W605,E203,W503,F841,F403,F405 --statistics scripts/libraries/ scripts/examples/\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 2
+            },
+            "end_point": {
+              "row": 46,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 460,
+              "end": 1448
+            }
+          },
+          "feature": "  formatting-check:\n    runs-on: ubuntu-22.04\n    strategy:\n      fail-fast: false\n      matrix:\n        python-version: [\"3.10\"]\n\n    steps:\n    - name: '⏳ Checkout repository'\n      uses: actions/checkout@v7\n\n    - name: '🐍 Set up Python ${{ matrix.python-version }}'\n      uses: actions/setup-python@v7\n      with:\n        cache: 'pip'\n        python-version: ${{ matrix.python-version }}\n\n    - name: '🛠 Install dependencies'\n      run: |\n        pip install -r .github/workflows/requirements.txt\n        flake8 --version\n        pytest --version\n\n    - name: '😾 Lint with flake8'\n      run: |\n        # stop the build if there are Python syntax errors or undefined names\n        flake8 --count --select=E9,F63,F7,F82 --ignore=F821 --show-source --statistics scripts/libraries/ scripts/examples/\n        flake8 --count --max-complexity=15 --max-line-length=120 --ignore=F821,E722,E741,C901,E713,W605,E203,W503,F841,F403,F405 --statistics scripts/libraries/ scripts/examples/\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 6
+            },
+            "end_point": {
+              "row": 27,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 606,
+              "end": 669
+            }
+          },
+          "feature": "name: '⏳ Checkout repository'\n      uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 12
+            },
+            "end_point": {
+              "row": 27,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 650,
+              "end": 669
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 52
+            },
+            "offset_span": {
+              "start": 677,
+              "end": 854
+            }
+          },
+          "feature": "name: '🐍 Set up Python ${{ matrix.python-version }}'\n      uses: actions/setup-python@v7\n      with:\n        cache: 'pip'\n        python-version: ${{ matrix.python-version }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/python-linter.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "formatting-check"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 12
+            },
+            "end_point": {
+              "row": 30,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 745,
+              "end": 768
+            }
+          },
+          "feature": "actions/setup-python@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/resources.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "trigger"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 24,
+              "column": 37
+            },
+            "offset_span": {
+              "start": 208,
+              "end": 504
+            }
+          },
+          "feature": "name: '🔑 Generate app token'\n        id: app-token\n        uses: actions/create-github-app-token@v3\n        with:\n          app-id: ${{ secrets.APP_ID }}\n          private-key: ${{ secrets.APP_PRIVATE_KEY }}\n          owner: ${{ github.repository_owner }}\n          repositories: openmv-studio",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/resources.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "trigger"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/create-github-app-token@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 276,
+              "end": 310
+            }
+          },
+          "feature": "actions/create-github-app-token@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "github-app",
+    "desc": "dangerous use of GitHub App tokens",
+    "url": "https://docs.zizmor.sh/audits/#github-app",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/openmv__openmv/.github/workflows/resources.yml"
+            }
+          },
+          "annotation": "app token inherits blanket installation permissions",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "trigger"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/create-github-app-token@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 276,
+              "end": 310
+            }
+          },
+          "feature": "actions/create-github-app-token@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

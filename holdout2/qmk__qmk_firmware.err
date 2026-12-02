@@ -1,0 +1,21 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ WARN collect_inputs:collect_from_dir{path="/tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/"}:collect_from_generic_dir{path="/tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/" root=None}: zizmor::registry::input: failed to validate file:///tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/dependabot.yml as dependabot config: input does not match expected validation schema
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/api.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/auto_approve.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/auto_tag.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/bootstrap_testing.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/ci_build_major_branch.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/ci_build_major_branch_keymap.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/cli.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/develop_docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/develop_update.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/feature_branch_update.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/format.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/format_push.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/lint.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/regen.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/regen_push.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/qmk__qmk_firmware/.github/workflows/unit_test.yml

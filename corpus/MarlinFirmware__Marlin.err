@@ -1,0 +1,14 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/bump-date.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/check-pr.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-build-tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-unit-tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-boards.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-conditionals.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-lines.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/ci-validate-pins.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/clean-closed.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/close-stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/lock-closed.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/MarlinFirmware__Marlin/.github/workflows/unlock-reopened.yml

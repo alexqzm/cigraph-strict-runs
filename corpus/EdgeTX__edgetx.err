@@ -1,0 +1,25 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ WARN collect_inputs:collect_from_dir{path="/tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/"}:collect_from_generic_dir{path="/tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/" root=None}: zizmor::registry::input: failed to validate file:///tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/actions/build_companion/action.yml as action: input does not match expected validation schema
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/actions/codegen_drift/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/actions/fetch_deps/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/actions/python_dependencies/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/actions/wasi_sdk/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/auto_close.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/build_fw.yml
+ WARN audit: zizmor: one or more inputs contains YAML anchors; see https://docs.zizmor.sh/usage/#yaml-anchors for details
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/codegen_drift.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/companion.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/luac.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/membrowse-comment.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/membrowse-onboard.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/nightly.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/release-drafter.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/sync_repos.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/validate_cmake_presets.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/validate_fw_json.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/validate_hw_defs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/validate_includes.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/validate_radio_macros.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/wasm_modules.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/EdgeTX__edgetx/.github/workflows/web_simulator.yml

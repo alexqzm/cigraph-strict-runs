@@ -1,0 +1,12 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/bazel_build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/check-extern-c-guards.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/check_board.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/check_configs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/check_float_tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/check_memmaps.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/cmake.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/macOS.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/multi-gcc.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/pr-check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/raspberrypi__pico-sdk/.github/workflows/windows.yml

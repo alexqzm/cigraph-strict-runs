@@ -1,0 +1,3751 @@
+[
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 5,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 22,
+              "end": 127
+            }
+          },
+          "feature": "on:\n  issue_comment:\n    types: [created]\n  pull_request_target:\n    types: [opened, closed, synchronize]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 4,
+              "column": 2
+            },
+            "end_point": {
+              "row": 4,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 66,
+              "end": 85
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 5,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 22,
+              "end": 127
+            }
+          },
+          "feature": "on:\n  issue_comment:\n    types: [created]\n  pull_request_target:\n    types: [opened, closed, synchronize]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "issue_comment is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "issue_comment"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 2
+            },
+            "end_point": {
+              "row": 2,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 28,
+              "end": 41
+            }
+          },
+          "feature": "issue_comment",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "CLAAssistant"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 33,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 285,
+              "end": 1308
+            }
+          },
+          "feature": "name: \"CLA Assistant\"\n        if: (github.event.comment.body == 'recheck' || github.event.comment.body == format('I have read the Duet3D CLA v{0}.{1} and I hereby sign it', vars.CLA_MAJOR_VERSION, vars.CLA_MINOR_VERSION)) || github.event_name == 'pull_request_target'\n        uses: contributor-assistant/github-action@v2.6.1\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_TOKEN }}\n        with:\n          path-to-signatures: \"signatures_v${{ vars.CLA_MAJOR_VERSION }}.json\"\n          path-to-document: \"https://github.com/Duet3D/cla/blob/master/Duet3D%20Contributor%20License%20Agreement%20v${{ vars.CLA_MAJOR_VERSION }}.${{ vars.CLA_MINOR_VERSION }}.pdf\"\n          remote-organization-name: 'Duet3D'\n          remote-repository-name: 'CLA'\n          branch: 'master'\n          allowlist: chrishamm,dc42,T3P3\n          custom-pr-sign-comment: \"I have read the Duet3D CLA v${{ vars.CLA_MAJOR_VERSION }}.${{ vars.CLA_MINOR_VERSION }} and I hereby sign it\"\n\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "CLAAssistant"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "contributor-assistant/github-action@v2.6.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 56
+            },
+            "offset_span": {
+              "start": 567,
+              "end": 609
+            }
+          },
+          "feature": "contributor-assistant/github-action@v2.6.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "archived-uses",
+    "desc": "action or reusable workflow from archived repository",
+    "url": "https://docs.zizmor.sh/audits/#archived-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "CLAAssistant"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 285,
+              "end": 306
+            }
+          },
+          "feature": "name: \"CLA Assistant\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/cla.yml"
+            }
+          },
+          "annotation": "repository is archived",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "CLAAssistant"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "contributor-assistant/github-action"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 49
+            },
+            "offset_span": {
+              "start": 567,
+              "end": 602
+            }
+          },
+          "feature": "contributor-assistant/github-action@v2.6.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 58,
+              "column": 8
+            },
+            "end_point": {
+              "row": 63,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 1919,
+              "end": 2104
+            }
+          },
+          "feature": "name: \"Check out CANlib\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CANlib\"\n          ref: ${{ steps.refs.outputs.CANlib }}\n          path: \"./CANlib\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 8
+            },
+            "end_point": {
+              "row": 70,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 2114,
+              "end": 2303
+            }
+          },
+          "feature": "name: \"Check out CoreN2G\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CoreN2G\"\n          ref: ${{ steps.refs.outputs.CoreN2G }}\n          path: \"./CoreN2G\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 8
+            },
+            "end_point": {
+              "row": 77,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 2313,
+              "end": 2506
+            }
+          },
+          "feature": "name: \"Check out FreeRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/FreeRTOS\"\n          ref: ${{ steps.refs.outputs.FreeRTOS }}\n          path: \"./FreeRTOS\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2516,
+              "end": 2751
+            }
+          },
+          "feature": "name: \"Check out LibTinyusb\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibTinyusb\"\n          ref: ${{ steps.refs.outputs.LibTinyusb }}\n          path: \"./LibTinyusb\"\n          submodules: \"recursive\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 8
+            },
+            "end_point": {
+              "row": 92,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 2761,
+              "end": 2962
+            }
+          },
+          "feature": "name: \"Check out LibMbedTls\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibMbedTls\"\n          ref: ${{ steps.refs.outputs.LibMbedTls }}\n          path: \"./LibMbedTls\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 94,
+              "column": 8
+            },
+            "end_point": {
+              "row": 99,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 2972,
+              "end": 3171
+            }
+          },
+          "feature": "name: \"Check out RepRapFirmware\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RepRapFirmware\"\n          ref: ${{ github.ref_name }}\n          path: \"./RepRapFirmware\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 101,
+              "column": 8
+            },
+            "end_point": {
+              "row": 106,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3181,
+              "end": 3390
+            }
+          },
+          "feature": "name: \"Check out RRFLibraries\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RRFLibraries\"\n          ref: ${{ steps.refs.outputs.RRFLibraries }}\n          path: \"./RRFLibraries\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 108,
+              "column": 8
+            },
+            "end_point": {
+              "row": 113,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 3400,
+              "end": 3641
+            }
+          },
+          "feature": "name: \"Check out WiFiSocketServerRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/WiFiSocketServerRTOS\"\n          ref: ${{ steps.refs.outputs.WiFiSocketServerRTOS }}\n          path: \"./WiFiSocketServerRTOS\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 115,
+              "column": 8
+            },
+            "end_point": {
+              "row": 120,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 3651,
+              "end": 3871
+            }
+          },
+          "feature": "name: \"Check out Qfplib-M0-full\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Qfplib-M0-full\"\n          ref: ${{ steps.refs.outputs['Qfplib-M0-full'] }}\n          path: \"./Qfplib-M0-full\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 8
+            },
+            "end_point": {
+              "row": 127,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 3881,
+              "end": 4098
+            }
+          },
+          "feature": "name: \"Check out Duet3Expansion\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Duet3Expansion\"\n          ref: ${{ steps.refs.outputs.Duet3Expansion }}\n          path: \"./Duet3Expansion\"",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 239,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 331,
+              "end": 8520
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-24.04\n    env:\n      ARM_TOOLCHAIN: arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi\n    steps:\n      # Build the branch matching this workflow run (github.ref_name) in each dependency repo,\n      # falling back to the repo's tracked branch when that branch doesn't exist there.\n      - name: \"Resolve branch refs\"\n        id: refs\n        env:\n          REF: ${{ github.ref_name }}\n        run: |\n          resolve() {\n            # Exit code 2 means the branch is genuinely absent, anything else is a failed lookup. Falling back\n            # on those would build against the wrong sources and upload them under the name of this branch\n            status=0\n            git ls-remote --exit-code --heads \"https://github.com/Duet3D/$1.git\" \"$REF\" >/dev/null 2>&1 || status=$?\n            case $status in\n              0)\n                echo \"$1: $REF\"\n                echo \"$1=$REF\" >> \"$GITHUB_OUTPUT\"\n                ;;\n              2)\n                echo \"$1: $REF not found, using $2\"\n                echo \"$1=$2\" >> \"$GITHUB_OUTPUT\"\n                ;;\n              *)\n                echo \"Could not reach $1 to look up $REF\" >&2\n                exit 1\n                ;;\n            esac\n          }\n          resolve CANlib 3.7-dev\n          resolve CoreN2G 3.7-dev\n          resolve Duet3Expansion 3.7-dev\n          resolve FreeRTOS 3.7-dev\n          resolve LibTinyusb 3.7-dev\n          resolve LibMbedTls master\n          resolve Qfplib-M0-full 3.7-dev\n          resolve RRFLibraries 3.7-dev\n          resolve WiFiSocketServerRTOS master\n\n      - name: \"Check out CANlib\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CANlib\"\n          ref: ${{ steps.refs.outputs.CANlib }}\n          path: \"./CANlib\"\n\n      - name: \"Check out CoreN2G\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CoreN2G\"\n          ref: ${{ steps.refs.outputs.CoreN2G }}\n          path: \"./CoreN2G\"\n\n      - name: \"Check out FreeRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/FreeRTOS\"\n          ref: ${{ steps.refs.outputs.FreeRTOS }}\n          path: \"./FreeRTOS\"\n\n      - name: \"Check out LibTinyusb\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibTinyusb\"\n          ref: ${{ steps.refs.outputs.LibTinyusb }}\n          path: \"./LibTinyusb\"\n          submodules: \"recursive\"\n\n      - name: \"Check out LibMbedTls\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibMbedTls\"\n          ref: ${{ steps.refs.outputs.LibMbedTls }}\n          path: \"./LibMbedTls\"\n\n      - name: \"Check out RepRapFirmware\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RepRapFirmware\"\n          ref: ${{ github.ref_name }}\n          path: \"./RepRapFirmware\"\n\n      - name: \"Check out RRFLibraries\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RRFLibraries\"\n          ref: ${{ steps.refs.outputs.RRFLibraries }}\n          path: \"./RRFLibraries\"\n\n      - name: \"Check out WiFiSocketServerRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/WiFiSocketServerRTOS\"\n          ref: ${{ steps.refs.outputs.WiFiSocketServerRTOS }}\n          path: \"./WiFiSocketServerRTOS\"\n\n      - name: \"Check out Qfplib-M0-full\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Qfplib-M0-full\"\n          ref: ${{ steps.refs.outputs['Qfplib-M0-full'] }}\n          path: \"./Qfplib-M0-full\"\n\n      - name: \"Check out Duet3Expansion\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Duet3Expansion\"\n          ref: ${{ steps.refs.outputs.Duet3Expansion }}\n          path: \"./Duet3Expansion\"\n\n      - name: \"Prepare CrcAppender\"\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          gh release download -R Duet3D/CrcAppender --pattern \"CrcAppender-linux-x64\"\n          chmod +x ./CrcAppender-linux-x64\n          sudo mv ./CrcAppender-linux-x64 /usr/bin/CrcAppender\n\n      - name: \"Adjust versions\"\n        env:\n          VERSION: ${{ inputs.version }}\n        run: |\n          if [ -n \"$(echo \"$VERSION\" | tr -d '[:space:]')\" ]; then\n            sed -i \"s/# define MAIN_VERSION.\\+/# define MAIN_VERSION \\\"$VERSION\\\"/g\" ./RepRapFirmware/src/Version.h\n            sed -i \"s/#define VERSION\\s.\\+/#define VERSION \\\"$VERSION\\\"/g\" ./Duet3Expansion/src/Version.h\n            grep -q \"\\\"$VERSION\\\"\" ./RepRapFirmware/src/Version.h && grep -q \"\\\"$VERSION\\\"\" ./Duet3Expansion/src/Version.h\n          else\n            echo \"No version supplied, leaving Version.h unchanged\"\n          fi\n          echo \"Deploying $(sed -n 's/^# define MAIN_VERSION\\s\\+\"\\(.\\+\\)\"$/\\1/p' ./RepRapFirmware/src/Version.h)\"\n\n      # The source repositories and the third-party code vendored inside them, as a CycloneDX\n      # software BOM, see .github/scripts/make-sbom.sh and .github/sbom-components.json\n      - name: \"Generate software BOM\"\n        run: |\n          mkdir -p sbom\n          version=$(sed -n 's/^# define MAIN_VERSION\\s\\+\"\\(.\\+\\)\"$/\\1/p' ./RepRapFirmware/src/Version.h)\n          ./RepRapFirmware/.github/scripts/make-sbom.sh . \"$version\" \"$ARM_TOOLCHAIN\" > \"sbom/Duet3Firmware-$version-sbom.json\"\n          jq . \"sbom/Duet3Firmware-$version-sbom.json\"\n\n      - name: \"Attach software BOM\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: sbom\n          path: ./sbom/Duet3Firmware-*-sbom.json\n\n      - name: \"Set up ARM GCC\"\n        run: |\n          curl -L -o \"./$ARM_TOOLCHAIN.tar.xz\" \"https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/$ARM_TOOLCHAIN.tar.xz\"\n          tar -xf \"./$ARM_TOOLCHAIN.tar.xz\"\n\n      - name: \"Build firmware\"\n        working-directory: ./RepRapFirmware\n        env:\n          CROSS_COMPILE: ${{ github.workspace }}/${{ env.ARM_TOOLCHAIN }}/bin/arm-none-eabi-\n        run: |\n          make -j\"$(nproc)\" all\n\n      - name: \"Build expansion firmware\"\n        working-directory: ./Duet3Expansion\n        env:\n          CROSS_COMPILE: ${{ github.workspace }}/${{ env.ARM_TOOLCHAIN }}/bin/arm-none-eabi-\n        run: |\n          make -j\"$(nproc)\" all\n\n      - name: \"Arrange files\"\n        run: |\n          mkdir -p upload/maps\n          cp ./RepRapFirmware/*/Duet3Firmware_*.bin ./RepRapFirmware/*/Duet3Firmware_*.uf2 ./Duet3Expansion/*/Duet3Firmware_*.bin ./upload/\n          rm -f ./upload/Duet3Firmware_Mini5plus.bin\n          cp ./RepRapFirmware/*/Duet3Firmware_*.map ./Duet3Expansion/*/Duet3Firmware_*.map ./upload/maps/\n\n      - name: \"Bundle binaries and symbols\"\n        run: |\n          mkdir bundles\n          (cd ./upload && zip -qj \"$GITHUB_WORKSPACE/bundles/Duet3Firmware.zip\" *.bin *.uf2)\n          (cd ./upload/maps && zip -qj \"$GITHUB_WORKSPACE/bundles/Duet3Firmware-symbols.zip\" *.map)\n          unzip -l ./bundles/Duet3Firmware.zip\n          unzip -l ./bundles/Duet3Firmware-symbols.zip\n\n      - name: \"Attach binaries\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: binaries\n          path: ./bundles/Duet3Firmware.zip\n          compression-level: 0\n\n      - name: \"Attach symbols\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: symbols\n          path: ./bundles/Duet3Firmware-symbols.zip\n          compression-level: 0\n\n      - name: \"Upload files to testing directory\"\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./upload\n          remotePath: /var/www/reprapfirmware/testing/${{ github.ref_name }}\n\n      - name: \"Prepare files for dev feed\"\n        if: ${{ inputs.upload_to_dev_feed }}\n        run: |\n          mkdir feed\n          cp ./upload/*.bin ./upload/*.uf2 ./feed/\n\n      - name: \"Upload files to dev feed\"\n        if: ${{ inputs.upload_to_dev_feed }}\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./feed\n          remotePath: /var/rrf-pkg/dev\n",
+          "comments": [
+            "# Build the branch matching this workflow run (github.ref_name) in each dependency repo,",
+            "# falling back to the repo's tracked branch when that branch doesn't exist there.",
+            "# The source repositories and the third-party code vendored inside them, as a CycloneDX",
+            "# software BOM, see .github/scripts/make-sbom.sh and .github/sbom-components.json"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 239,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 331,
+              "end": 8520
+            }
+          },
+          "feature": "  build:\n    runs-on: ubuntu-24.04\n    env:\n      ARM_TOOLCHAIN: arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi\n    steps:\n      # Build the branch matching this workflow run (github.ref_name) in each dependency repo,\n      # falling back to the repo's tracked branch when that branch doesn't exist there.\n      - name: \"Resolve branch refs\"\n        id: refs\n        env:\n          REF: ${{ github.ref_name }}\n        run: |\n          resolve() {\n            # Exit code 2 means the branch is genuinely absent, anything else is a failed lookup. Falling back\n            # on those would build against the wrong sources and upload them under the name of this branch\n            status=0\n            git ls-remote --exit-code --heads \"https://github.com/Duet3D/$1.git\" \"$REF\" >/dev/null 2>&1 || status=$?\n            case $status in\n              0)\n                echo \"$1: $REF\"\n                echo \"$1=$REF\" >> \"$GITHUB_OUTPUT\"\n                ;;\n              2)\n                echo \"$1: $REF not found, using $2\"\n                echo \"$1=$2\" >> \"$GITHUB_OUTPUT\"\n                ;;\n              *)\n                echo \"Could not reach $1 to look up $REF\" >&2\n                exit 1\n                ;;\n            esac\n          }\n          resolve CANlib 3.7-dev\n          resolve CoreN2G 3.7-dev\n          resolve Duet3Expansion 3.7-dev\n          resolve FreeRTOS 3.7-dev\n          resolve LibTinyusb 3.7-dev\n          resolve LibMbedTls master\n          resolve Qfplib-M0-full 3.7-dev\n          resolve RRFLibraries 3.7-dev\n          resolve WiFiSocketServerRTOS master\n\n      - name: \"Check out CANlib\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CANlib\"\n          ref: ${{ steps.refs.outputs.CANlib }}\n          path: \"./CANlib\"\n\n      - name: \"Check out CoreN2G\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CoreN2G\"\n          ref: ${{ steps.refs.outputs.CoreN2G }}\n          path: \"./CoreN2G\"\n\n      - name: \"Check out FreeRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/FreeRTOS\"\n          ref: ${{ steps.refs.outputs.FreeRTOS }}\n          path: \"./FreeRTOS\"\n\n      - name: \"Check out LibTinyusb\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibTinyusb\"\n          ref: ${{ steps.refs.outputs.LibTinyusb }}\n          path: \"./LibTinyusb\"\n          submodules: \"recursive\"\n\n      - name: \"Check out LibMbedTls\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibMbedTls\"\n          ref: ${{ steps.refs.outputs.LibMbedTls }}\n          path: \"./LibMbedTls\"\n\n      - name: \"Check out RepRapFirmware\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RepRapFirmware\"\n          ref: ${{ github.ref_name }}\n          path: \"./RepRapFirmware\"\n\n      - name: \"Check out RRFLibraries\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RRFLibraries\"\n          ref: ${{ steps.refs.outputs.RRFLibraries }}\n          path: \"./RRFLibraries\"\n\n      - name: \"Check out WiFiSocketServerRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/WiFiSocketServerRTOS\"\n          ref: ${{ steps.refs.outputs.WiFiSocketServerRTOS }}\n          path: \"./WiFiSocketServerRTOS\"\n\n      - name: \"Check out Qfplib-M0-full\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Qfplib-M0-full\"\n          ref: ${{ steps.refs.outputs['Qfplib-M0-full'] }}\n          path: \"./Qfplib-M0-full\"\n\n      - name: \"Check out Duet3Expansion\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Duet3Expansion\"\n          ref: ${{ steps.refs.outputs.Duet3Expansion }}\n          path: \"./Duet3Expansion\"\n\n      - name: \"Prepare CrcAppender\"\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          gh release download -R Duet3D/CrcAppender --pattern \"CrcAppender-linux-x64\"\n          chmod +x ./CrcAppender-linux-x64\n          sudo mv ./CrcAppender-linux-x64 /usr/bin/CrcAppender\n\n      - name: \"Adjust versions\"\n        env:\n          VERSION: ${{ inputs.version }}\n        run: |\n          if [ -n \"$(echo \"$VERSION\" | tr -d '[:space:]')\" ]; then\n            sed -i \"s/# define MAIN_VERSION.\\+/# define MAIN_VERSION \\\"$VERSION\\\"/g\" ./RepRapFirmware/src/Version.h\n            sed -i \"s/#define VERSION\\s.\\+/#define VERSION \\\"$VERSION\\\"/g\" ./Duet3Expansion/src/Version.h\n            grep -q \"\\\"$VERSION\\\"\" ./RepRapFirmware/src/Version.h && grep -q \"\\\"$VERSION\\\"\" ./Duet3Expansion/src/Version.h\n          else\n            echo \"No version supplied, leaving Version.h unchanged\"\n          fi\n          echo \"Deploying $(sed -n 's/^# define MAIN_VERSION\\s\\+\"\\(.\\+\\)\"$/\\1/p' ./RepRapFirmware/src/Version.h)\"\n\n      # The source repositories and the third-party code vendored inside them, as a CycloneDX\n      # software BOM, see .github/scripts/make-sbom.sh and .github/sbom-components.json\n      - name: \"Generate software BOM\"\n        run: |\n          mkdir -p sbom\n          version=$(sed -n 's/^# define MAIN_VERSION\\s\\+\"\\(.\\+\\)\"$/\\1/p' ./RepRapFirmware/src/Version.h)\n          ./RepRapFirmware/.github/scripts/make-sbom.sh . \"$version\" \"$ARM_TOOLCHAIN\" > \"sbom/Duet3Firmware-$version-sbom.json\"\n          jq . \"sbom/Duet3Firmware-$version-sbom.json\"\n\n      - name: \"Attach software BOM\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: sbom\n          path: ./sbom/Duet3Firmware-*-sbom.json\n\n      - name: \"Set up ARM GCC\"\n        run: |\n          curl -L -o \"./$ARM_TOOLCHAIN.tar.xz\" \"https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/$ARM_TOOLCHAIN.tar.xz\"\n          tar -xf \"./$ARM_TOOLCHAIN.tar.xz\"\n\n      - name: \"Build firmware\"\n        working-directory: ./RepRapFirmware\n        env:\n          CROSS_COMPILE: ${{ github.workspace }}/${{ env.ARM_TOOLCHAIN }}/bin/arm-none-eabi-\n        run: |\n          make -j\"$(nproc)\" all\n\n      - name: \"Build expansion firmware\"\n        working-directory: ./Duet3Expansion\n        env:\n          CROSS_COMPILE: ${{ github.workspace }}/${{ env.ARM_TOOLCHAIN }}/bin/arm-none-eabi-\n        run: |\n          make -j\"$(nproc)\" all\n\n      - name: \"Arrange files\"\n        run: |\n          mkdir -p upload/maps\n          cp ./RepRapFirmware/*/Duet3Firmware_*.bin ./RepRapFirmware/*/Duet3Firmware_*.uf2 ./Duet3Expansion/*/Duet3Firmware_*.bin ./upload/\n          rm -f ./upload/Duet3Firmware_Mini5plus.bin\n          cp ./RepRapFirmware/*/Duet3Firmware_*.map ./Duet3Expansion/*/Duet3Firmware_*.map ./upload/maps/\n\n      - name: \"Bundle binaries and symbols\"\n        run: |\n          mkdir bundles\n          (cd ./upload && zip -qj \"$GITHUB_WORKSPACE/bundles/Duet3Firmware.zip\" *.bin *.uf2)\n          (cd ./upload/maps && zip -qj \"$GITHUB_WORKSPACE/bundles/Duet3Firmware-symbols.zip\" *.map)\n          unzip -l ./bundles/Duet3Firmware.zip\n          unzip -l ./bundles/Duet3Firmware-symbols.zip\n\n      - name: \"Attach binaries\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: binaries\n          path: ./bundles/Duet3Firmware.zip\n          compression-level: 0\n\n      - name: \"Attach symbols\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: symbols\n          path: ./bundles/Duet3Firmware-symbols.zip\n          compression-level: 0\n\n      - name: \"Upload files to testing directory\"\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./upload\n          remotePath: /var/www/reprapfirmware/testing/${{ github.ref_name }}\n\n      - name: \"Prepare files for dev feed\"\n        if: ${{ inputs.upload_to_dev_feed }}\n        run: |\n          mkdir feed\n          cp ./upload/*.bin ./upload/*.uf2 ./feed/\n\n      - name: \"Upload files to dev feed\"\n        if: ${{ inputs.upload_to_dev_feed }}\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./feed\n          remotePath: /var/rrf-pkg/dev\n",
+          "comments": [
+            "# Build the branch matching this workflow run (github.ref_name) in each dependency repo,",
+            "# falling back to the repo's tracked branch when that branch doesn't exist there.",
+            "# The source repositories and the third-party code vendored inside them, as a CycloneDX",
+            "# software BOM, see .github/scripts/make-sbom.sh and .github/sbom-components.json"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 58,
+              "column": 8
+            },
+            "end_point": {
+              "row": 63,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 1919,
+              "end": 2104
+            }
+          },
+          "feature": "name: \"Check out CANlib\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CANlib\"\n          ref: ${{ steps.refs.outputs.CANlib }}\n          path: \"./CANlib\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 14
+            },
+            "end_point": {
+              "row": 59,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1958,
+              "end": 1977
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 8
+            },
+            "end_point": {
+              "row": 70,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 2114,
+              "end": 2303
+            }
+          },
+          "feature": "name: \"Check out CoreN2G\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/CoreN2G\"\n          ref: ${{ steps.refs.outputs.CoreN2G }}\n          path: \"./CoreN2G\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 66,
+              "column": 14
+            },
+            "end_point": {
+              "row": 66,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2154,
+              "end": 2173
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 8
+            },
+            "end_point": {
+              "row": 77,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 2313,
+              "end": 2506
+            }
+          },
+          "feature": "name: \"Check out FreeRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/FreeRTOS\"\n          ref: ${{ steps.refs.outputs.FreeRTOS }}\n          path: \"./FreeRTOS\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 73,
+              "column": 14
+            },
+            "end_point": {
+              "row": 73,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2354,
+              "end": 2373
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 8
+            },
+            "end_point": {
+              "row": 85,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2516,
+              "end": 2751
+            }
+          },
+          "feature": "name: \"Check out LibTinyusb\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibTinyusb\"\n          ref: ${{ steps.refs.outputs.LibTinyusb }}\n          path: \"./LibTinyusb\"\n          submodules: \"recursive\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 80,
+              "column": 14
+            },
+            "end_point": {
+              "row": 80,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2559,
+              "end": 2578
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 8
+            },
+            "end_point": {
+              "row": 92,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 2761,
+              "end": 2962
+            }
+          },
+          "feature": "name: \"Check out LibMbedTls\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/LibMbedTls\"\n          ref: ${{ steps.refs.outputs.LibMbedTls }}\n          path: \"./LibMbedTls\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 14
+            },
+            "end_point": {
+              "row": 88,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2804,
+              "end": 2823
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 94,
+              "column": 8
+            },
+            "end_point": {
+              "row": 99,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 2972,
+              "end": 3171
+            }
+          },
+          "feature": "name: \"Check out RepRapFirmware\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RepRapFirmware\"\n          ref: ${{ github.ref_name }}\n          path: \"./RepRapFirmware\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 95,
+              "column": 14
+            },
+            "end_point": {
+              "row": 95,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3019,
+              "end": 3038
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 101,
+              "column": 8
+            },
+            "end_point": {
+              "row": 106,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 3181,
+              "end": 3390
+            }
+          },
+          "feature": "name: \"Check out RRFLibraries\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/RRFLibraries\"\n          ref: ${{ steps.refs.outputs.RRFLibraries }}\n          path: \"./RRFLibraries\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 102,
+              "column": 14
+            },
+            "end_point": {
+              "row": 102,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3226,
+              "end": 3245
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 108,
+              "column": 8
+            },
+            "end_point": {
+              "row": 113,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 3400,
+              "end": 3641
+            }
+          },
+          "feature": "name: \"Check out WiFiSocketServerRTOS\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/WiFiSocketServerRTOS\"\n          ref: ${{ steps.refs.outputs.WiFiSocketServerRTOS }}\n          path: \"./WiFiSocketServerRTOS\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 109,
+              "column": 14
+            },
+            "end_point": {
+              "row": 109,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3453,
+              "end": 3472
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 115,
+              "column": 8
+            },
+            "end_point": {
+              "row": 120,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 3651,
+              "end": 3871
+            }
+          },
+          "feature": "name: \"Check out Qfplib-M0-full\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Qfplib-M0-full\"\n          ref: ${{ steps.refs.outputs['Qfplib-M0-full'] }}\n          path: \"./Qfplib-M0-full\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 116,
+              "column": 14
+            },
+            "end_point": {
+              "row": 116,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3698,
+              "end": 3717
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 122,
+              "column": 8
+            },
+            "end_point": {
+              "row": 127,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 3881,
+              "end": 4098
+            }
+          },
+          "feature": "name: \"Check out Duet3Expansion\"\n        uses: actions/checkout@v6\n        with:\n          repository: \"Duet3D/Duet3Expansion\"\n          ref: ${{ steps.refs.outputs.Duet3Expansion }}\n          path: \"./Duet3Expansion\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 10
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 123,
+              "column": 14
+            },
+            "end_point": {
+              "row": 123,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3928,
+              "end": 3947
+            }
+          },
+          "feature": "actions/checkout@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 14
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 159,
+              "column": 8
+            },
+            "end_point": {
+              "row": 163,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 5677,
+              "end": 5829
+            }
+          },
+          "feature": "name: \"Attach software BOM\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: sbom\n          path: ./sbom/Duet3Firmware-*-sbom.json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 14
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 160,
+              "column": 14
+            },
+            "end_point": {
+              "row": 160,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 5719,
+              "end": 5745
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 20
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 199,
+              "column": 8
+            },
+            "end_point": {
+              "row": 204,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 7295,
+              "end": 7473
+            }
+          },
+          "feature": "name: \"Attach binaries\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: binaries\n          path: ./bundles/Duet3Firmware.zip\n          compression-level: 0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 20
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 200,
+              "column": 14
+            },
+            "end_point": {
+              "row": 200,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 7333,
+              "end": 7359
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 21
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 206,
+              "column": 8
+            },
+            "end_point": {
+              "row": 211,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 7483,
+              "end": 7667
+            }
+          },
+          "feature": "name: \"Attach symbols\"\n        uses: actions/upload-artifact@v7\n        with:\n          name: symbols\n          path: ./bundles/Duet3Firmware-symbols.zip\n          compression-level: 0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 21
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 207,
+              "column": 14
+            },
+            "end_point": {
+              "row": 207,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 7520,
+              "end": 7546
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 22
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 213,
+              "column": 8
+            },
+            "end_point": {
+              "row": 221,
+              "column": 76
+            },
+            "offset_span": {
+              "start": 7677,
+              "end": 8007
+            }
+          },
+          "feature": "name: \"Upload files to testing directory\"\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./upload\n          remotePath: /var/www/reprapfirmware/testing/${{ github.ref_name }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 22
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "Creepios/sftp-action@v1.0.5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 214,
+              "column": 14
+            },
+            "end_point": {
+              "row": 214,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 7733,
+              "end": 7760
+            }
+          },
+          "feature": "Creepios/sftp-action@v1.0.5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 24
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 229,
+              "column": 8
+            },
+            "end_point": {
+              "row": 239,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 8193,
+              "end": 8520
+            }
+          },
+          "feature": "name: \"Upload files to dev feed\"\n        if: ${{ inputs.upload_to_dev_feed }}\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./feed\n          remotePath: /var/rrf-pkg/dev\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/deploy.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 24
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "Creepios/sftp-action@v1.0.5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 231,
+              "column": 14
+            },
+            "end_point": {
+              "row": 231,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 8285,
+              "end": 8312
+            }
+          },
+          "feature": "Creepios/sftp-action@v1.0.5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/issues.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add-comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 8
+            },
+            "end_point": {
+              "row": 16,
+              "column": 51
+            },
+            "offset_span": {
+              "start": 171,
+              "end": 394
+            }
+          },
+          "feature": "name: Check user permission\n        id: check\n        uses: scherermichael-oss/action-has-permission@master\n        with:\n          required-permission: write\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/issues.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add-comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "scherermichael-oss/action-has-permission@master"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 14
+            },
+            "end_point": {
+              "row": 12,
+              "column": 61
+            },
+            "offset_span": {
+              "start": 231,
+              "end": 278
+            }
+          },
+          "feature": "scherermichael-oss/action-has-permission@master",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/issues.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add-comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 24,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 403,
+              "end": 964
+            }
+          },
+          "feature": "if: steps.check.outputs.has-permission == false && contains(github.event.issue.labels.*.name, 'bug') == false && contains(github.event.issue.labels.*.name, 'enhancement') == false\n        name: Close Issue\n        uses: peter-evans/close-issue@v1\n        with:\n          comment: |\n            This issue has been automatically closed because it does not originate from a Duet3D administrator.\n            Please create a discussion on https://forum.duet3d.com first and fill out the corresponding GitHub template if the bug or feature request is acknowledged.\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/issues.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "add-comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "peter-evans/close-issue@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 14
+            },
+            "end_point": {
+              "row": 19,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 623,
+              "end": 649
+            }
+          },
+          "feature": "peter-evans/close-issue@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/prerelease.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 39,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 85,
+              "end": 1058
+            }
+          },
+          "feature": "  build:\n    if: \"github.event.release.prerelease\"\n    runs-on: ubuntu-22.04\n    steps:\n      # Download release assets\n      - name: Download assets\n        run: |\n          mkdir assets\n          cd assets\n          gh release download -R Duet3D/RepRapFirmware $GITHUB_REF_NAME -p \"*.bin\" -p \"*.uf2\"\n        env:\n          GH_TOKEN: ${{ github.token }}\n\n      # Clean up unused files\n      - name: Remove unused files\n        run: |\n          cd assets\n          rm -f Duet2CombinedFirmware.bin DuetMaestroFirmware.bin Duet*_SD*.bin Duet3_CAN*.bin DuetWiFi*.bin\n\n      # Upload assets to unstable-3.7 feed on pkg.duet3d.com\n      - if: contains(github.ref, '3.7')\n        name: Upload files to unstable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/unstable-3.7\n\n",
+          "comments": [
+            "# Download release assets",
+            "# Clean up unused files",
+            "# Upload assets to unstable-3.7 feed on pkg.duet3d.com"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/prerelease.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 39,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 85,
+              "end": 1058
+            }
+          },
+          "feature": "  build:\n    if: \"github.event.release.prerelease\"\n    runs-on: ubuntu-22.04\n    steps:\n      # Download release assets\n      - name: Download assets\n        run: |\n          mkdir assets\n          cd assets\n          gh release download -R Duet3D/RepRapFirmware $GITHUB_REF_NAME -p \"*.bin\" -p \"*.uf2\"\n        env:\n          GH_TOKEN: ${{ github.token }}\n\n      # Clean up unused files\n      - name: Remove unused files\n        run: |\n          cd assets\n          rm -f Duet2CombinedFirmware.bin DuetMaestroFirmware.bin Duet*_SD*.bin Duet3_CAN*.bin DuetWiFi*.bin\n\n      # Upload assets to unstable-3.7 feed on pkg.duet3d.com\n      - if: contains(github.ref, '3.7')\n        name: Upload files to unstable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/unstable-3.7\n\n",
+          "comments": [
+            "# Download release assets",
+            "# Clean up unused files",
+            "# Upload assets to unstable-3.7 feed on pkg.duet3d.com"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/prerelease.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 8
+            },
+            "end_point": {
+              "row": 39,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 717,
+              "end": 1058
+            }
+          },
+          "feature": "if: contains(github.ref, '3.7')\n        name: Upload files to unstable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/unstable-3.7\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/prerelease.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "Creepios/sftp-action@v1.0.5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 30,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 811,
+              "end": 838
+            }
+          },
+          "feature": "Creepios/sftp-action@v1.0.5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 51,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 82,
+              "end": 1460
+            }
+          },
+          "feature": "  build:\n    if: \"!github.event.release.prerelease\"\n    runs-on: ubuntu-22.04\n    steps:\n      # Download release assets\n      - name: Download assets\n        run: |\n          mkdir assets\n          cd assets\n          gh release download -R Duet3D/RepRapFirmware $GITHUB_REF_NAME -p \"*.bin\" -p \"*.uf2\"\n        env:\n          GH_TOKEN: ${{ github.token }}\n\n      # Clean up unused files\n      - name: Remove unused files\n        run: |\n          cd assets\n          rm -f Duet2CombinedFirmware.bin DuetMaestroFirmware.bin Duet*_SD*.bin Duet3_CAN*.bin DuetWiFi*.bin\n\n      # Upload assets to stable-3.7 feed on pkg.duet3d.com\n      - if: contains(github.ref, '3.7')\n        name: Upload files to stable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/stable-3.7\n\n      # Upload assets to unstable-3.7 feed on pkg.duet3d.com\n      - if: contains(github.ref, '3.7')\n        name: Upload files to unstable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/unstable-3.7\n\n",
+          "comments": [
+            "# Download release assets",
+            "# Clean up unused files",
+            "# Upload assets to stable-3.7 feed on pkg.duet3d.com",
+            "# Upload assets to unstable-3.7 feed on pkg.duet3d.com"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 51,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 82,
+              "end": 1460
+            }
+          },
+          "feature": "  build:\n    if: \"!github.event.release.prerelease\"\n    runs-on: ubuntu-22.04\n    steps:\n      # Download release assets\n      - name: Download assets\n        run: |\n          mkdir assets\n          cd assets\n          gh release download -R Duet3D/RepRapFirmware $GITHUB_REF_NAME -p \"*.bin\" -p \"*.uf2\"\n        env:\n          GH_TOKEN: ${{ github.token }}\n\n      # Clean up unused files\n      - name: Remove unused files\n        run: |\n          cd assets\n          rm -f Duet2CombinedFirmware.bin DuetMaestroFirmware.bin Duet*_SD*.bin Duet3_CAN*.bin DuetWiFi*.bin\n\n      # Upload assets to stable-3.7 feed on pkg.duet3d.com\n      - if: contains(github.ref, '3.7')\n        name: Upload files to stable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/stable-3.7\n\n      # Upload assets to unstable-3.7 feed on pkg.duet3d.com\n      - if: contains(github.ref, '3.7')\n        name: Upload files to unstable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/unstable-3.7\n\n",
+          "comments": [
+            "# Download release assets",
+            "# Clean up unused files",
+            "# Upload assets to stable-3.7 feed on pkg.duet3d.com",
+            "# Upload assets to unstable-3.7 feed on pkg.duet3d.com"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 8
+            },
+            "end_point": {
+              "row": 39,
+              "column": 60
+            },
+            "offset_span": {
+              "start": 713,
+              "end": 1110
+            }
+          },
+          "feature": "if: contains(github.ref, '3.7')\n        name: Upload files to stable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/stable-3.7\n\n      # Upload assets to unstable-3.7 feed on pkg.duet3d.com",
+          "comments": [
+            "# Upload assets to unstable-3.7 feed on pkg.duet3d.com"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "Creepios/sftp-action@v1.0.5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 30,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 805,
+              "end": 832
+            }
+          },
+          "feature": "Creepios/sftp-action@v1.0.5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 40,
+              "column": 8
+            },
+            "end_point": {
+              "row": 51,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1119,
+              "end": 1460
+            }
+          },
+          "feature": "if: contains(github.ref, '3.7')\n        name: Upload files to unstable 3.7 feed\n        uses: Creepios/sftp-action@v1.0.5\n        with:\n          host: pkg.duet3d.com\n          port: 22\n          username: pkg\n          privateKey: ${{ secrets.PKG_DEPLOY_KEY }}\n          localPath: ./assets\n          remotePath: /var/rrf-pkg/unstable-3.7\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout2/Duet3D__RepRapFirmware/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "Creepios/sftp-action@v1.0.5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 14
+            },
+            "end_point": {
+              "row": 42,
+              "column": 41
+            },
+            "offset_span": {
+              "start": 1213,
+              "end": 1240
+            }
+          },
+          "feature": "Creepios/sftp-action@v1.0.5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

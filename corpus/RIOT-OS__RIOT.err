@@ -1,0 +1,14 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/check-commits.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/check-labels.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/deploy-guides.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/first-contribution.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/labeler.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/pr-ai-disclosure.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/release-test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/static-test.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/sync_codeberg.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/test-guides.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/test-on-iotlab.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/tools-buildtest.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/RIOT-OS__RIOT/.github/workflows/tools-test.yml

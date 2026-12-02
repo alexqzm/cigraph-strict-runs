@@ -1,0 +1,8 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/auto-release.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/ci.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/coverity_scan.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/git-secrets.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/kernel-checks.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/kernel-demos.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/FreeRTOS__FreeRTOS-Kernel/.github/workflows/unit-tests.yml

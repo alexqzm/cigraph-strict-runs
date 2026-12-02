@@ -1,0 +1,11 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/close_threads.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/codeql-analysis.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/deploy_docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/loc.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/lock_threads.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/manual_build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/nightly_build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/nodejs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/release.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/Hypfer__Valetudo/.github/workflows/request.yml

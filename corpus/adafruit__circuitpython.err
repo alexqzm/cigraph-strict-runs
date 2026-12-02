@@ -1,0 +1,24 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/apt_packages/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/external/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/ports/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/ports/espressif/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/ports/nordic/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/ports/zephyr-cp/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/python/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/deps/submodules/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/mpy_cross/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/actions/upload_aws/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/build-board-custom.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/build-boards.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/build-mpy-cross.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/bundle_cron.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/create-website-pr.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/learn_cron.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/notify-on-issue-label.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/pre-commit.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/reports_cron.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/run-tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/run-zephyr-tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/adafruit__circuitpython/.github/workflows/zephyr-autogen-pr.yml

@@ -1,0 +1,5363 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_default_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 398,
+              "end": 423
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 6
+            },
+            "end_point": {
+              "row": 47,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1222,
+              "end": 1247
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "testCdata"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 107,
+              "column": 8
+            },
+            "end_point": {
+              "row": 107,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3407,
+              "end": 3432
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_default_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 398,
+              "end": 423
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_default_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 12
+            },
+            "end_point": {
+              "row": 20,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 404,
+              "end": 423
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_default_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 6
+            },
+            "end_point": {
+              "row": 27,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 565,
+              "end": 658
+            }
+          },
+          "feature": "uses: actions/setup-python@v5\n      with:\n        python-version: '3.12'\n        cache: 'pip'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_default_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 12
+            },
+            "end_point": {
+              "row": 24,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 571,
+              "end": 594
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 6
+            },
+            "end_point": {
+              "row": 47,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1222,
+              "end": 1247
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 12
+            },
+            "end_point": {
+              "row": 47,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1228,
+              "end": 1247
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 51,
+              "column": 6
+            },
+            "end_point": {
+              "row": 55,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 1389,
+              "end": 1512
+            }
+          },
+          "feature": "name: Set up Node.js\n      uses: actions/setup-node@v4\n      with:\n        node-version-file: '.nvmrc'\n        cache: 'npm'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 12
+            },
+            "end_point": {
+              "row": 52,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 1422,
+              "end": 1443
+            }
+          },
+          "feature": "actions/setup-node@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 60,
+              "column": 6
+            },
+            "end_point": {
+              "row": 68,
+              "column": 177
+            },
+            "offset_span": {
+              "start": 1661,
+              "end": 2221
+            }
+          },
+          "feature": "name: Cache PlatformIO\n      uses: actions/cache@v4\n      with:\n        path: |\n              ~/.platformio/.cache\n              ~/.buildcache\n              build_output\n        key: pio-${{ runner.os }}-${{ matrix.environment }}-${{ hashFiles('platformio.ini', '.github/platformio_release.ini.template', 'pio-scripts/output_bins.py') }}-${{ hashFiles('wled00/**', 'usermods/**') }}\n        restore-keys: pio-${{ runner.os }}-${{ matrix.environment }}-${{ hashFiles('platformio.ini', '.github/platformio_release.ini.template', 'pio-scripts/output_bins.py') }}-",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 61,
+              "column": 12
+            },
+            "end_point": {
+              "row": 61,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 1696,
+              "end": 1712
+            }
+          },
+          "feature": "actions/cache@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 6
+            },
+            "end_point": {
+              "row": 73,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 2228,
+              "end": 2351
+            }
+          },
+          "feature": "name: Set up Python\n      uses: actions/setup-python@v5\n      with:\n          python-version: '3.12'\n          cache: 'pip'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 5
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 70,
+              "column": 12
+            },
+            "end_point": {
+              "row": 70,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 2260,
+              "end": 2283
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 95,
+              "column": 6
+            },
+            "end_point": {
+              "row": 100,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 3123,
+              "end": 3321
+            }
+          },
+          "feature": "uses: actions/upload-artifact@v4\n      with:\n        name: ${{ steps.artifact_name.outputs.name }}\n        path: |\n          build_output/release/*.bin\n          build_output/release/*_ESP02*.bin.gz",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 9
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 95,
+              "column": 12
+            },
+            "end_point": {
+              "row": 95,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 3129,
+              "end": 3155
+            }
+          },
+          "feature": "actions/upload-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "testCdata"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 107,
+              "column": 8
+            },
+            "end_point": {
+              "row": 107,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3407,
+              "end": 3432
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "testCdata"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 107,
+              "column": 14
+            },
+            "end_point": {
+              "row": 107,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 3413,
+              "end": 3432
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "testCdata"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 108,
+              "column": 8
+            },
+            "end_point": {
+              "row": 112,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 3441,
+              "end": 3569
+            }
+          },
+          "feature": "name: Use Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version-file: '.nvmrc'\n          cache: 'npm'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/build.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "testCdata"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 109,
+              "column": 14
+            },
+            "end_point": {
+              "row": 109,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 3473,
+              "end": 3494
+            }
+          },
+          "feature": "actions/setup-node@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 53,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1,
+              "end": 1706
+            }
+          },
+          "feature": "name: Deploy Nightly\non:\n  # This can be used to automatically publish nightlies at UTC nighttime\n  schedule:\n    - cron: '0 2 * * *' # run at 2 AM UTC\n  # This can be used to allow manually triggering nightlies from the web interface\n  workflow_dispatch:\n\nenv:\n  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n\njobs:\n  wled_build:\n    uses: ./.github/workflows/build.yml\n  nightly:\n    name: Deploy nightly\n    runs-on: ubuntu-latest\n    needs: wled_build\n    steps:\n      - name: Download artifacts\n        uses: actions/download-artifact@v4\n        with:\n          merge-multiple: true\n      - name: Show Files\n        run: ls -la\n      - name: \"✏️ Generate release changelog\"\n        id: changelog\n        uses: janheinrichmerker/action-github-changelog-generator@v2.4\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v16.0.0\n          output: CHANGELOG_NIGHTLY.md\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'\n      - name: Update Nightly Release\n        uses: andelf/nightly-release@5834076edc55cc05975561c9722043f072ac5c26\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          tag_name: nightly\n          name: 'Development Nightly (unstable) Build $$'\n          prerelease: true\n          body_path: CHANGELOG_NIGHTLY.md\n          files: |\n            *.bin\n            *.bin.gz\n      - name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": [
+            "# This can be used to automatically publish nightlies at UTC nighttime",
+            "# run at 2 AM UTC",
+            "# This can be used to allow manually triggering nightlies from the web interface",
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 14,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 315,
+              "end": 366
+            }
+          },
+          "feature": "  wled_build:\n    uses: ./.github/workflows/build.yml",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 14,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 315,
+              "end": 366
+            }
+          },
+          "feature": "  wled_build:\n    uses: ./.github/workflows/build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 2
+            },
+            "end_point": {
+              "row": 53,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 369,
+              "end": 1706
+            }
+          },
+          "feature": "  nightly:\n    name: Deploy nightly\n    runs-on: ubuntu-latest\n    needs: wled_build\n    steps:\n      - name: Download artifacts\n        uses: actions/download-artifact@v4\n        with:\n          merge-multiple: true\n      - name: Show Files\n        run: ls -la\n      - name: \"✏️ Generate release changelog\"\n        id: changelog\n        uses: janheinrichmerker/action-github-changelog-generator@v2.4\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v16.0.0\n          output: CHANGELOG_NIGHTLY.md\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'\n      - name: Update Nightly Release\n        uses: andelf/nightly-release@5834076edc55cc05975561c9722043f072ac5c26\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          tag_name: nightly\n          name: 'Development Nightly (unstable) Build $$'\n          prerelease: true\n          body_path: CHANGELOG_NIGHTLY.md\n          files: |\n            *.bin\n            *.bin.gz\n      - name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 2
+            },
+            "end_point": {
+              "row": 53,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 369,
+              "end": 1706
+            }
+          },
+          "feature": "  nightly:\n    name: Deploy nightly\n    runs-on: ubuntu-latest\n    needs: wled_build\n    steps:\n      - name: Download artifacts\n        uses: actions/download-artifact@v4\n        with:\n          merge-multiple: true\n      - name: Show Files\n        run: ls -la\n      - name: \"✏️ Generate release changelog\"\n        id: changelog\n        uses: janheinrichmerker/action-github-changelog-generator@v2.4\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v16.0.0\n          output: CHANGELOG_NIGHTLY.md\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'\n      - name: Update Nightly Release\n        uses: andelf/nightly-release@5834076edc55cc05975561c9722043f072ac5c26\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        with:\n          tag_name: nightly\n          name: 'Development Nightly (unstable) Build $$'\n          prerelease: true\n          body_path: CHANGELOG_NIGHTLY.md\n          files: |\n            *.bin\n            *.bin.gz\n      - name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 8
+            },
+            "end_point": {
+              "row": 23,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 471,
+              "end": 583
+            }
+          },
+          "feature": "name: Download artifacts\n        uses: actions/download-artifact@v4\n        with:\n          merge-multiple: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 14
+            },
+            "end_point": {
+              "row": 21,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 510,
+              "end": 538
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 8
+            },
+            "end_point": {
+              "row": 34,
+              "column": 98
+            },
+            "offset_span": {
+              "start": 637,
+              "end": 1075
+            }
+          },
+          "feature": "name: \"✏️ Generate release changelog\"\n        id: changelog\n        uses: janheinrichmerker/action-github-changelog-generator@v2.4\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v16.0.0\n          output: CHANGELOG_NIGHTLY.md\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "janheinrichmerker/action-github-changelog-generator@v2.4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 28,
+              "column": 14
+            },
+            "end_point": {
+              "row": 28,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 715,
+              "end": 771
+            }
+          },
+          "feature": "janheinrichmerker/action-github-changelog-generator@v2.4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 47,
+              "column": 8
+            },
+            "end_point": {
+              "row": 53,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1491,
+              "end": 1706
+            }
+          },
+          "feature": "name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "nightly"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "peter-evans/repository-dispatch@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 48,
+              "column": 14
+            },
+            "end_point": {
+              "row": 48,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 1531,
+              "end": 1565
+            }
+          },
+          "feature": "peter-evans/repository-dispatch@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 13,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 315,
+              "end": 325
+            }
+          },
+          "feature": "wled_build",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 10
+            },
+            "end_point": {
+              "row": 14,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 337,
+              "end": 366
+            }
+          },
+          "feature": "./.github/workflows/build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/nightly.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 138,
+              "end": 1561
+            }
+          },
+          "feature": "      notify:\n        runs-on: ubuntu-latest\n        if: github.event.pull_request.merged == true\n        steps:\n        - name: Get User Permission\n          id: checkAccess\n          uses: actions-cool/check-user-permission@v2\n          with:\n            require: write\n            username: ${{ github.triggering_actor }}\n          env:\n            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        - name: Check User Permission\n          if: steps.checkAccess.outputs.require-result == 'false'\n          run: |\n            echo \"${{ github.triggering_actor }} does not have permissions on this repo.\"\n            echo \"Current permission level is ${{ steps.checkAccess.outputs.user-permission }}\"\n            echo \"Job originally triggered by ${{ github.actor }}\"\n            exit 1\n        - name: Send Discord notification\n          env:\n            PR_NUMBER: ${{ github.event.pull_request.number }}\n            PR_TITLE: ${{ github.event.pull_request.title }}\n            PR_URL: ${{ github.event.pull_request.html_url }}\n            ACTOR: ${{ github.actor }}\n          run: |\n            jq -n \\\n              --arg content \"Pull Request #${PR_NUMBER} \\\"${PR_TITLE}\\\" merged by ${ACTOR}\n            ${PR_URL} . It will be included in the next nightly builds, please test\" \\\n              '{content: $content}' \\\n              | curl -H \"Content-Type: application/json\" -d @- ${{ secrets.DISCORD_WEBHOOK_BETA_TESTERS }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 138,
+              "end": 1561
+            }
+          },
+          "feature": "      notify:\n        runs-on: ubuntu-latest\n        if: github.event.pull_request.merged == true\n        steps:\n        - name: Get User Permission\n          id: checkAccess\n          uses: actions-cool/check-user-permission@v2\n          with:\n            require: write\n            username: ${{ github.triggering_actor }}\n          env:\n            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        - name: Check User Permission\n          if: steps.checkAccess.outputs.require-result == 'false'\n          run: |\n            echo \"${{ github.triggering_actor }} does not have permissions on this repo.\"\n            echo \"Current permission level is ${{ steps.checkAccess.outputs.user-permission }}\"\n            echo \"Job originally triggered by ${{ github.actor }}\"\n            exit 1\n        - name: Send Discord notification\n          env:\n            PR_NUMBER: ${{ github.event.pull_request.number }}\n            PR_TITLE: ${{ github.event.pull_request.title }}\n            PR_URL: ${{ github.event.pull_request.html_url }}\n            ACTOR: ${{ github.actor }}\n          run: |\n            jq -n \\\n              --arg content \"Pull Request #${PR_NUMBER} \\\"${PR_TITLE}\\\" merged by ${ACTOR}\n            ${PR_URL} . It will be included in the next nightly builds, please test\" \\\n              '{content: $content}' \\\n              | curl -H \"Content-Type: application/json\" -d @- ${{ secrets.DISCORD_WEBHOOK_BETA_TESTERS }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 4
+            },
+            "end_point": {
+              "row": 4,
+              "column": 23
+            },
+            "offset_span": {
+              "start": 41,
+              "end": 120
+            }
+          },
+          "feature": "    on:\n      workflow_dispatch:\n      pull_request_target:\n        types: [closed]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 6
+            },
+            "end_point": {
+              "row": 3,
+              "column": 25
+            },
+            "offset_span": {
+              "start": 76,
+              "end": 95
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 10
+            },
+            "end_point": {
+              "row": 25,
+              "column": 18
+            },
+            "offset_span": {
+              "start": 536,
+              "end": 918
+            }
+          },
+          "feature": "name: Check User Permission\n          if: steps.checkAccess.outputs.require-result == 'false'\n          run: |\n            echo \"${{ github.triggering_actor }} does not have permissions on this repo.\"\n            echo \"Current permission level is ${{ steps.checkAccess.outputs.user-permission }}\"\n            echo \"Job originally triggered by ${{ github.actor }}\"\n            exit 1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 113,
+              "fragment": {
+                "Raw": "steps.checkAccess.outputs.user-permission"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 50
+            },
+            "end_point": {
+              "row": 23,
+              "column": 91
+            },
+            "offset_span": {
+              "start": 787,
+              "end": 828
+            }
+          },
+          "feature": "|\n            echo \"${{ github.triggering_actor }} does not have permissions on this repo.\"\n            echo \"Current permission level is ${{ steps.checkAccess.outputs.user-permission }}\"\n            echo \"Job originally triggered by ${{ github.actor }}\"\n            exit 1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 10
+            },
+            "end_point": {
+              "row": 21,
+              "column": 13
+            },
+            "offset_span": {
+              "start": 640,
+              "end": 643
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "template-injection",
+    "desc": "code injection via template expansion",
+    "url": "https://docs.zizmor.sh/audits/#template-injection",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 10
+            },
+            "end_point": {
+              "row": 25,
+              "column": 18
+            },
+            "offset_span": {
+              "start": 536,
+              "end": 918
+            }
+          },
+          "feature": "name: Check User Permission\n          if: steps.checkAccess.outputs.require-result == 'false'\n          run: |\n            echo \"${{ github.triggering_actor }} does not have permissions on this repo.\"\n            echo \"Current permission level is ${{ steps.checkAccess.outputs.user-permission }}\"\n            echo \"Job originally triggered by ${{ github.actor }}\"\n            exit 1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "may expand into attacker-controllable code",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 197,
+              "fragment": {
+                "Raw": "github.actor"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 24,
+              "column": 50
+            },
+            "end_point": {
+              "row": 24,
+              "column": 62
+            },
+            "offset_span": {
+              "start": 883,
+              "end": 895
+            }
+          },
+          "feature": "|\n            echo \"${{ github.triggering_actor }} does not have permissions on this repo.\"\n            echo \"Current permission level is ${{ steps.checkAccess.outputs.user-permission }}\"\n            echo \"Job originally triggered by ${{ github.actor }}\"\n            exit 1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this run block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 10
+            },
+            "end_point": {
+              "row": 21,
+              "column": 13
+            },
+            "offset_span": {
+              "start": 640,
+              "end": 643
+            }
+          },
+          "feature": "run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "replace expression with environment variable",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 10
+            },
+            "end_point": {
+              "row": 18,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 255,
+              "end": 525
+            }
+          },
+          "feature": "name: Get User Permission\n          id: checkAccess\n          uses: actions-cool/check-user-permission@v2\n          with:\n            require: write\n            username: ${{ github.triggering_actor }}\n          env:\n            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/pr-merge.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "notify"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions-cool/check-user-permission@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 16
+            },
+            "end_point": {
+              "row": 13,
+              "column": 53
+            },
+            "offset_span": {
+              "start": 323,
+              "end": 360
+            }
+          },
+          "feature": "actions-cool/check-user-permission@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 1211
+            }
+          },
+          "feature": "name: WLED Release CI\n\non:\n  push:\n    tags:\n      - '*'\n\nenv:\n  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n\njobs:\n  \n  wled_build:\n    uses: ./.github/workflows/build.yml\n    with:\n      release: true\n    \n  release:\n    name: Create Release\n    runs-on: ubuntu-latest\n    needs: wled_build\n    steps:\n    - uses: actions/download-artifact@v4\n      with:\n        merge-multiple: true\n    - name: Create draft release\n      uses: softprops/action-gh-release@v1\n      with:\n        body: \"Release assets uploaded. Release notes pending...\"\n        draft: True\n        files: |\n          *.bin\n          *.bin.gz\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: janheinrichmerker/action-github-changelog-generator@v2.4\n      with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v0.15.0\n          maxIssues: 500\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'       \n    - name: Update release description\n      uses: softprops/action-gh-release@v1\n      with:\n        body: ${{ steps.changelog.outputs.changelog }}\n        draft: True\n\n",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 15,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 118,
+              "end": 199
+            }
+          },
+          "feature": "  wled_build:\n    uses: ./.github/workflows/build.yml\n    with:\n      release: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 15,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 118,
+              "end": 199
+            }
+          },
+          "feature": "  wled_build:\n    uses: ./.github/workflows/build.yml\n    with:\n      release: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 2
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 207,
+              "end": 1211
+            }
+          },
+          "feature": "  release:\n    name: Create Release\n    runs-on: ubuntu-latest\n    needs: wled_build\n    steps:\n    - uses: actions/download-artifact@v4\n      with:\n        merge-multiple: true\n    - name: Create draft release\n      uses: softprops/action-gh-release@v1\n      with:\n        body: \"Release assets uploaded. Release notes pending...\"\n        draft: True\n        files: |\n          *.bin\n          *.bin.gz\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: janheinrichmerker/action-github-changelog-generator@v2.4\n      with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v0.15.0\n          maxIssues: 500\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'       \n    - name: Update release description\n      uses: softprops/action-gh-release@v1\n      with:\n        body: ${{ steps.changelog.outputs.changelog }}\n        draft: True\n\n",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 2
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 207,
+              "end": 1211
+            }
+          },
+          "feature": "  release:\n    name: Create Release\n    runs-on: ubuntu-latest\n    needs: wled_build\n    steps:\n    - uses: actions/download-artifact@v4\n      with:\n        merge-multiple: true\n    - name: Create draft release\n      uses: softprops/action-gh-release@v1\n      with:\n        body: \"Release assets uploaded. Release notes pending...\"\n        draft: True\n        files: |\n          *.bin\n          *.bin.gz\n    - name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: janheinrichmerker/action-github-changelog-generator@v2.4\n      with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v0.15.0\n          maxIssues: 500\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'       \n    - name: Update release description\n      uses: softprops/action-gh-release@v1\n      with:\n        body: ${{ steps.changelog.outputs.changelog }}\n        draft: True\n\n",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 6
+            },
+            "end_point": {
+              "row": 24,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 307,
+              "end": 382
+            }
+          },
+          "feature": "uses: actions/download-artifact@v4\n      with:\n        merge-multiple: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/download-artifact@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 22,
+              "column": 12
+            },
+            "end_point": {
+              "row": 22,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 313,
+              "end": 341
+            }
+          },
+          "feature": "actions/download-artifact@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 18
+            },
+            "offset_span": {
+              "start": 389,
+              "end": 608
+            }
+          },
+          "feature": "name: Create draft release\n      uses: softprops/action-gh-release@v1\n      with:\n        body: \"Release assets uploaded. Release notes pending...\"\n        draft: True\n        files: |\n          *.bin\n          *.bin.gz",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 12
+            },
+            "end_point": {
+              "row": 26,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 428,
+              "end": 458
+            }
+          },
+          "feature": "softprops/action-gh-release@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 98
+            },
+            "offset_span": {
+              "start": 615,
+              "end": 1033
+            }
+          },
+          "feature": "name: \"✏️ Generate release changelog\"\n      id: changelog\n      uses: janheinrichmerker/action-github-changelog-generator@v2.4\n      with:\n          token: ${{ secrets.GITHUB_TOKEN }} \n          sinceTag: v0.15.0\n          maxIssues: 500\n          # Exclude issues that were closed without resolution from changelog\n          excludeLabels: 'stale,wontfix,duplicate,invalid,external,question,use-as-is,not_planned'",
+          "comments": [
+            "# Exclude issues that were closed without resolution from changelog"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "janheinrichmerker/action-github-changelog-generator@v2.4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 12
+            },
+            "end_point": {
+              "row": 35,
+              "column": 68
+            },
+            "offset_span": {
+              "start": 689,
+              "end": 745
+            }
+          },
+          "feature": "janheinrichmerker/action-github-changelog-generator@v2.4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1047,
+              "end": 1211
+            }
+          },
+          "feature": "name: Update release description\n      uses: softprops/action-gh-release@v1\n      with:\n        body: ${{ steps.changelog.outputs.changelog }}\n        draft: True\n\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 12
+            },
+            "end_point": {
+              "row": 43,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1092,
+              "end": 1122
+            }
+          },
+          "feature": "softprops/action-gh-release@v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 32
+            },
+            "offset_span": {
+              "start": 389,
+              "end": 415
+            }
+          },
+          "feature": "name: Create draft release",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 26,
+              "column": 12
+            },
+            "end_point": {
+              "row": 26,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 428,
+              "end": 458
+            }
+          },
+          "feature": "softprops/action-gh-release@v1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 25,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 18
+            },
+            "offset_span": {
+              "start": 389,
+              "end": 608
+            }
+          },
+          "feature": "name: Create draft release\n      uses: softprops/action-gh-release@v1\n      with:\n        body: \"Release assets uploaded. Release notes pending...\"\n        draft: True\n        files: |\n          *.bin\n          *.bin.gz",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "superfluous-actions",
+    "desc": "action functionality is already included by the runner",
+    "url": "https://docs.zizmor.sh/audits/#superfluous-actions",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "name"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 42,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1047,
+              "end": 1079
+            }
+          },
+          "feature": "name: Update release description",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "use `gh release` in a script step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "softprops/action-gh-release@v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 12
+            },
+            "end_point": {
+              "row": 43,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1092,
+              "end": 1122
+            }
+          },
+          "feature": "softprops/action-gh-release@v1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 42,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1047,
+              "end": 1211
+            }
+          },
+          "feature": "name: Update release description\n      uses: softprops/action-gh-release@v1\n      with:\n        body: ${{ steps.changelog.outputs.changelog }}\n        draft: True\n\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 12,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 118,
+              "end": 128
+            }
+          },
+          "feature": "wled_build",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 10
+            },
+            "end_point": {
+              "row": 13,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 140,
+              "end": 169
+            }
+          },
+          "feature": "./.github/workflows/build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/release.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 2
+            },
+            "end_point": {
+              "row": 30,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 106,
+              "end": 1082
+            }
+          },
+          "feature": "  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v9\n        with:\n          days-before-stale: 120\n          days-before-close: 7\n          stale-issue-label: 'stale'\n          stale-pr-label: 'stale'\n          exempt-issue-labels: 'pinned,keep,enhancement,confirmed'\n          exempt-pr-labels: 'pinned,keep,enhancement,confirmed'\n          exempt-all-milestones: true\n          operations-per-run: 1000\n          stale-issue-message: >\n            Hey! This issue has been open for quite some time without any new comments now.\n            It will be closed automatically in a week if no further activity occurs.\n            \n            Thank you for using WLED! ✨\n          stale-pr-message: >\n            Hey! This pull request has been open for quite some time without any new comments now.\n            It will be closed automatically in a week if no further activity occurs.\n            \n            Thank you for contributing to WLED! ❤️\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 2
+            },
+            "end_point": {
+              "row": 30,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 106,
+              "end": 1082
+            }
+          },
+          "feature": "  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v9\n        with:\n          days-before-stale: 120\n          days-before-close: 7\n          stale-issue-label: 'stale'\n          stale-pr-label: 'stale'\n          exempt-issue-labels: 'pinned,keep,enhancement,confirmed'\n          exempt-pr-labels: 'pinned,keep,enhancement,confirmed'\n          exempt-all-milestones: true\n          operations-per-run: 1000\n          stale-issue-message: >\n            Hey! This issue has been open for quite some time without any new comments now.\n            It will be closed automatically in a week if no further activity occurs.\n            \n            Thank you for using WLED! ✨\n          stale-pr-message: >\n            Hey! This pull request has been open for quite some time without any new comments now.\n            It will be closed automatically in a week if no further activity occurs.\n            \n            Thank you for contributing to WLED! ❤️\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 8
+            },
+            "end_point": {
+              "row": 30,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 159,
+              "end": 1082
+            }
+          },
+          "feature": "uses: actions/stale@v9\n        with:\n          days-before-stale: 120\n          days-before-close: 7\n          stale-issue-label: 'stale'\n          stale-pr-label: 'stale'\n          exempt-issue-labels: 'pinned,keep,enhancement,confirmed'\n          exempt-pr-labels: 'pinned,keep,enhancement,confirmed'\n          exempt-all-milestones: true\n          operations-per-run: 1000\n          stale-issue-message: >\n            Hey! This issue has been open for quite some time without any new comments now.\n            It will be closed automatically in a week if no further activity occurs.\n            \n            Thank you for using WLED! ✨\n          stale-pr-message: >\n            Hey! This pull request has been open for quite some time without any new comments now.\n            It will be closed automatically in a week if no further activity occurs.\n            \n            Thank you for contributing to WLED! ❤️\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 14
+            },
+            "end_point": {
+              "row": 10,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 165,
+              "end": 181
+            }
+          },
+          "feature": "actions/stale@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/test.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatch"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 4,
+              "column": 2
+            },
+            "end_point": {
+              "row": 13,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 34,
+              "end": 305
+            }
+          },
+          "feature": "  dispatch:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/test.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatch"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 4,
+              "column": 2
+            },
+            "end_point": {
+              "row": 13,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 34,
+              "end": 305
+            }
+          },
+          "feature": "  dispatch:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/test.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatch"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 7,
+              "column": 8
+            },
+            "end_point": {
+              "row": 13,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 90,
+              "end": 305
+            }
+          },
+          "feature": "name: Repository Dispatch\n        uses: peter-evans/repository-dispatch@v3\n        with:\n          repository: wled/WLED-WebInstaller\n          event-type: release-nightly\n          token: ${{ secrets.PAT_PUBLIC }}\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/test.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "dispatch"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "peter-evans/repository-dispatch@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 14
+            },
+            "end_point": {
+              "row": 8,
+              "column": 48
+            },
+            "offset_span": {
+              "start": 130,
+              "end": 164
+            }
+          },
+          "feature": "peter-evans/repository-dispatch@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_usermod_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 450,
+              "end": 510
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        fetch-depth: 0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 6
+            },
+            "end_point": {
+              "row": 72,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2656,
+              "end": 2681
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 115,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 4267
+            }
+          },
+          "feature": "name: Usermod CI\n\non:\n  pull_request:\n    paths:\n      - usermods/**\n  push:\n    paths:\n      - usermods/**\n\nenv:\n  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n\njobs:\n\n  get_usermod_envs:\n    # Only run for pull requests from forks (not from branches within wled/WLED)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository\n    name: Gather Usermods\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        fetch-depth: 0\n    - name: Get changed usermod build matrix\n      id: envs\n      env:\n        BASE_SHA: ${{ github.event.pull_request.base.sha }}\n      run: |\n        # Usermods whose directories changed in this PR\n        changed=$(git diff --name-only \"$BASE_SHA\" HEAD \\\n          | grep '^usermods/' | cut -d/ -f2 | sort -u || true)\n\n        # Shared override defining the standard build environments\n        default_ini=\"usermods/platformio_override.usermods.ini\"\n\n        matrix='[]'\n        for mod in $changed; do\n          # Skip usermods known to be incompatible: BME68X_v2, pixels_dice_tray, wireguard\n          case \"$mod\" in BME68X_v2|pixels_dice_tray|wireguard) continue ;; esac\n          # Only build usermods that ship a library.json\n          [ -f \"usermods/$mod/library.json\" ] || continue\n\n          # A usermod may provide its own build environments via a sample override;\n          # otherwise the standard environments from the shared override are used.\n          # Either way, the env list comes from the ini file rather than being\n          # duplicated here.\n          sample=\"usermods/$mod/platformio_override.ini.sample\"\n          [ -f \"$sample\" ] && ini=\"$sample\" || ini=\"$default_ini\"\n          envs=$(grep -oE '^\\[env:[^]]+\\]' \"$ini\" | sed 's/^\\[env:\\(.*\\)\\]$/\\1/')\n\n          for env in $envs; do\n            matrix=$(echo \"$matrix\" | jq --arg u \"$mod\" --arg e \"$env\" -c '. + [{usermod: $u, env: $e}]')\n          done\n        done\n        echo \"matrix=$matrix\" >> $GITHUB_OUTPUT\n    outputs:\n      matrix: ${{ steps.envs.outputs.matrix }}\n\n\n  build:\n    # Only run for pull requests from forks (not from branches within wled/WLED)\n    # Skip when no buildable usermods were found (e.g. only non-library changes)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && needs.get_usermod_envs.outputs.matrix != '[]'\n    name: Build (${{ matrix.usermod }} / ${{ matrix.env }})\n    runs-on: ubuntu-latest\n    needs: get_usermod_envs\n    strategy:\n      fail-fast: false\n      matrix:\n        include: ${{ fromJSON(needs.get_usermod_envs.outputs.matrix) }}\n    steps:\n    - uses: actions/checkout@v4\n    - name: Set up Node.js\n      uses: actions/setup-node@v4\n      with:\n        node-version-file: '.nvmrc'\n        cache: 'npm'\n    - run: npm ci\n    - name: Cache PlatformIO\n      uses: actions/cache@v4\n      with:\n        path: |\n              ~/.platformio/.cache\n              ~/.buildcache\n              build_output\n        key: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-${{ hashFiles('wled00/**', 'usermods/**') }}\n        restore-keys: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-\n    - name: Set up Python\n      uses: actions/setup-python@v5\n      with:\n          python-version: '3.12'\n          cache: 'pip'\n    - name: Install PlatformIO\n      run: pip install -r requirements.txt\n    - name: Configure build environment\n      env:\n        USERMOD: ${{ matrix.usermod }}\n      run: |\n        # Use the usermod's own override when it provides one, otherwise apply\n        # the shared usermods override with this usermod enabled.\n        sample=\"usermods/${USERMOD}/platformio_override.ini.sample\"\n        if [ -f \"$sample\" ]; then\n          cp -v \"$sample\" platformio_override.ini\n        else\n          cp -v usermods/platformio_override.usermods.ini platformio_override.ini\n          echo >> platformio_override.ini\n          echo \"custom_usermods = ${USERMOD}\" >> platformio_override.ini\n        fi\n        cat platformio_override.ini\n\n    - name: Build firmware\n      env:\n        BUILD_ENV: ${{ matrix.env }}\n      run: pio run -e \"$BUILD_ENV\"\n",
+          "comments": [
+            "# Only run for pull requests from forks (not from branches within wled/WLED)",
+            "# Only run for pull requests from forks (not from branches within wled/WLED)",
+            "# Skip when no buildable usermods were found (e.g. only non-library changes)"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_usermod_envs"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 2
+            },
+            "end_point": {
+              "row": 57,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 167,
+              "end": 2064
+            }
+          },
+          "feature": "  get_usermod_envs:\n    # Only run for pull requests from forks (not from branches within wled/WLED)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository\n    name: Gather Usermods\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        fetch-depth: 0\n    - name: Get changed usermod build matrix\n      id: envs\n      env:\n        BASE_SHA: ${{ github.event.pull_request.base.sha }}\n      run: |\n        # Usermods whose directories changed in this PR\n        changed=$(git diff --name-only \"$BASE_SHA\" HEAD \\\n          | grep '^usermods/' | cut -d/ -f2 | sort -u || true)\n\n        # Shared override defining the standard build environments\n        default_ini=\"usermods/platformio_override.usermods.ini\"\n\n        matrix='[]'\n        for mod in $changed; do\n          # Skip usermods known to be incompatible: BME68X_v2, pixels_dice_tray, wireguard\n          case \"$mod\" in BME68X_v2|pixels_dice_tray|wireguard) continue ;; esac\n          # Only build usermods that ship a library.json\n          [ -f \"usermods/$mod/library.json\" ] || continue\n\n          # A usermod may provide its own build environments via a sample override;\n          # otherwise the standard environments from the shared override are used.\n          # Either way, the env list comes from the ini file rather than being\n          # duplicated here.\n          sample=\"usermods/$mod/platformio_override.ini.sample\"\n          [ -f \"$sample\" ] && ini=\"$sample\" || ini=\"$default_ini\"\n          envs=$(grep -oE '^\\[env:[^]]+\\]' \"$ini\" | sed 's/^\\[env:\\(.*\\)\\]$/\\1/')\n\n          for env in $envs; do\n            matrix=$(echo \"$matrix\" | jq --arg u \"$mod\" --arg e \"$env\" -c '. + [{usermod: $u, env: $e}]')\n          done\n        done\n        echo \"matrix=$matrix\" >> $GITHUB_OUTPUT\n    outputs:\n      matrix: ${{ steps.envs.outputs.matrix }}",
+          "comments": [
+            "# Only run for pull requests from forks (not from branches within wled/WLED)"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_usermod_envs"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 2
+            },
+            "end_point": {
+              "row": 57,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 167,
+              "end": 2064
+            }
+          },
+          "feature": "  get_usermod_envs:\n    # Only run for pull requests from forks (not from branches within wled/WLED)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository\n    name: Gather Usermods\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        fetch-depth: 0\n    - name: Get changed usermod build matrix\n      id: envs\n      env:\n        BASE_SHA: ${{ github.event.pull_request.base.sha }}\n      run: |\n        # Usermods whose directories changed in this PR\n        changed=$(git diff --name-only \"$BASE_SHA\" HEAD \\\n          | grep '^usermods/' | cut -d/ -f2 | sort -u || true)\n\n        # Shared override defining the standard build environments\n        default_ini=\"usermods/platformio_override.usermods.ini\"\n\n        matrix='[]'\n        for mod in $changed; do\n          # Skip usermods known to be incompatible: BME68X_v2, pixels_dice_tray, wireguard\n          case \"$mod\" in BME68X_v2|pixels_dice_tray|wireguard) continue ;; esac\n          # Only build usermods that ship a library.json\n          [ -f \"usermods/$mod/library.json\" ] || continue\n\n          # A usermod may provide its own build environments via a sample override;\n          # otherwise the standard environments from the shared override are used.\n          # Either way, the env list comes from the ini file rather than being\n          # duplicated here.\n          sample=\"usermods/$mod/platformio_override.ini.sample\"\n          [ -f \"$sample\" ] && ini=\"$sample\" || ini=\"$default_ini\"\n          envs=$(grep -oE '^\\[env:[^]]+\\]' \"$ini\" | sed 's/^\\[env:\\(.*\\)\\]$/\\1/')\n\n          for env in $envs; do\n            matrix=$(echo \"$matrix\" | jq --arg u \"$mod\" --arg e \"$env\" -c '. + [{usermod: $u, env: $e}]')\n          done\n        done\n        echo \"matrix=$matrix\" >> $GITHUB_OUTPUT\n    outputs:\n      matrix: ${{ steps.envs.outputs.matrix }}",
+          "comments": [
+            "# Only run for pull requests from forks (not from branches within wled/WLED)"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 60,
+              "column": 2
+            },
+            "end_point": {
+              "row": 115,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2069,
+              "end": 4267
+            }
+          },
+          "feature": "  build:\n    # Only run for pull requests from forks (not from branches within wled/WLED)\n    # Skip when no buildable usermods were found (e.g. only non-library changes)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && needs.get_usermod_envs.outputs.matrix != '[]'\n    name: Build (${{ matrix.usermod }} / ${{ matrix.env }})\n    runs-on: ubuntu-latest\n    needs: get_usermod_envs\n    strategy:\n      fail-fast: false\n      matrix:\n        include: ${{ fromJSON(needs.get_usermod_envs.outputs.matrix) }}\n    steps:\n    - uses: actions/checkout@v4\n    - name: Set up Node.js\n      uses: actions/setup-node@v4\n      with:\n        node-version-file: '.nvmrc'\n        cache: 'npm'\n    - run: npm ci\n    - name: Cache PlatformIO\n      uses: actions/cache@v4\n      with:\n        path: |\n              ~/.platformio/.cache\n              ~/.buildcache\n              build_output\n        key: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-${{ hashFiles('wled00/**', 'usermods/**') }}\n        restore-keys: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-\n    - name: Set up Python\n      uses: actions/setup-python@v5\n      with:\n          python-version: '3.12'\n          cache: 'pip'\n    - name: Install PlatformIO\n      run: pip install -r requirements.txt\n    - name: Configure build environment\n      env:\n        USERMOD: ${{ matrix.usermod }}\n      run: |\n        # Use the usermod's own override when it provides one, otherwise apply\n        # the shared usermods override with this usermod enabled.\n        sample=\"usermods/${USERMOD}/platformio_override.ini.sample\"\n        if [ -f \"$sample\" ]; then\n          cp -v \"$sample\" platformio_override.ini\n        else\n          cp -v usermods/platformio_override.usermods.ini platformio_override.ini\n          echo >> platformio_override.ini\n          echo \"custom_usermods = ${USERMOD}\" >> platformio_override.ini\n        fi\n        cat platformio_override.ini\n\n    - name: Build firmware\n      env:\n        BUILD_ENV: ${{ matrix.env }}\n      run: pio run -e \"$BUILD_ENV\"\n",
+          "comments": [
+            "# Only run for pull requests from forks (not from branches within wled/WLED)",
+            "# Skip when no buildable usermods were found (e.g. only non-library changes)"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 60,
+              "column": 2
+            },
+            "end_point": {
+              "row": 115,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2069,
+              "end": 4267
+            }
+          },
+          "feature": "  build:\n    # Only run for pull requests from forks (not from branches within wled/WLED)\n    # Skip when no buildable usermods were found (e.g. only non-library changes)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && needs.get_usermod_envs.outputs.matrix != '[]'\n    name: Build (${{ matrix.usermod }} / ${{ matrix.env }})\n    runs-on: ubuntu-latest\n    needs: get_usermod_envs\n    strategy:\n      fail-fast: false\n      matrix:\n        include: ${{ fromJSON(needs.get_usermod_envs.outputs.matrix) }}\n    steps:\n    - uses: actions/checkout@v4\n    - name: Set up Node.js\n      uses: actions/setup-node@v4\n      with:\n        node-version-file: '.nvmrc'\n        cache: 'npm'\n    - run: npm ci\n    - name: Cache PlatformIO\n      uses: actions/cache@v4\n      with:\n        path: |\n              ~/.platformio/.cache\n              ~/.buildcache\n              build_output\n        key: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-${{ hashFiles('wled00/**', 'usermods/**') }}\n        restore-keys: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-\n    - name: Set up Python\n      uses: actions/setup-python@v5\n      with:\n          python-version: '3.12'\n          cache: 'pip'\n    - name: Install PlatformIO\n      run: pip install -r requirements.txt\n    - name: Configure build environment\n      env:\n        USERMOD: ${{ matrix.usermod }}\n      run: |\n        # Use the usermod's own override when it provides one, otherwise apply\n        # the shared usermods override with this usermod enabled.\n        sample=\"usermods/${USERMOD}/platformio_override.ini.sample\"\n        if [ -f \"$sample\" ]; then\n          cp -v \"$sample\" platformio_override.ini\n        else\n          cp -v usermods/platformio_override.usermods.ini platformio_override.ini\n          echo >> platformio_override.ini\n          echo \"custom_usermods = ${USERMOD}\" >> platformio_override.ini\n        fi\n        cat platformio_override.ini\n\n    - name: Build firmware\n      env:\n        BUILD_ENV: ${{ matrix.env }}\n      run: pio run -e \"$BUILD_ENV\"\n",
+          "comments": [
+            "# Only run for pull requests from forks (not from branches within wled/WLED)",
+            "# Skip when no buildable usermods were found (e.g. only non-library changes)"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_usermod_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 450,
+              "end": 510
+            }
+          },
+          "feature": "uses: actions/checkout@v4\n      with:\n        fetch-depth: 0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "get_usermod_envs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 12
+            },
+            "end_point": {
+              "row": 21,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 456,
+              "end": 475
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 6
+            },
+            "end_point": {
+              "row": 72,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2656,
+              "end": 2681
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 12
+            },
+            "end_point": {
+              "row": 72,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2662,
+              "end": 2681
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 73,
+              "column": 6
+            },
+            "end_point": {
+              "row": 77,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 2688,
+              "end": 2811
+            }
+          },
+          "feature": "name: Set up Node.js\n      uses: actions/setup-node@v4\n      with:\n        node-version-file: '.nvmrc'\n        cache: 'npm'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-node@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 74,
+              "column": 12
+            },
+            "end_point": {
+              "row": 74,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 2721,
+              "end": 2742
+            }
+          },
+          "feature": "actions/setup-node@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 79,
+              "column": 6
+            },
+            "end_point": {
+              "row": 87,
+              "column": 126
+            },
+            "offset_span": {
+              "start": 2836,
+              "end": 3294
+            }
+          },
+          "feature": "name: Cache PlatformIO\n      uses: actions/cache@v4\n      with:\n        path: |\n              ~/.platformio/.cache\n              ~/.buildcache\n              build_output\n        key: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-${{ hashFiles('wled00/**', 'usermods/**') }}\n        restore-keys: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('platformio.ini', 'pio-scripts/output_bins.py') }}-",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/cache@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 80,
+              "column": 12
+            },
+            "end_point": {
+              "row": 80,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 2871,
+              "end": 2887
+            }
+          },
+          "feature": "actions/cache@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 6
+            },
+            "end_point": {
+              "row": 92,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 3301,
+              "end": 3424
+            }
+          },
+          "feature": "name: Set up Python\n      uses: actions/setup-python@v5\n      with:\n          python-version: '3.12'\n          cache: 'pip'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/usermods.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 89,
+              "column": 12
+            },
+            "end_point": {
+              "row": 89,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 3333,
+              "end": 3356
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/wled-ci.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 11,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 78,
+              "end": 130
+            }
+          },
+          "feature": "  wled_build:\n    uses: ./.github/workflows/build.yml\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/wled-ci.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 11,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 78,
+              "end": 130
+            }
+          },
+          "feature": "  wled_build:\n    uses: ./.github/workflows/build.yml\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "self-repository",
+    "desc": "use GitHub's dedicated self-repository syntax",
+    "url": "https://docs.zizmor.sh/audits/#self-repository",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/wled-ci.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 9,
+              "column": 2
+            },
+            "end_point": {
+              "row": 9,
+              "column": 12
+            },
+            "offset_span": {
+              "start": 78,
+              "end": 88
+            }
+          },
+          "feature": "wled_build",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/wled-ci.yml"
+            }
+          },
+          "annotation": "use '$/...' instead of './...'",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "wled_build"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "./.github/workflows/build.yml"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 10,
+              "column": 10
+            },
+            "end_point": {
+              "row": 10,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 100,
+              "end": 129
+            }
+          },
+          "feature": "./.github/workflows/build.yml",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "rewrite './...' to '$/...'",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/holdout/wled__WLED/.github/workflows/wled-ci.yml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

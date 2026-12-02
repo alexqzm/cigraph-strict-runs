@@ -1,0 +1,6 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/arendst__Tasmota/.github/workflows/Tasmota_build_devel.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/arendst__Tasmota/.github/workflows/Tasmota_build_master.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/arendst__Tasmota/.github/workflows/build_all_the_things.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/arendst__Tasmota/.github/workflows/copy_change.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/arendst__Tasmota/.github/workflows/stale-actions.yml

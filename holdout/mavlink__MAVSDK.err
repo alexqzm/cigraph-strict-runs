@@ -1,0 +1,11 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/docker-pr-cleanup.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/docker.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/docs_deploy.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/fuzzing.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/kotlin.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/linux.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/macos.yml
+ WARN audit:audit{ident="github-env" input=Workflow(file:///tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/pypi.yml)}: zizmor::audit::github_env: 'python' (python) shell not supported when evaluating usage of GITHUB_ENV
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/pypi.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout/mavlink__MAVSDK/.github/workflows/windows.yml

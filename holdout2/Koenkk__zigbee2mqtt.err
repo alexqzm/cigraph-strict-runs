@@ -1,0 +1,11 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/dependabot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ci.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/dependency-review.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/fail-pr-to-master.yaml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/ghcr-cleanup.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/issue_bot.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/merge-master-to-dev.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/release-please.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/stale.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/holdout2/Koenkk__zigbee2mqtt/.github/workflows/update-dependency.yml

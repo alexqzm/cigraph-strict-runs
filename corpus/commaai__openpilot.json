@@ -1,0 +1,5287 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 6
+            },
+            "end_point": {
+              "row": 17,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 240,
+              "end": 320
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    # Label PRs",
+          "comments": [
+            "# Label PRs"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 3,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 18,
+              "end": 95
+            }
+          },
+          "feature": "on:\n  pull_request_target:\n    types: [opened, reopened, synchronize, edited]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 2
+            },
+            "end_point": {
+              "row": 2,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 24,
+              "end": 43
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 6
+            },
+            "end_point": {
+              "row": 17,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 240,
+              "end": 320
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        submodules: false\n\n    # Label PRs",
+          "comments": [
+            "# Label PRs"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 12
+            },
+            "end_point": {
+              "row": 13,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 246,
+              "end": 265
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 327,
+              "end": 460
+            }
+          },
+          "feature": "uses: actions/labeler@v6\n      with:\n        dot: true\n        configuration-path: .github/labeler.yaml\n\n    # Check PR target branch",
+          "comments": [
+            "# Check PR target branch"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/auto_pr_review.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "labeler"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/labeler@v6"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 12
+            },
+            "end_point": {
+              "row": 18,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 333,
+              "end": 351
+            }
+          },
+          "feature": "actions/labeler@v6",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 384,
+              "end": 550
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        path: openpilot-base\n        sparse-checkout: openpilot/tools/lib/pr_comment.py\n        sparse-checkout-cone-mode: false",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 4,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 19,
+              "end": 88
+            }
+          },
+          "feature": "on:\n  pull_request_target:\n    types: [opened, synchronize, reopened]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 3,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 25,
+              "end": 44
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 384,
+              "end": 550
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        path: openpilot-base\n        sparse-checkout: openpilot/tools/lib/pr_comment.py\n        sparse-checkout-cone-mode: false",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/diff_report.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 12
+            },
+            "end_point": {
+              "row": 19,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 390,
+              "end": 409
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1046,
+              "end": 1071
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 46,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1212,
+              "end": 1460
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      if: github.ref == 'refs/heads/master' && github.repository == 'commaai/openpilot'\n      with:\n        path: openpilot-docs\n        ssh-key: ${{ secrets.OPENPILOT_DOCS_KEY }}\n        repository: commaai/openpilot-docs",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 2
+            },
+            "end_point": {
+              "row": 70,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 598,
+              "end": 2059
+            }
+          },
+          "feature": "  docs:\n    name: build docs\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    #- uses: commaai/timeout@v1  # TODO: figure out how to re-enable this. uv download is super slow right now...\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n\n    # Build\n    - name: Build docs\n      run: ./tools/op.sh docs --build\n\n    # Push to docs.comma.ai\n    - uses: actions/checkout@v7\n      if: github.ref == 'refs/heads/master' && github.repository == 'commaai/openpilot'\n      with:\n        path: openpilot-docs\n        ssh-key: ${{ secrets.OPENPILOT_DOCS_KEY }}\n        repository: commaai/openpilot-docs\n    - name: Push\n      if: github.ref == 'refs/heads/master' && github.repository == 'commaai/openpilot'\n      run: |\n        set -x\n\n        source tools/release/identity.sh\n\n        cd openpilot-docs\n        git checkout --orphan tmp\n        git rm -rf .\n\n        # copy over docs\n        cp -r ../docs/_site/ docs/\n\n        # GitHub pages config\n        touch docs/.nojekyll\n        echo -n docs.comma.ai > docs/CNAME\n\n        git add -f .\n        git commit -m \"build docs\"\n\n        # docs live in different repo to not bloat openpilot's full clone size\n        git push -f origin tmp:gh-pages\n",
+          "comments": [
+            "#- uses: commaai/timeout@v1  # TODO: figure out how to re-enable this. uv download is super slow right now...",
+            "# Build",
+            "# Push to docs.comma.ai"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 2
+            },
+            "end_point": {
+              "row": 70,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 598,
+              "end": 2059
+            }
+          },
+          "feature": "  docs:\n    name: build docs\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    #- uses: commaai/timeout@v1  # TODO: figure out how to re-enable this. uv download is super slow right now...\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n\n    # Build\n    - name: Build docs\n      run: ./tools/op.sh docs --build\n\n    # Push to docs.comma.ai\n    - uses: actions/checkout@v7\n      if: github.ref == 'refs/heads/master' && github.repository == 'commaai/openpilot'\n      with:\n        path: openpilot-docs\n        ssh-key: ${{ secrets.OPENPILOT_DOCS_KEY }}\n        repository: commaai/openpilot-docs\n    - name: Push\n      if: github.ref == 'refs/heads/master' && github.repository == 'commaai/openpilot'\n      run: |\n        set -x\n\n        source tools/release/identity.sh\n\n        cd openpilot-docs\n        git checkout --orphan tmp\n        git rm -rf .\n\n        # copy over docs\n        cp -r ../docs/_site/ docs/\n\n        # GitHub pages config\n        touch docs/.nojekyll\n        echo -n docs.comma.ai > docs/CNAME\n\n        git add -f .\n        git commit -m \"build docs\"\n\n        # docs live in different repo to not bloat openpilot's full clone size\n        git push -f origin tmp:gh-pages\n",
+          "comments": [
+            "#- uses: commaai/timeout@v1  # TODO: figure out how to re-enable this. uv download is super slow right now...",
+            "# Build",
+            "# Push to docs.comma.ai"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 6
+            },
+            "end_point": {
+              "row": 33,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1046,
+              "end": 1071
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 12
+            },
+            "end_point": {
+              "row": 33,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1052,
+              "end": 1071
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 6
+            },
+            "end_point": {
+              "row": 46,
+              "column": 42
+            },
+            "offset_span": {
+              "start": 1212,
+              "end": 1460
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      if: github.ref == 'refs/heads/master' && github.repository == 'commaai/openpilot'\n      with:\n        path: openpilot-docs\n        ssh-key: ${{ secrets.OPENPILOT_DOCS_KEY }}\n        repository: commaai/openpilot-docs",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/docs.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "docs"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 41,
+              "column": 12
+            },
+            "end_point": {
+              "row": 41,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1218,
+              "end": 1237
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 6
+            },
+            "end_point": {
+              "row": 76,
+              "column": 60
+            },
+            "offset_span": {
+              "start": 2399,
+              "end": 2584
+            }
+          },
+          "feature": "name: Checkout repository\n      if: steps.check_comment.outputs.result == 'true'\n      uses: actions/checkout@v7\n      with:\n        ref: refs/pull/${{ github.event.issue.number }}/head",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 4,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 20,
+              "end": 69
+            }
+          },
+          "feature": "on:\n  issue_comment:\n    types: [created, edited]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "issue_comment is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "issue_comment"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 3,
+              "column": 15
+            },
+            "offset_span": {
+              "start": 26,
+              "end": 39
+            }
+          },
+          "feature": "issue_comment",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cleanup-branches"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 8
+            },
+            "end_point": {
+              "row": 43,
+              "column": 13
+            },
+            "offset_span": {
+              "start": 182,
+              "end": 1501
+            }
+          },
+          "feature": "name: Delete stale Jenkins branches\n        uses: actions/github-script@v9\n        with:\n          script: |\n            const cutoff = Date.now() - 24 * 60 * 60 * 1000;\n            const prefixes = ['tmp-jenkins', '__jenkins'];\n\n            for await (const response of github.paginate.iterator(github.rest.repos.listBranches, {\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              per_page: 100,\n            })) {\n              for (const branch of response.data) {\n                if (!prefixes.some(p => branch.name.startsWith(p))) continue;\n\n                const { data: commit } = await github.rest.repos.getCommit({\n                  owner: context.repo.owner,\n                  repo: context.repo.repo,\n                  ref: branch.commit.sha,\n                });\n\n                const commitDate = new Date(commit.commit.committer.date).getTime();\n                if (commitDate < cutoff) {\n                  console.log(`Deleting branch: ${branch.name} (last commit: ${commit.commit.committer.date})`);\n                  await github.rest.git.deleteRef({\n                    owner: context.repo.owner,\n                    repo: context.repo.repo,\n                    ref: `heads/${branch.name}`,\n                  });\n                }\n              }\n            }",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cleanup-branches"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 14
+            },
+            "end_point": {
+              "row": 13,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 232,
+              "end": 256
+            }
+          },
+          "feature": "actions/github-script@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 52,
+              "column": 6
+            },
+            "end_point": {
+              "row": 70,
+              "column": 29
+            },
+            "offset_span": {
+              "start": 1670,
+              "end": 2391
+            }
+          },
+          "feature": "name: Check for trigger phrase\n      id: check_comment\n      uses: actions/github-script@v9\n      with:\n        script: |\n          const triggerPhrase = \"trigger-jenkins\";\n          const comment = context.payload.comment.body;\n          const commenter = context.payload.comment.user.login;\n\n          const { data: permissions } = await github.rest.repos.getCollaboratorPermissionLevel({\n            owner: context.repo.owner,\n            repo: context.repo.repo,\n            username: commenter\n          });\n\n          const hasWriteAccess = permissions.permission === 'write' || permissions.permission === 'admin';\n\n          return (hasWriteAccess && comment.includes(triggerPhrase));\n        result-encoding: json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 12
+            },
+            "end_point": {
+              "row": 54,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 1737,
+              "end": 1761
+            }
+          },
+          "feature": "actions/github-script@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 72,
+              "column": 6
+            },
+            "end_point": {
+              "row": 76,
+              "column": 60
+            },
+            "offset_span": {
+              "start": 2399,
+              "end": 2584
+            }
+          },
+          "feature": "name: Checkout repository\n      if: steps.check_comment.outputs.result == 'true'\n      uses: actions/checkout@v7\n      with:\n        ref: refs/pull/${{ github.event.issue.number }}/head",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 74,
+              "column": 12
+            },
+            "end_point": {
+              "row": 74,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2492,
+              "end": 2511
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 86,
+              "column": 6
+            },
+            "end_point": {
+              "row": 96,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 3007,
+              "end": 3363
+            }
+          },
+          "feature": "name: Delete trigger comment\n      if: steps.check_comment.outputs.result == 'true' && always()\n      uses: actions/github-script@v9\n      with:\n        script: |\n          await github.rest.issues.deleteComment({\n            owner: context.repo.owner,\n            repo: context.repo.repo,\n            comment_id: context.payload.comment.id,\n          });\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/jenkins-pr-trigger.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "scan-comments"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 3
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 12
+            },
+            "end_point": {
+              "row": 88,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 3115,
+              "end": 3139
+            }
+          },
+          "feature": "actions/github-script@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/release.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_masterci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 814,
+              "end": 953
+            }
+          },
+          "feature": "uses: actions/checkout@v4 # checkout version > v4 breaks nightly release script\n      with:\n        submodules: true\n        fetch-depth: 0",
+          "comments": [
+            "# checkout version > v4 breaks nightly release script"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/release.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/release.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_masterci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 6
+            },
+            "end_point": {
+              "row": 32,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 814,
+              "end": 953
+            }
+          },
+          "feature": "uses: actions/checkout@v4 # checkout version > v4 breaks nightly release script\n      with:\n        submodules: true\n        fetch-depth: 0",
+          "comments": [
+            "# checkout version > v4 breaks nightly release script"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/release.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_masterci"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 12
+            },
+            "end_point": {
+              "row": 29,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 820,
+              "end": 839
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": [
+            "# checkout version > v4 breaks nightly release script"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "package_updates"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 583,
+              "end": 645
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 128,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 4152
+            }
+          },
+          "feature": "name: repo maintenance\n\non:\n  schedule:\n    - cron: \"0 14 * * 1\" # every Monday at 2am UTC (6am PST)\n  pull_request:\n    types: [closed]\n  workflow_dispatch:\n\nenv:\n  PYTHONPATH: ${{ github.workspace }}\n  GIT_CONFIG_COUNT: 1\n  GIT_CONFIG_KEY_0: lfs.fetchexclude\n  GIT_CONFIG_VALUE_0: openpilot/selfdrive/modeld/models/big_driving_tinygrad.pkl\n\njobs:\n  package_updates:\n    name: package_updates\n    runs-on: ubuntu-latest\n    if: >-\n      github.repository == 'commaai/openpilot' &&\n      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')\n    steps:\n    - uses: actions/checkout@v7\n      with:\n        submodules: true\n    - run: ./tools/op.sh setup\n    - name: uv lock\n      run: uv lock --upgrade\n    - name: uv pip tree\n      id: pip_tree\n      run: |\n        echo 'PIP_TREE<<EOF' >> $GITHUB_OUTPUT\n        uv pip tree >> $GITHUB_OUTPUT\n        echo 'EOF' >> $GITHUB_OUTPUT\n    - name: venv size\n      id: venv_size\n      run: |\n        echo 'VENV_SIZE<<EOF' >> $GITHUB_OUTPUT\n        echo \"Total: $(du -sh .venv | cut -f1)\" >> $GITHUB_OUTPUT\n        echo \"\" >> $GITHUB_OUTPUT\n        echo \"Top 10 by size:\" >> $GITHUB_OUTPUT\n        du -sh .venv/lib/python*/site-packages/* 2>/dev/null \\\n          | grep -v '\\.dist-info' \\\n          | grep -v '__pycache__' \\\n          | sort -rh \\\n          | head -10 \\\n          | while IFS=$'\\t' read size path; do echo \"$size  ${path##*/}\"; done >> $GITHUB_OUTPUT\n        echo 'EOF' >> $GITHUB_OUTPUT\n    - name: bump submodules\n      run: |\n        git submodule update --remote\n        git add .\n    - name: update car docs\n      run: |\n        python openpilot/selfdrive/car/docs.py\n        git add docs/CARS.md\n    - name: Create Pull Request\n      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1\n      with:\n        author: Vehicle Researcher <user@comma.ai>\n        token: ${{ secrets.ACTIONS_CREATE_PR_PAT }}\n        commit-message: Update Python packages\n        title: '[bot] Update Python packages'\n        branch: auto-package-updates\n        base: master\n        delete-branch: true\n        body: |\n          Automatic PR from repo-maintenance -> package_updates\n\n          ```\n          $ du -sh .venv && du -sh .venv/lib/python*/site-packages/* | sort -rh | head -10\n          ${{ steps.venv_size.outputs.VENV_SIZE }}\n          ```\n\n          ```\n          $ uv pip tree\n          ${{ steps.pip_tree.outputs.PIP_TREE }}\n          ```\n        labels: bot\n\n  cleanup_closed_branches:\n    if: github.repository == 'commaai/openpilot' && github.event_name == 'pull_request'\n    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n      pull-requests: read\n    steps:\n      - uses: actions/github-script@v9\n        with:\n          script: |\n            const { owner, repo } = context.repo;\n            const upstream = `${owner}/${repo}`;\n\n            const closed = context.payload.pull_request;\n            if (closed) {\n              if (closed.head.repo?.full_name === upstream) {\n                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${closed.head.ref}` }).catch(console.log);\n              }\n              return;\n            }\n\n            for await (const response of github.paginate.iterator(github.rest.pulls.list, {\n              owner,\n              repo,\n              state: 'closed',\n              per_page: 100,\n            })) {\n              for (const pr of response.data) {\n                if (pr.head.repo?.full_name !== upstream) continue;\n\n                const branch = pr.head.ref;\n                try {\n                  await github.rest.git.deleteRef({\n                    owner,\n                    repo,\n                    ref: `heads/${branch}`,\n                  });\n                  console.log(`Deleted branch ${branch} (PR #${pr.number})`);\n                } catch (error) {\n                  if (error.status === 422 || error.status === 403) {\n                    console.log(`Skipping branch ${branch} (PR #${pr.number}): ${error.message}`);\n                    continue;\n                  }\n                  throw error;\n                }\n              }\n            }\n",
+          "comments": [
+            "# every Monday at 2am UTC (6am PST)"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "package_updates"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 79,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 351,
+              "end": 2468
+            }
+          },
+          "feature": "  package_updates:\n    name: package_updates\n    runs-on: ubuntu-latest\n    if: >-\n      github.repository == 'commaai/openpilot' &&\n      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')\n    steps:\n    - uses: actions/checkout@v7\n      with:\n        submodules: true\n    - run: ./tools/op.sh setup\n    - name: uv lock\n      run: uv lock --upgrade\n    - name: uv pip tree\n      id: pip_tree\n      run: |\n        echo 'PIP_TREE<<EOF' >> $GITHUB_OUTPUT\n        uv pip tree >> $GITHUB_OUTPUT\n        echo 'EOF' >> $GITHUB_OUTPUT\n    - name: venv size\n      id: venv_size\n      run: |\n        echo 'VENV_SIZE<<EOF' >> $GITHUB_OUTPUT\n        echo \"Total: $(du -sh .venv | cut -f1)\" >> $GITHUB_OUTPUT\n        echo \"\" >> $GITHUB_OUTPUT\n        echo \"Top 10 by size:\" >> $GITHUB_OUTPUT\n        du -sh .venv/lib/python*/site-packages/* 2>/dev/null \\\n          | grep -v '\\.dist-info' \\\n          | grep -v '__pycache__' \\\n          | sort -rh \\\n          | head -10 \\\n          | while IFS=$'\\t' read size path; do echo \"$size  ${path##*/}\"; done >> $GITHUB_OUTPUT\n        echo 'EOF' >> $GITHUB_OUTPUT\n    - name: bump submodules\n      run: |\n        git submodule update --remote\n        git add .\n    - name: update car docs\n      run: |\n        python openpilot/selfdrive/car/docs.py\n        git add docs/CARS.md\n    - name: Create Pull Request\n      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1\n      with:\n        author: Vehicle Researcher <user@comma.ai>\n        token: ${{ secrets.ACTIONS_CREATE_PR_PAT }}\n        commit-message: Update Python packages\n        title: '[bot] Update Python packages'\n        branch: auto-package-updates\n        base: master\n        delete-branch: true\n        body: |\n          Automatic PR from repo-maintenance -> package_updates\n\n          ```\n          $ du -sh .venv && du -sh .venv/lib/python*/site-packages/* | sort -rh | head -10\n          ${{ steps.venv_size.outputs.VENV_SIZE }}\n          ```\n\n          ```\n          $ uv pip tree\n          ${{ steps.pip_tree.outputs.PIP_TREE }}\n          ```\n        labels: bot",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "package_updates"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 16,
+              "column": 2
+            },
+            "end_point": {
+              "row": 79,
+              "column": 19
+            },
+            "offset_span": {
+              "start": 351,
+              "end": 2468
+            }
+          },
+          "feature": "  package_updates:\n    name: package_updates\n    runs-on: ubuntu-latest\n    if: >-\n      github.repository == 'commaai/openpilot' &&\n      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')\n    steps:\n    - uses: actions/checkout@v7\n      with:\n        submodules: true\n    - run: ./tools/op.sh setup\n    - name: uv lock\n      run: uv lock --upgrade\n    - name: uv pip tree\n      id: pip_tree\n      run: |\n        echo 'PIP_TREE<<EOF' >> $GITHUB_OUTPUT\n        uv pip tree >> $GITHUB_OUTPUT\n        echo 'EOF' >> $GITHUB_OUTPUT\n    - name: venv size\n      id: venv_size\n      run: |\n        echo 'VENV_SIZE<<EOF' >> $GITHUB_OUTPUT\n        echo \"Total: $(du -sh .venv | cut -f1)\" >> $GITHUB_OUTPUT\n        echo \"\" >> $GITHUB_OUTPUT\n        echo \"Top 10 by size:\" >> $GITHUB_OUTPUT\n        du -sh .venv/lib/python*/site-packages/* 2>/dev/null \\\n          | grep -v '\\.dist-info' \\\n          | grep -v '__pycache__' \\\n          | sort -rh \\\n          | head -10 \\\n          | while IFS=$'\\t' read size path; do echo \"$size  ${path##*/}\"; done >> $GITHUB_OUTPUT\n        echo 'EOF' >> $GITHUB_OUTPUT\n    - name: bump submodules\n      run: |\n        git submodule update --remote\n        git add .\n    - name: update car docs\n      run: |\n        python openpilot/selfdrive/car/docs.py\n        git add docs/CARS.md\n    - name: Create Pull Request\n      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1\n      with:\n        author: Vehicle Researcher <user@comma.ai>\n        token: ${{ secrets.ACTIONS_CREATE_PR_PAT }}\n        commit-message: Update Python packages\n        title: '[bot] Update Python packages'\n        branch: auto-package-updates\n        base: master\n        delete-branch: true\n        body: |\n          Automatic PR from repo-maintenance -> package_updates\n\n          ```\n          $ du -sh .venv && du -sh .venv/lib/python*/site-packages/* | sort -rh | head -10\n          ${{ steps.venv_size.outputs.VENV_SIZE }}\n          ```\n\n          ```\n          $ uv pip tree\n          ${{ steps.pip_tree.outputs.PIP_TREE }}\n          ```\n        labels: bot",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "package_updates"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 6
+            },
+            "end_point": {
+              "row": 25,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 583,
+              "end": 645
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "package_updates"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 23,
+              "column": 12
+            },
+            "end_point": {
+              "row": 23,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 589,
+              "end": 608
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cleanup_closed_branches"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 8
+            },
+            "end_point": {
+              "row": 128,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2696,
+              "end": 4152
+            }
+          },
+          "feature": "uses: actions/github-script@v9\n        with:\n          script: |\n            const { owner, repo } = context.repo;\n            const upstream = `${owner}/${repo}`;\n\n            const closed = context.payload.pull_request;\n            if (closed) {\n              if (closed.head.repo?.full_name === upstream) {\n                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${closed.head.ref}` }).catch(console.log);\n              }\n              return;\n            }\n\n            for await (const response of github.paginate.iterator(github.rest.pulls.list, {\n              owner,\n              repo,\n              state: 'closed',\n              per_page: 100,\n            })) {\n              for (const pr of response.data) {\n                if (pr.head.repo?.full_name !== upstream) continue;\n\n                const branch = pr.head.ref;\n                try {\n                  await github.rest.git.deleteRef({\n                    owner,\n                    repo,\n                    ref: `heads/${branch}`,\n                  });\n                  console.log(`Deleted branch ${branch} (PR #${pr.number})`);\n                } catch (error) {\n                  if (error.status === 422 || error.status === 403) {\n                    console.log(`Skipping branch ${branch} (PR #${pr.number}): ${error.message}`);\n                    continue;\n                  }\n                  throw error;\n                }\n              }\n            }\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/repo-maintenance.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "cleanup_closed_branches"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/github-script@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 88,
+              "column": 14
+            },
+            "end_point": {
+              "row": 88,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 2702,
+              "end": 2726
+            }
+          },
+          "feature": "actions/github-script@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 52,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 2320
+            }
+          },
+          "feature": "name: stale\non:\n  schedule:\n    - cron: '30 1 * * *'\n  workflow_dispatch:\n\nenv:\n  DAYS_BEFORE_PR_CLOSE: 7\n  DAYS_BEFORE_PR_STALE: 24\n  DAYS_BEFORE_PR_STALE_DRAFT: 30\n\njobs:\n  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: false\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n\n  # same as above, but give draft PRs more time\n  stale_drafts:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: true\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now",
+            "# same as above, but give draft PRs more time",
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 32,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 175,
+              "end": 1261
+            }
+          },
+          "feature": "  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: false\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n\n  # same as above, but give draft PRs more time",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now",
+            "# same as above, but give draft PRs more time"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 32,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 175,
+              "end": 1261
+            }
+          },
+          "feature": "  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: false\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n\n  # same as above, but give draft PRs more time",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now",
+            "# same as above, but give draft PRs more time"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale_drafts"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 2
+            },
+            "end_point": {
+              "row": 52,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1264,
+              "end": 2320
+            }
+          },
+          "feature": "  stale_drafts:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: true\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale_drafts"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 33,
+              "column": 2
+            },
+            "end_point": {
+              "row": 52,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1264,
+              "end": 2320
+            }
+          },
+          "feature": "  stale_drafts:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: true\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 8
+            },
+            "end_point": {
+              "row": 32,
+              "column": 47
+            },
+            "offset_span": {
+              "start": 228,
+              "end": 1261
+            }
+          },
+          "feature": "uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: false\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n\n  # same as above, but give draft PRs more time",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now",
+            "# same as above, but give draft PRs more time"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v10"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 15,
+              "column": 14
+            },
+            "end_point": {
+              "row": 15,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 234,
+              "end": 251
+            }
+          },
+          "feature": "actions/stale@v10",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale_drafts"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 8
+            },
+            "end_point": {
+              "row": 52,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1324,
+              "end": 2320
+            }
+          },
+          "feature": "uses: actions/stale@v10\n        with:\n          exempt-all-milestones: true\n\n          # pull request config\n          stale-pr-message: 'This PR has had no activity for ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }} days. It will be automatically closed in ${{ env.DAYS_BEFORE_PR_CLOSE }} days if there is no activity.'\n          close-pr-message: 'This PR has been automatically closed due to inactivity. Feel free to re-open once activity resumes.'\n          stale-pr-label: stale\n          delete-branch: ${{ github.event.pull_request.head.repo.full_name == 'commaai/openpilot' }} # only delete branches on the main repo\n          exempt-pr-labels: \"ignore stale,needs testing\" # if wip or it needs testing from the community, don't mark as stale\n          days-before-pr-stale: ${{ env.DAYS_BEFORE_PR_STALE_DRAFT }}\n          days-before-pr-close: ${{ env.DAYS_BEFORE_PR_CLOSE }}\n          exempt-draft-pr: true\n\n          # issue config\n          days-before-issue-stale: -1 # ignore issues for now\n",
+          "comments": [
+            "# pull request config",
+            "# only delete branches on the main repo",
+            "# if wip or it needs testing from the community, don't mark as stale",
+            "# issue config",
+            "# ignore issues for now"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/stale.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale_drafts"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v10"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 14
+            },
+            "end_point": {
+              "row": 36,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1330,
+              "end": 1347
+            }
+          },
+          "feature": "actions/stale@v10",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1091,
+              "end": 1153
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_mac"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 6
+            },
+            "end_point": {
+              "row": 69,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2241,
+              "end": 2266
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static_analysis"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 6
+            },
+            "end_point": {
+              "row": 87,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2947,
+              "end": 2972
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit_tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 102,
+              "column": 6
+            },
+            "end_point": {
+              "row": 102,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3432,
+              "end": 3457
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 121,
+              "column": 6
+            },
+            "end_point": {
+              "row": 121,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 4066,
+              "end": 4091
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 149,
+              "column": 6
+            },
+            "end_point": {
+              "row": 155,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 5176,
+              "end": 5483
+            }
+          },
+          "feature": "name: Checkout ci-artifacts\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: actions/checkout@v7\n      with:\n        repository: commaai/ci-artifacts\n        ssh-key: ${{ secrets.CI_ARTIFACTS_DEPLOY_KEY }}\n        path: ${{ github.workspace }}/ci-artifacts",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 206,
+              "column": 8
+            },
+            "end_point": {
+              "row": 206,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 7623,
+              "end": 7648
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Local": {
+            "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+          }
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 221,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 8263
+            }
+          },
+          "feature": "name: tests\n\non:\n  push:\n    branches:\n      - master\n  pull_request:\n  workflow_dispatch:\n  workflow_call:\n    inputs:\n      run_number:\n        default: '1'\n        required: true\n        type: string\n\nconcurrency:\n  group: tests-ci-run-${{ inputs.run_number }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && github.run_id || github.head_ref || github.ref }}-${{ github.workflow }}-${{ github.event_name }}\n  cancel-in-progress: true\n\nenv:\n  CI: 1\n  PYTHONPATH: ${{ github.workspace }}\n  GIT_CONFIG_COUNT: 1\n  GIT_CONFIG_KEY_0: lfs.fetchexclude\n  GIT_CONFIG_VALUE_0: openpilot/selfdrive/modeld/models/big_driving_tinygrad.pkl\n\njobs:\n  build_release:\n    name: build release\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    env:\n      STRIPPED_DIR: /tmp/releasepilot\n      PYTHONPATH: /tmp/releasepilot\n    steps:\n    - uses: actions/checkout@v7\n      with:\n        submodules: true\n    - name: Getting LFS files\n      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60\n      with:\n        timeout_minutes: 2\n        max_attempts: 3\n        command: ./lfs.py pull\n    - name: Build devel\n      timeout-minutes: 1\n      run: TARGET_DIR=$STRIPPED_DIR tools/release/build_stripped.sh\n    - run: ./tools/op.sh setup\n    - name: Build openpilot and run checks\n      timeout-minutes: 30\n      working-directory: ${{ env.STRIPPED_DIR }}\n      run: python3 openpilot/system/manager/build.py\n    - name: Run tests\n      timeout-minutes: 1\n      working-directory: ${{ env.STRIPPED_DIR }}\n      run: tools/release/check-dirty.sh\n    - name: Check submodules\n      if: github.repository == 'commaai/openpilot'\n      timeout-minutes: 3\n      run: tools/release/check-submodules.sh\n\n  build_mac:\n    name: build macOS\n    runs-on: ${{ ((github.repository == 'commaai/openpilot') && ((github.event_name != 'pull_request') || (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))) && 'namespace-profile-macos-8x14' || 'macos-latest' }}\n    steps:\n    - uses: actions/checkout@v7\n    - name: Remove Homebrew from environment\n      run: |\n        FILTERED=$(echo \"$PATH\" | tr ':' '\\n' | grep -v '/opt/homebrew' | tr '\\n' ':')\n        echo \"PATH=${FILTERED}/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\" >> $GITHUB_ENV\n    - run: ./tools/op.sh setup\n    - name: Building openpilot\n      run: tools/op.sh build\n\n  static_analysis:\n    name: static analysis\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Static analysis\n      timeout-minutes: 1\n      run: scripts/lint/lint.sh\n\n  unit_tests:\n    name: unit tests\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: tools/op.sh build\n    - name: Run unit tests\n      timeout-minutes: ${{ contains(runner.name, 'nsc') && 2 || 20 }}\n      env:\n        RAYLIB_BACKEND: headless\n      run: tools/op.sh test\n\n  process_replay:\n    name: process replay\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: scons\n    - name: Run replay\n      timeout-minutes: ${{ contains(runner.name, 'nsc') && 2 || 20 }}\n      continue-on-error: ${{ github.ref == 'refs/heads/master' }}\n      run: openpilot/selfdrive/test/process_replay/test_processes.py -j$(nproc)\n    - name: Print diff\n      id: print-diff\n      if: always()\n      run: cat openpilot/selfdrive/test/process_replay/diff.txt\n    - name: Print diff report\n      if: always()\n      run: jq -r '.summary, .body' openpilot/selfdrive/test/process_replay/diff_report.json\n    - uses: actions/upload-artifact@v7\n      if: always()\n      continue-on-error: true\n      with:\n        name: process_replay_diff.txt\n        path: openpilot/selfdrive/test/process_replay/diff.txt\n    - name: Upload diff report\n      uses: actions/upload-artifact@v7\n      if: always() && github.event_name == 'pull_request'\n      continue-on-error: true\n      with:\n        name: diff_report_${{ github.event.number }}\n        path: openpilot/selfdrive/test/process_replay/diff_report.json\n    - name: Checkout ci-artifacts\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: actions/checkout@v7\n      with:\n        repository: commaai/ci-artifacts\n        ssh-key: ${{ secrets.CI_ARTIFACTS_DEPLOY_KEY }}\n        path: ${{ github.workspace }}/ci-artifacts\n    - name: Prepare refs\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      working-directory: ${{ github.workspace }}/ci-artifacts\n      run: |\n        git config user.name \"GitHub Actions Bot\"\n        git config user.email \"<>\"\n        git fetch origin process-replay || true\n        git checkout process-replay 2>/dev/null || git checkout --orphan process-replay\n        cp ${{ github.workspace }}/openpilot/selfdrive/test/process_replay/fakedata/*.zst .\n        echo \"${{ github.sha }}\" > ref_commit\n        git add .\n        git commit -m \"process-replay refs for ${{ github.repository }}@${{ github.sha }}\" || echo \"No changes to commit\"\n    - name: Push refs\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60\n      with:\n        timeout_minutes: 2\n        max_attempts: 3\n        command: cd ${{ github.workspace }}/ci-artifacts && git push origin process-replay --force\n\n  simulator_driving:\n    name: simulator driving\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    if: false  # FIXME: Started to timeout recently\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: scons\n    - name: Driving test\n      timeout-minutes: 2\n      env:\n        # MetaDrive renders offscreen through panda3d's EGL pipe on llvmpipe\n        EGL_PLATFORM: surfaceless\n      run: python openpilot/tools/sim/tests/test_metadrive_bridge.py\n\n  create_ui_report:\n    name: Create UI Report\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n      - uses: actions/checkout@v7\n      - run: ./tools/op.sh setup\n      - name: Build openpilot\n        run: scons\n      - name: Create UI Report\n        env:\n          RAYLIB_BACKEND: headless\n        run: |\n          python3 openpilot/selfdrive/ui/tests/diff/replay.py\n          python3 openpilot/selfdrive/ui/tests/diff/replay.py --big\n      - name: Upload UI Report\n        uses: actions/upload-artifact@v7\n        with:\n          name: ui-report-${{ inputs.run_number || '1' }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && 'master' || github.event.number }}\n          path: openpilot/selfdrive/ui/tests/diff/report\n",
+          "comments": [
+            "# FIXME: Started to timeout recently",
+            "# MetaDrive renders offscreen through panda3d's EGL pipe on llvmpipe"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 2
+            },
+            "end_point": {
+              "row": 63,
+              "column": 44
+            },
+            "offset_span": {
+              "start": 662,
+              "end": 1953
+            }
+          },
+          "feature": "  build_release:\n    name: build release\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    env:\n      STRIPPED_DIR: /tmp/releasepilot\n      PYTHONPATH: /tmp/releasepilot\n    steps:\n    - uses: actions/checkout@v7\n      with:\n        submodules: true\n    - name: Getting LFS files\n      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60\n      with:\n        timeout_minutes: 2\n        max_attempts: 3\n        command: ./lfs.py pull\n    - name: Build devel\n      timeout-minutes: 1\n      run: TARGET_DIR=$STRIPPED_DIR tools/release/build_stripped.sh\n    - run: ./tools/op.sh setup\n    - name: Build openpilot and run checks\n      timeout-minutes: 30\n      working-directory: ${{ env.STRIPPED_DIR }}\n      run: python3 openpilot/system/manager/build.py\n    - name: Run tests\n      timeout-minutes: 1\n      working-directory: ${{ env.STRIPPED_DIR }}\n      run: tools/release/check-dirty.sh\n    - name: Check submodules\n      if: github.repository == 'commaai/openpilot'\n      timeout-minutes: 3\n      run: tools/release/check-submodules.sh",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_release"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 2
+            },
+            "end_point": {
+              "row": 63,
+              "column": 44
+            },
+            "offset_span": {
+              "start": 662,
+              "end": 1953
+            }
+          },
+          "feature": "  build_release:\n    name: build release\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    env:\n      STRIPPED_DIR: /tmp/releasepilot\n      PYTHONPATH: /tmp/releasepilot\n    steps:\n    - uses: actions/checkout@v7\n      with:\n        submodules: true\n    - name: Getting LFS files\n      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60\n      with:\n        timeout_minutes: 2\n        max_attempts: 3\n        command: ./lfs.py pull\n    - name: Build devel\n      timeout-minutes: 1\n      run: TARGET_DIR=$STRIPPED_DIR tools/release/build_stripped.sh\n    - run: ./tools/op.sh setup\n    - name: Build openpilot and run checks\n      timeout-minutes: 30\n      working-directory: ${{ env.STRIPPED_DIR }}\n      run: python3 openpilot/system/manager/build.py\n    - name: Run tests\n      timeout-minutes: 1\n      working-directory: ${{ env.STRIPPED_DIR }}\n      run: tools/release/check-dirty.sh\n    - name: Check submodules\n      if: github.repository == 'commaai/openpilot'\n      timeout-minutes: 3\n      run: tools/release/check-submodules.sh",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_mac"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 2
+            },
+            "end_point": {
+              "row": 76,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 1957,
+              "end": 2593
+            }
+          },
+          "feature": "  build_mac:\n    name: build macOS\n    runs-on: ${{ ((github.repository == 'commaai/openpilot') && ((github.event_name != 'pull_request') || (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))) && 'namespace-profile-macos-8x14' || 'macos-latest' }}\n    steps:\n    - uses: actions/checkout@v7\n    - name: Remove Homebrew from environment\n      run: |\n        FILTERED=$(echo \"$PATH\" | tr ':' '\\n' | grep -v '/opt/homebrew' | tr '\\n' ':')\n        echo \"PATH=${FILTERED}/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\" >> $GITHUB_ENV\n    - run: ./tools/op.sh setup\n    - name: Building openpilot\n      run: tools/op.sh build",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_mac"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 2
+            },
+            "end_point": {
+              "row": 76,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 1957,
+              "end": 2593
+            }
+          },
+          "feature": "  build_mac:\n    name: build macOS\n    runs-on: ${{ ((github.repository == 'commaai/openpilot') && ((github.event_name != 'pull_request') || (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))) && 'namespace-profile-macos-8x14' || 'macos-latest' }}\n    steps:\n    - uses: actions/checkout@v7\n    - name: Remove Homebrew from environment\n      run: |\n        FILTERED=$(echo \"$PATH\" | tr ':' '\\n' | grep -v '/opt/homebrew' | tr '\\n' ':')\n        echo \"PATH=${FILTERED}/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\" >> $GITHUB_ENV\n    - run: ./tools/op.sh setup\n    - name: Building openpilot\n      run: tools/op.sh build",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static_analysis"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 78,
+              "column": 2
+            },
+            "end_point": {
+              "row": 91,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2597,
+              "end": 3088
+            }
+          },
+          "feature": "  static_analysis:\n    name: static analysis\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Static analysis\n      timeout-minutes: 1\n      run: scripts/lint/lint.sh",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static_analysis"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 78,
+              "column": 2
+            },
+            "end_point": {
+              "row": 91,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2597,
+              "end": 3088
+            }
+          },
+          "feature": "  static_analysis:\n    name: static analysis\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Static analysis\n      timeout-minutes: 1\n      run: scripts/lint/lint.sh",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit_tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 93,
+              "column": 2
+            },
+            "end_point": {
+              "row": 110,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 3092,
+              "end": 3714
+            }
+          },
+          "feature": "  unit_tests:\n    name: unit tests\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: tools/op.sh build\n    - name: Run unit tests\n      timeout-minutes: ${{ contains(runner.name, 'nsc') && 2 || 20 }}\n      env:\n        RAYLIB_BACKEND: headless\n      run: tools/op.sh test",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit_tests"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 93,
+              "column": 2
+            },
+            "end_point": {
+              "row": 110,
+              "column": 27
+            },
+            "offset_span": {
+              "start": 3092,
+              "end": 3714
+            }
+          },
+          "feature": "  unit_tests:\n    name: unit tests\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: tools/op.sh build\n    - name: Run unit tests\n      timeout-minutes: ${{ contains(runner.name, 'nsc') && 2 || 20 }}\n      env:\n        RAYLIB_BACKEND: headless\n      run: tools/op.sh test",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 112,
+              "column": 2
+            },
+            "end_point": {
+              "row": 174,
+              "column": 98
+            },
+            "offset_span": {
+              "start": 3718,
+              "end": 6513
+            }
+          },
+          "feature": "  process_replay:\n    name: process replay\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: scons\n    - name: Run replay\n      timeout-minutes: ${{ contains(runner.name, 'nsc') && 2 || 20 }}\n      continue-on-error: ${{ github.ref == 'refs/heads/master' }}\n      run: openpilot/selfdrive/test/process_replay/test_processes.py -j$(nproc)\n    - name: Print diff\n      id: print-diff\n      if: always()\n      run: cat openpilot/selfdrive/test/process_replay/diff.txt\n    - name: Print diff report\n      if: always()\n      run: jq -r '.summary, .body' openpilot/selfdrive/test/process_replay/diff_report.json\n    - uses: actions/upload-artifact@v7\n      if: always()\n      continue-on-error: true\n      with:\n        name: process_replay_diff.txt\n        path: openpilot/selfdrive/test/process_replay/diff.txt\n    - name: Upload diff report\n      uses: actions/upload-artifact@v7\n      if: always() && github.event_name == 'pull_request'\n      continue-on-error: true\n      with:\n        name: diff_report_${{ github.event.number }}\n        path: openpilot/selfdrive/test/process_replay/diff_report.json\n    - name: Checkout ci-artifacts\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: actions/checkout@v7\n      with:\n        repository: commaai/ci-artifacts\n        ssh-key: ${{ secrets.CI_ARTIFACTS_DEPLOY_KEY }}\n        path: ${{ github.workspace }}/ci-artifacts\n    - name: Prepare refs\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      working-directory: ${{ github.workspace }}/ci-artifacts\n      run: |\n        git config user.name \"GitHub Actions Bot\"\n        git config user.email \"<>\"\n        git fetch origin process-replay || true\n        git checkout process-replay 2>/dev/null || git checkout --orphan process-replay\n        cp ${{ github.workspace }}/openpilot/selfdrive/test/process_replay/fakedata/*.zst .\n        echo \"${{ github.sha }}\" > ref_commit\n        git add .\n        git commit -m \"process-replay refs for ${{ github.repository }}@${{ github.sha }}\" || echo \"No changes to commit\"\n    - name: Push refs\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60\n      with:\n        timeout_minutes: 2\n        max_attempts: 3\n        command: cd ${{ github.workspace }}/ci-artifacts && git push origin process-replay --force",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 112,
+              "column": 2
+            },
+            "end_point": {
+              "row": 174,
+              "column": 98
+            },
+            "offset_span": {
+              "start": 3718,
+              "end": 6513
+            }
+          },
+          "feature": "  process_replay:\n    name: process replay\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n    - uses: actions/checkout@v7\n    - run: ./tools/op.sh setup\n    - name: Build openpilot\n      run: scons\n    - name: Run replay\n      timeout-minutes: ${{ contains(runner.name, 'nsc') && 2 || 20 }}\n      continue-on-error: ${{ github.ref == 'refs/heads/master' }}\n      run: openpilot/selfdrive/test/process_replay/test_processes.py -j$(nproc)\n    - name: Print diff\n      id: print-diff\n      if: always()\n      run: cat openpilot/selfdrive/test/process_replay/diff.txt\n    - name: Print diff report\n      if: always()\n      run: jq -r '.summary, .body' openpilot/selfdrive/test/process_replay/diff_report.json\n    - uses: actions/upload-artifact@v7\n      if: always()\n      continue-on-error: true\n      with:\n        name: process_replay_diff.txt\n        path: openpilot/selfdrive/test/process_replay/diff.txt\n    - name: Upload diff report\n      uses: actions/upload-artifact@v7\n      if: always() && github.event_name == 'pull_request'\n      continue-on-error: true\n      with:\n        name: diff_report_${{ github.event.number }}\n        path: openpilot/selfdrive/test/process_replay/diff_report.json\n    - name: Checkout ci-artifacts\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: actions/checkout@v7\n      with:\n        repository: commaai/ci-artifacts\n        ssh-key: ${{ secrets.CI_ARTIFACTS_DEPLOY_KEY }}\n        path: ${{ github.workspace }}/ci-artifacts\n    - name: Prepare refs\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      working-directory: ${{ github.workspace }}/ci-artifacts\n      run: |\n        git config user.name \"GitHub Actions Bot\"\n        git config user.email \"<>\"\n        git fetch origin process-replay || true\n        git checkout process-replay 2>/dev/null || git checkout --orphan process-replay\n        cp ${{ github.workspace }}/openpilot/selfdrive/test/process_replay/fakedata/*.zst .\n        echo \"${{ github.sha }}\" > ref_commit\n        git add .\n        git commit -m \"process-replay refs for ${{ github.repository }}@${{ github.sha }}\" || echo \"No changes to commit\"\n    - name: Push refs\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60\n      with:\n        timeout_minutes: 2\n        max_attempts: 3\n        command: cd ${{ github.workspace }}/ci-artifacts && git push origin process-replay --force",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 197,
+              "column": 2
+            },
+            "end_point": {
+              "row": 221,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7269,
+              "end": 8263
+            }
+          },
+          "feature": "  create_ui_report:\n    name: Create UI Report\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n      - uses: actions/checkout@v7\n      - run: ./tools/op.sh setup\n      - name: Build openpilot\n        run: scons\n      - name: Create UI Report\n        env:\n          RAYLIB_BACKEND: headless\n        run: |\n          python3 openpilot/selfdrive/ui/tests/diff/replay.py\n          python3 openpilot/selfdrive/ui/tests/diff/replay.py --big\n      - name: Upload UI Report\n        uses: actions/upload-artifact@v7\n        with:\n          name: ui-report-${{ inputs.run_number || '1' }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && 'master' || github.event.number }}\n          path: openpilot/selfdrive/ui/tests/diff/report\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 197,
+              "column": 2
+            },
+            "end_point": {
+              "row": 221,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7269,
+              "end": 8263
+            }
+          },
+          "feature": "  create_ui_report:\n    name: Create UI Report\n    runs-on: ${{\n      (github.repository == 'commaai/openpilot') &&\n      ((github.event_name != 'pull_request') ||\n      (github.event.pull_request.head.repo.full_name == 'commaai/openpilot'))\n      && fromJSON('[\"namespace-profile-amd64-8x16\"]')\n      || fromJSON('[\"ubuntu-24.04\"]') }}\n    steps:\n      - uses: actions/checkout@v7\n      - run: ./tools/op.sh setup\n      - name: Build openpilot\n        run: scons\n      - name: Create UI Report\n        env:\n          RAYLIB_BACKEND: headless\n        run: |\n          python3 openpilot/selfdrive/ui/tests/diff/replay.py\n          python3 openpilot/selfdrive/ui/tests/diff/replay.py --big\n      - name: Upload UI Report\n        uses: actions/upload-artifact@v7\n        with:\n          name: ui-report-${{ inputs.run_number || '1' }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && 'master' || github.event.number }}\n          path: openpilot/selfdrive/ui/tests/diff/report\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 1091,
+              "end": 1153
+            }
+          },
+          "feature": "uses: actions/checkout@v7\n      with:\n        submodules: true",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_release"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 12
+            },
+            "end_point": {
+              "row": 39,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1097,
+              "end": 1116
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_mac"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 6
+            },
+            "end_point": {
+              "row": 69,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2241,
+              "end": 2266
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build_mac"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 69,
+              "column": 12
+            },
+            "end_point": {
+              "row": 69,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2247,
+              "end": 2266
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static_analysis"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 6
+            },
+            "end_point": {
+              "row": 87,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2947,
+              "end": 2972
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "static_analysis"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 87,
+              "column": 12
+            },
+            "end_point": {
+              "row": 87,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 2953,
+              "end": 2972
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit_tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 102,
+              "column": 6
+            },
+            "end_point": {
+              "row": 102,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3432,
+              "end": 3457
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "unit_tests"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 102,
+              "column": 12
+            },
+            "end_point": {
+              "row": 102,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 3438,
+              "end": 3457
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 121,
+              "column": 6
+            },
+            "end_point": {
+              "row": 121,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 4066,
+              "end": 4091
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 121,
+              "column": 12
+            },
+            "end_point": {
+              "row": 121,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 4072,
+              "end": 4091
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 6
+            },
+            "end_point": {
+              "row": 141,
+              "column": 62
+            },
+            "offset_span": {
+              "start": 4681,
+              "end": 4875
+            }
+          },
+          "feature": "uses: actions/upload-artifact@v7\n      if: always()\n      continue-on-error: true\n      with:\n        name: process_replay_diff.txt\n        path: openpilot/selfdrive/test/process_replay/diff.txt",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 6
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 136,
+              "column": 12
+            },
+            "end_point": {
+              "row": 136,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 4687,
+              "end": 4713
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 142,
+              "column": 6
+            },
+            "end_point": {
+              "row": 148,
+              "column": 70
+            },
+            "offset_span": {
+              "start": 4882,
+              "end": 5169
+            }
+          },
+          "feature": "name: Upload diff report\n      uses: actions/upload-artifact@v7\n      if: always() && github.event_name == 'pull_request'\n      continue-on-error: true\n      with:\n        name: diff_report_${{ github.event.number }}\n        path: openpilot/selfdrive/test/process_replay/diff_report.json",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 143,
+              "column": 12
+            },
+            "end_point": {
+              "row": 143,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 4919,
+              "end": 4945
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 149,
+              "column": 6
+            },
+            "end_point": {
+              "row": 155,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 5176,
+              "end": 5483
+            }
+          },
+          "feature": "name: Checkout ci-artifacts\n      if: github.repository == 'commaai/openpilot' && github.ref == 'refs/heads/master'\n      uses: actions/checkout@v7\n      with:\n        repository: commaai/ci-artifacts\n        ssh-key: ${{ secrets.CI_ARTIFACTS_DEPLOY_KEY }}\n        path: ${{ github.workspace }}/ci-artifacts",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "process_replay"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 151,
+              "column": 12
+            },
+            "end_point": {
+              "row": 151,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 5304,
+              "end": 5323
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 206,
+              "column": 8
+            },
+            "end_point": {
+              "row": 206,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 7623,
+              "end": 7648
+            }
+          },
+          "feature": "uses: actions/checkout@v7",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 206,
+              "column": 14
+            },
+            "end_point": {
+              "row": 206,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 7629,
+              "end": 7648
+            }
+          },
+          "feature": "actions/checkout@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 216,
+              "column": 8
+            },
+            "end_point": {
+              "row": 221,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 7963,
+              "end": 8263
+            }
+          },
+          "feature": "name: Upload UI Report\n        uses: actions/upload-artifact@v7\n        with:\n          name: ui-report-${{ inputs.run_number || '1' }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && 'master' || github.event.number }}\n          path: openpilot/selfdrive/ui/tests/diff/report\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/tests.yaml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "create_ui_report"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/upload-artifact@v7"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 217,
+              "column": 14
+            },
+            "end_point": {
+              "row": 217,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 8000,
+              "end": 8026
+            }
+          },
+          "feature": "actions/upload-artifact@v7",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/ui_preview.yaml"
+            }
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 1,
+              "column": 0
+            },
+            "end_point": {
+              "row": 13,
+              "column": 20
+            },
+            "offset_span": {
+              "start": 19,
+              "end": 315
+            }
+          },
+          "feature": "on:\n  push:\n    branches:\n      - master\n  pull_request_target:\n    types: [assigned, opened, synchronize, reopened, edited]\n    branches:\n      - 'master'\n    paths:\n      - 'openpilot/selfdrive/assets/**'\n      - 'openpilot/selfdrive/ui/**'\n      - 'openpilot/system/ui/**'\n  workflow_dispatch:",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/commaai__openpilot/.github/workflows/ui_preview.yaml"
+            }
+          },
+          "annotation": "pull_request_target is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "pull_request_target"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 5,
+              "column": 2
+            },
+            "end_point": {
+              "row": 5,
+              "column": 21
+            },
+            "offset_span": {
+              "start": 62,
+              "end": 81
+            }
+          },
+          "feature": "pull_request_target",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

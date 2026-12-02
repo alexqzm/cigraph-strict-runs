@@ -1,0 +1,224 @@
+[
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/prusa3d__Prusa-Firmware-Buddy/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 30,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 110,
+              "end": 1205
+            }
+          },
+          "feature": "  stale:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/stale@v9\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        # Don't ever mark PRs as stale.\n        days-before-pr-stale: -1\n        stale-issue-message: 'Thank you for your contribution to our project. This issue has not received any updates for 60 days and may be considered \"stale.\" If this issue is still important to you, please add an update within the next 7 days to keep it open. Administrators can manually reopen the issue if necessary.'\n        close-issue-message: 'This issue has been closed due to lack of recent activity. Please consider opening a new one if needed.'\n        # Don't act on things assigned to a milestone or assigned to someone.\n        exempt-all-milestones: true\n        exempt-all-assignees: true\n        enable-statistics: true\n        # Disable this and change the operations per run back to 30 when this goes live.\n        debug-only: false\n        operations-per-run: 200\n        stale-issue-label: 'stale-issue'\n        stale-pr-label: 'stale-pr'\n        ascending: true\n",
+          "comments": [
+            "# Don't ever mark PRs as stale.",
+            "# Don't act on things assigned to a milestone or assigned to someone.",
+            "# Disable this and change the operations per run back to 30 when this goes live."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/prusa3d__Prusa-Firmware-Buddy/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 8,
+              "column": 2
+            },
+            "end_point": {
+              "row": 30,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 110,
+              "end": 1205
+            }
+          },
+          "feature": "  stale:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/stale@v9\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        # Don't ever mark PRs as stale.\n        days-before-pr-stale: -1\n        stale-issue-message: 'Thank you for your contribution to our project. This issue has not received any updates for 60 days and may be considered \"stale.\" If this issue is still important to you, please add an update within the next 7 days to keep it open. Administrators can manually reopen the issue if necessary.'\n        close-issue-message: 'This issue has been closed due to lack of recent activity. Please consider opening a new one if needed.'\n        # Don't act on things assigned to a milestone or assigned to someone.\n        exempt-all-milestones: true\n        exempt-all-assignees: true\n        enable-statistics: true\n        # Disable this and change the operations per run back to 30 when this goes live.\n        debug-only: false\n        operations-per-run: 200\n        stale-issue-label: 'stale-issue'\n        stale-pr-label: 'stale-pr'\n        ascending: true\n",
+          "comments": [
+            "# Don't ever mark PRs as stale.",
+            "# Don't act on things assigned to a milestone or assigned to someone.",
+            "# Disable this and change the operations per run back to 30 when this goes live."
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/prusa3d__Prusa-Firmware-Buddy/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 163,
+              "end": 1205
+            }
+          },
+          "feature": "uses: actions/stale@v9\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        # Don't ever mark PRs as stale.\n        days-before-pr-stale: -1\n        stale-issue-message: 'Thank you for your contribution to our project. This issue has not received any updates for 60 days and may be considered \"stale.\" If this issue is still important to you, please add an update within the next 7 days to keep it open. Administrators can manually reopen the issue if necessary.'\n        close-issue-message: 'This issue has been closed due to lack of recent activity. Please consider opening a new one if needed.'\n        # Don't act on things assigned to a milestone or assigned to someone.\n        exempt-all-milestones: true\n        exempt-all-assignees: true\n        enable-statistics: true\n        # Disable this and change the operations per run back to 30 when this goes live.\n        debug-only: false\n        operations-per-run: 200\n        stale-issue-label: 'stale-issue'\n        stale-pr-label: 'stale-pr'\n        ascending: true\n",
+          "comments": [
+            "# Don't ever mark PRs as stale.",
+            "# Don't act on things assigned to a milestone or assigned to someone.",
+            "# Disable this and change the operations per run back to 30 when this goes live."
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/tmp/tmp.5VBh0noPcd/input/corpus/prusa3d__Prusa-Firmware-Buddy/.github/workflows/stale.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "stale"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/stale@v9"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 12
+            },
+            "end_point": {
+              "row": 13,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 169,
+              "end": 185
+            }
+          },
+          "feature": "actions/stale@v9",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

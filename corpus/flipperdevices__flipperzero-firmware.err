@@ -1,0 +1,11 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/actions/submit_sdk/action.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/build.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/build_compact.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/docs.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/lint_and_submodule_check.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/merge_report.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/pvs_studio.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/reindex.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/unit_tests.yml
+ INFO audit: zizmor: 🌈 completed /tmp/tmp.5VBh0noPcd/input/corpus/flipperdevices__flipperzero-firmware/.github/workflows/updater_test.yml
