@@ -1,0 +1,2034 @@
+{
+ "1": {
+  "repo": "sgl-project/sglang",
+  "sha": "49c9d75462ff8b7192c20f117bbd861d4dffd3ad",
+  "hit": ".github/workflows/release-whl-deepgemm.yml",
+  "query": "path:.github/workflows \"sha256sum -c\"",
+  "entries": [
+   ".github/workflows/release-whl-deepgemm.yml"
+  ],
+  "files": [
+   ".github/workflows/release-whl-deepgemm.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release-whl-deepgemm.yml:release-cu130"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release-whl-deepgemm.yml:test-cu130"
+   ],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release-whl-deepgemm.yml:test-cu130"
+   ],
+   "compare": [
+    ".github/workflows/release-whl-deepgemm.yml:test-cu130"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release-whl-deepgemm.yml:release-cu130: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    208,
+    "echo \"${sanitizer_sha256}  ${install_dir}/${archive}.tar.xz\" | sha256sum -c -"
+   ]
+  ],
+  "errors": []
+ },
+ "2": {
+  "repo": "hiddify/hiddify-app",
+  "sha": "66c17f83a55233ef4a1c80a4606df811227cc210",
+  "hit": ".github/workflows/build-windows.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/ci.yml",
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/build-android.yml",
+   ".github/workflows/build-ios.yml",
+   ".github/workflows/build-linux.yml",
+   ".github/workflows/build-macos.yml",
+   ".github/workflows/build-windows.yml",
+   ".github/workflows/build.yml",
+   ".github/workflows/ci.yml",
+   ".github/workflows/google-play.yml",
+   ".github/workflows/release.yml",
+   ".github/workflows/testflight.yml",
+   ".github/workflows/virustotal_scan.yml"
+  ],
+  "actions": [
+   ".github/actions/apple-signing",
+   ".github/actions/next-build-number",
+   ".github/actions/publish-release",
+   ".github/actions/set-build-number",
+   ".github/actions/setup-flutter"
+  ],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/ci.yml:run/draft",
+   ".github/workflows/ci.yml:run/google-play/upload",
+   ".github/workflows/ci.yml:run/release",
+   ".github/workflows/ci.yml:run/testflight/upload",
+   ".github/workflows/ci.yml:run/virustotal-draft/virustotal_scan",
+   ".github/workflows/ci.yml:run/virustotal-release/virustotal_scan",
+   ".github/workflows/release.yml:build-release/draft",
+   ".github/workflows/release.yml:build-release/google-play/upload",
+   ".github/workflows/release.yml:build-release/release",
+   ".github/workflows/release.yml:build-release/testflight/upload",
+   ".github/workflows/release.yml:build-release/virustotal-draft/virustotal_scan",
+   ".github/workflows/release.yml:build-release/virustotal-release/virustotal_scan",
+   ".github/workflows/virustotal_scan.yml:virustotal_scan"
+  ],
+  "publications_outside_entries": [
+   ".github/workflows/virustotal_scan.yml:virustotal_scan"
+  ],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/ci.yml:run/linux/build",
+    ".github/workflows/release.yml:build-release/linux/build"
+   ],
+   "compare": [
+    ".github/workflows/ci.yml:run/linux/build",
+    ".github/workflows/release.yml:build-release/linux/build"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/ci.yml:run/draft: в задаче нет проверки (R8)",
+   ".github/workflows/ci.yml:run/google-play/upload: в задаче нет проверки (R8)",
+   ".github/workflows/ci.yml:run/release: в задаче нет проверки (R8)",
+   ".github/workflows/ci.yml:run/testflight/upload: публикация может выполниться после провала (R7)",
+   ".github/workflows/ci.yml:run/virustotal-draft/virustotal_scan: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/ci.yml:run/virustotal-release/virustotal_scan: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:build-release/draft: в задаче нет проверки (R8)",
+   ".github/workflows/release.yml:build-release/google-play/upload: в задаче нет проверки (R8)",
+   ".github/workflows/release.yml:build-release/release: в задаче нет проверки (R8)",
+   ".github/workflows/release.yml:build-release/testflight/upload: публикация может выполниться после провала (R7)",
+   ".github/workflows/release.yml:build-release/virustotal-draft/virustotal_scan: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:build-release/virustotal-release/virustotal_scan: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/virustotal_scan.yml:virustotal_scan: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    148,
+    "# `gh attestation verify <file> --repo hiddify/hiddify-app`). Lets users and AV vendors"
+   ]
+  ],
+  "errors": []
+ },
+ "3": {
+  "repo": "topoteretes/cognee",
+  "sha": "f63e43e4bc7df671ed3ca32a3dc4cdec616fb805",
+  "hit": ".github/workflows/release_test.yml",
+  "query": "path:.github/workflows \"sha256sum -c\"",
+  "entries": [
+   ".github/workflows/release_test.yml"
+  ],
+  "files": [
+   ".github/workflows/basic_tests.yml",
+   ".github/workflows/cli_tests.yml",
+   ".github/workflows/dev_canary_release.yml",
+   ".github/workflows/load_tests.yml",
+   ".github/workflows/release_test.yml",
+   ".github/workflows/search_db_tests.yml",
+   ".github/workflows/test_different_operating_systems.yml",
+   ".github/workflows/test_llamacpp.yml",
+   ".github/workflows/test_mcp.yml",
+   ".github/workflows/test_ollama.yml"
+  ],
+  "actions": [
+   ".github/actions/cognee_setup",
+   ".github/actions/install_cognee",
+   ".github/actions/setup_neo4j"
+  ],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/dev_canary_release.yml:release-pypi",
+   ".github/workflows/release_test.yml:dev-canary-release/release-pypi",
+   ".github/workflows/release_test.yml:large-migration-compat",
+   ".github/workflows/release_test.yml:llamacpp-tests/run_llama-cpp_test",
+   ".github/workflows/release_test.yml:ollama-tests/run_ollama_test"
+  ],
+  "publications_outside_entries": [
+   ".github/workflows/dev_canary_release.yml:release-pypi"
+  ],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release_test.yml:llamacpp-tests/run_llama-cpp_test",
+    ".github/workflows/release_test.yml:ollama-tests/run_ollama_test"
+   ],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release_test.yml:large-migration-compat",
+    ".github/workflows/release_test.yml:llamacpp-tests/run_llama-cpp_test",
+    ".github/workflows/release_test.yml:ollama-tests/run_ollama_test"
+   ],
+   "compare": [
+    ".github/workflows/release_test.yml:large-migration-compat",
+    ".github/workflows/release_test.yml:llamacpp-tests/run_llama-cpp_test",
+    ".github/workflows/release_test.yml:ollama-tests/run_ollama_test"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/dev_canary_release.yml:release-pypi: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release_test.yml:dev-canary-release/release-pypi: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release_test.yml:large-migration-compat: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release_test.yml:llamacpp-tests/run_llama-cpp_test: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release_test.yml:ollama-tests/run_ollama_test: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    552,
+    "echo \"$EXTENSION_SHA256  $extension_dir/libjson.lbug_extension\" | sha256sum -c -"
+   ]
+  ],
+  "errors": []
+ },
+ "4": {
+  "repo": "open-ani/animeko",
+  "sha": "5bc9006ba4aea2b4ebc9e25899755bc51153fdc0",
+  "hit": ".github/workflows/src.main.kts",
+  "query": "path:.github/workflows \"sha256sum -c\"",
+  "entries": [
+   ".github/workflows/build.yml",
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/build.yml",
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:create-release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:create-release: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    2228,
+    "echo \"d976cdac667b03dee8cb23fb95ef74b042c406c5cbab3ff294d2b16efeaff84f  $appImageUpdateTool\" | sha256sum -c -"
+   ]
+  ],
+  "errors": []
+ },
+ "5": {
+  "repo": "bee-san/Ciphey",
+  "sha": "c500baffc02b281669626356253bcc8861aeaae3",
+  "hit": ".github/workflows/release-builds.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release-builds.yml"
+  ],
+  "files": [
+   ".github/workflows/release-builds.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release-builds.yml:build"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release-builds.yml:build: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    91,
+    "#   cosign verify-blob --bundle <asset>.sigstore.json \\"
+   ]
+  ],
+  "errors": []
+ },
+ "6": {
+  "repo": "apache/arrow",
+  "sha": "fbf6c9f846479482ddbfcd8df82a7d9a700afca8",
+  "hit": ".github/workflows/package_linux.yml",
+  "query": "path:.github/workflows diffoscope",
+  "entries": [
+   ".github/workflows/package_linux.yml"
+  ],
+  "files": [
+   ".github/workflows/check_labels.yml",
+   ".github/workflows/package_linux.yml",
+   ".github/workflows/report_ci.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/package_linux.yml:package"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [
+    ".github/workflows/package_linux.yml:package"
+   ],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [
+    ".github/workflows/package_linux.yml:package"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/package_linux.yml:package: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    356,
+    "--no-diffoscope \\"
+   ]
+  ],
+  "errors": []
+ },
+ "7": {
+  "repo": "goreleaser/goreleaser",
+  "sha": "72df2a650bc585bc000d4260fedee210b542d151",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:goreleaser"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:goreleaser: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    32,
+    "cosign verify-blob \\"
+   ],
+   [
+    41,
+    "gh attestation verify goreleaser_Linux_x86_64.tar.gz \\"
+   ]
+  ],
+  "errors": []
+ },
+ "8": {
+  "repo": "openai/codex-security",
+  "sha": "d1ec6e5b15bf41792fdd063386689fa8525f6d15",
+  "hit": ".github/workflows/node-github-release.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/node-github-release.yml"
+  ],
+  "files": [
+   ".github/workflows/container-publish.yml",
+   ".github/workflows/container-validate.yml",
+   ".github/workflows/native-artifacts.yml",
+   ".github/workflows/native-musl.yml",
+   ".github/workflows/native-unix.yml",
+   ".github/workflows/native-windows.yml",
+   ".github/workflows/node-github-release.yml",
+   ".github/workflows/publish-wolfi.yml",
+   ".github/workflows/published-install-smoke.yml",
+   ".github/workflows/wolfi-build.yml"
+  ],
+  "actions": [
+   ".github/actions/setup-release-npm",
+   ".github/actions/setup-tools"
+  ],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/node-github-release.yml:action"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/node-github-release.yml:container/attest",
+    ".github/workflows/node-github-release.yml:container/source"
+   ],
+   "verify_bound": [
+    ".github/workflows/node-github-release.yml:container/attest",
+    ".github/workflows/node-github-release.yml:container/source"
+   ],
+   "compare": [
+    ".github/workflows/node-github-release.yml:action",
+    ".github/workflows/node-github-release.yml:container/validate/validate",
+    ".github/workflows/node-github-release.yml:container/wolfi/debian-pr/validate"
+   ],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/node-github-release.yml:container/attest",
+    ".github/workflows/node-github-release.yml:container/publish-wolfi/os-update/build",
+    ".github/workflows/node-github-release.yml:container/source",
+    ".github/workflows/node-github-release.yml:container/wolfi/build"
+   ],
+   "compare": [
+    ".github/workflows/node-github-release.yml:action",
+    ".github/workflows/node-github-release.yml:container/publish-wolfi/os-update/build",
+    ".github/workflows/node-github-release.yml:container/validate/validate",
+    ".github/workflows/node-github-release.yml:container/wolfi/build",
+    ".github/workflows/node-github-release.yml:container/wolfi/debian-pr/validate"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/node-github-release.yml:action: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)"
+  ],
+  "check_lines": [
+   [
+    725,
+    "printf 'docker pull %s\\ngh attestation verify oci://%s --repo %s' \"$ref\" \"$ref\" \"$GITHUB_REPOSITORY\""
+   ]
+  ],
+  "errors": []
+ },
+ "9": {
+  "repo": "borgbackup/borg",
+  "sha": "b1c078deec3afce00c294c9830d678cd4e81b225",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/ci.yml"
+  ],
+  "files": [
+   ".github/workflows/ci.yml",
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/ci.yml:pypi",
+   ".github/workflows/ci.yml:release/github_release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/ci.yml:oldglibc_binary",
+    ".github/workflows/ci.yml:release/github_release"
+   ],
+   "verify_bound": [
+    ".github/workflows/ci.yml:release/github_release"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/ci.yml:oldglibc_binary",
+    ".github/workflows/ci.yml:release/github_release"
+   ],
+   "compare": [
+    ".github/workflows/ci.yml:oldglibc_binary"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/ci.yml:pypi: в задаче нет проверки (R8)",
+   ".github/workflows/ci.yml:release/github_release: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)"
+  ],
+  "check_lines": [
+   [
+    140,
+    "# with generic sigstore tooling (cosign, gh attestation verify --bundle)."
+   ],
+   [
+    200,
+    "verifiable with \\`gh attestation verify --owner borgbackup <file>\\`."
+   ],
+   [
+    207,
+    "cosign verify-blob borgbackup-$TAG.tar.gz \\\\"
+   ]
+  ],
+  "errors": []
+ },
+ "10": {
+  "repo": "astrid-runtime/astrid",
+  "sha": "56e2a95350e319aae4515452e79425b32a2fe85a",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml",
+   ".github/workflows/runtime-recovery.yml",
+   ".github/workflows/supervised-storage-certification.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:github-release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release.yml:github-release"
+   ],
+   "verify_bound": [
+    ".github/workflows/release.yml:github-release"
+   ],
+   "compare": [
+    ".github/workflows/release.yml:github-release"
+   ],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release.yml:github-release"
+   ],
+   "compare": [
+    ".github/workflows/release.yml:github-release"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:github-release: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)"
+  ],
+  "check_lines": [
+   [
+    609,
+    "sha256sum --check SHA256SUMS.txt"
+   ],
+   [
+    684,
+    "sha256sum --check SHA256SUMS.txt"
+   ],
+   [
+    689,
+    "cosign verify-blob \\"
+   ],
+   [
+    737,
+    "cosign verify-blob \\"
+   ],
+   [
+    763,
+    "sha256sum --check SHA256SUMS.txt"
+   ],
+   [
+    766,
+    "cosign verify-blob \\"
+   ],
+   [
+    954,
+    "sha256sum --check SHA256SUMS.txt"
+   ],
+   [
+    960,
+    "cosign verify-blob \\"
+   ]
+  ],
+  "errors": []
+ },
+ "11": {
+  "repo": "ublue-os/bazzite",
+  "sha": "0a5d60629076d618ebb53d3d084bc0dcc431898f",
+  "hit": ".github/workflows/generate_release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/generate_release.yml"
+  ],
+  "files": [
+   ".github/workflows/generate_release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 1,
+   "class": 2,
+   "w": 0.8,
+   "why": "блокирующая сверка с дайджестом или аттестацией перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/generate_release.yml:generate-release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/generate_release.yml:generate-release"
+   ],
+   "verify_bound": [
+    ".github/workflows/generate_release.yml:generate-release"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/generate_release.yml:generate-release"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [],
+  "check_lines": [
+   [
+    72,
+    "cosign verify-blob --key cosign.pub --new-bundle-format \\"
+   ]
+  ],
+  "errors": []
+ },
+ "12": {
+  "repo": "AlkaidLab/foundation-sunshine",
+  "sha": "d1bf61510a20169f012deb1d8035ab9fe952696e",
+  "hit": ".github/workflows/main.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/main.yml"
+  ],
+  "files": [
+   ".github/workflows/main.yml"
+  ],
+  "actions": [
+   ".github/actions/test-installer-silent",
+   ".github/actions/windows-toolchain"
+  ],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/main.yml:build_win",
+   ".github/workflows/main.yml:publish"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/main.yml:build_win: в задаче нет проверки (R8)",
+   ".github/workflows/main.yml:publish: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    190,
+    "echo \"${SHA256}  actionlint.tgz\" | sha256sum -c -"
+   ],
+   [
+    977,
+    "# scripts/installer-inputs.json (setupUi) is downloaded and checked (sha256 and `gh attestation verify`), under 10 s."
+   ]
+  ],
+  "errors": []
+ },
+ "13": {
+  "repo": "sysadminsmedia/homebox",
+  "sha": "4d19c9e4d23ae3e55c12c844e4810b494a0f1318",
+  "hit": ".github/workflows/binaries-publish.yaml",
+  "query": "path:.github/workflows \"slsa-verifier verify-artifact\"",
+  "entries": [
+   ".github/workflows/binaries-publish.yaml"
+  ],
+  "files": [
+   ".github/workflows/binaries-publish.yaml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/binaries-publish.yaml:goreleaser",
+   ".github/workflows/binaries-publish.yaml:goreleaser-merge"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/binaries-publish.yaml:goreleaser: в задаче нет проверки (R8)",
+   ".github/workflows/binaries-publish.yaml:goreleaser-merge: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    187,
+    "slsa-verifier verify-artifact --provenance-path \"$PROVENANCE\" \\"
+   ]
+  ],
+  "errors": []
+ },
+ "14": {
+  "repo": "plainhub/plain-app",
+  "sha": "f77596712d18d36bcf23ead5692b36353716cf71",
+  "hit": ".github/workflows/build-apk-release.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/build-apk-release.yml",
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:r2-upload",
+   ".github/workflows/release.yml:release",
+   ".github/workflows/release.yml:virustotal"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release.yml:apk/provenance",
+    ".github/workflows/release.yml:release"
+   ],
+   "verify_bound": [
+    ".github/workflows/release.yml:apk/provenance",
+    ".github/workflows/release.yml:release"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release.yml:apk/provenance",
+    ".github/workflows/release.yml:release"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:r2-upload: в задаче нет проверки (R8)",
+   ".github/workflows/release.yml:release: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)",
+   ".github/workflows/release.yml:virustotal: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    104,
+    "gh attestation verify \"$file\" \"${verification[@]}\""
+   ],
+   [
+    110,
+    "if gh attestation verify \"$tampered\" \"${verification[@]}\"; then"
+   ]
+  ],
+  "errors": []
+ },
+ "15": {
+  "repo": "kucherenko/jscpd",
+  "sha": "45390947bd3c77ed2c0a9a5863852197505a6821",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/crates-publish.yml",
+   ".github/workflows/docker.yml",
+   ".github/workflows/npm-rust-publish.yml",
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:rust-publish-crates/publish",
+   ".github/workflows/release.yml:rust-publish-npm/build",
+   ".github/workflows/release.yml:rust-publish-npm/publish-jscpd",
+   ".github/workflows/release.yml:rust-publish-npm/publish-main",
+   ".github/workflows/release.yml:rust-publish-pypi",
+   ".github/workflows/release.yml:rust-release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release.yml:rust-release"
+   ],
+   "verify_bound": [
+    ".github/workflows/release.yml:rust-release"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release.yml:rust-release"
+   ],
+   "compare": [
+    ".github/workflows/release.yml:rust-release"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:rust-publish-crates/publish: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:rust-publish-npm/build: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:rust-publish-npm/publish-jscpd: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:rust-publish-npm/publish-main: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:rust-publish-pypi: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    557,
+    "cosign verify-blob \\"
+   ],
+   [
+    562,
+    "gh attestation verify jscpd-linux-x64-gnu.tar.gz --repo kucherenko/jscpd"
+   ],
+   [
+    563,
+    "sha256sum --check --ignore-missing checksums.txt"
+   ],
+   [
+    619,
+    "# `gh attestation verify <asset> --repo kucherenko/jscpd`. The bundle is"
+   ],
+   [
+    631,
+    "# assets can be verified with plain `cosign verify-blob` and no GitHub"
+   ]
+  ],
+  "errors": []
+ },
+ "16": {
+  "repo": "openfga/openfga",
+  "sha": "a6d23adba6a686d94d337958816559acb191f4c1",
+  "hit": ".github/workflows/release.yaml",
+  "query": "path:.github/workflows \"slsa-verifier verify-artifact\"",
+  "entries": [
+   ".github/workflows/release.yaml"
+  ],
+  "files": [
+   ".github/workflows/release.yaml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yaml:goreleaser",
+   ".github/workflows/release.yaml:release-provenance"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yaml:goreleaser: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yaml:release-provenance: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    223,
+    "slsa-verifier verify-artifact \\"
+   ]
+  ],
+  "errors": []
+ },
+ "17": {
+  "repo": "ossf/scorecard",
+  "sha": "4c48271472229429091d1e65621856a377c13982",
+  "hit": ".github/workflows/goreleaser.yaml",
+  "query": "path:.github/workflows \"slsa-verifier verify-artifact\"",
+  "entries": [
+   ".github/workflows/goreleaser.yaml"
+  ],
+  "files": [
+   ".github/workflows/goreleaser.yaml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/goreleaser.yaml:goreleaser"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/goreleaser.yaml:goreleaser: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    111,
+    "slsa-verifier verify-artifact --provenance-path \"$PROVENANCE\" \\"
+   ]
+  ],
+  "errors": []
+ },
+ "18": {
+  "repo": "aaddrick/claude-desktop-debian",
+  "sha": "74ecb9c226e0e56834f012ecf33d589f20cfb932",
+  "hit": ".github/workflows/ci.yml",
+  "query": "path:.github/workflows \"sha256sum -c\"",
+  "entries": [
+   ".github/workflows/ci.yml"
+  ],
+  "files": [
+   ".github/workflows/build.yml",
+   ".github/workflows/ci.yml",
+   ".github/workflows/test-artifacts.yml",
+   ".github/workflows/test-flags.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/ci.yml:mirror-official-deb",
+   ".github/workflows/ci.yml:release",
+   ".github/workflows/ci.yml:update-dnf-repo"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/ci.yml:release"
+   ],
+   "compare": [
+    ".github/workflows/ci.yml:release"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/ci.yml:mirror-official-deb: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/ci.yml:release: публикация может выполниться после провала (R7)",
+   ".github/workflows/ci.yml:update-dnf-repo: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    195,
+    "echo \"${DIFFT_SHA256}  ${tarball}\" | sha256sum -c -"
+   ]
+  ],
+  "errors": []
+ },
+ "19": {
+  "repo": "iterate-ch/cyberduck",
+  "sha": "afc23de3ed2d49688c6aec2ab473979ad67b4652",
+  "hit": ".github/workflows/deploy.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/appstore.yml",
+   ".github/workflows/beta.yml",
+   ".github/workflows/release.yml",
+   ".github/workflows/snapshot.yml",
+   ".github/workflows/winstore.yml"
+  ],
+  "files": [
+   ".github/workflows/appstore.yml",
+   ".github/workflows/beta.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/publish.yml",
+   ".github/workflows/release.yml",
+   ".github/workflows/snapshot.yml",
+   ".github/workflows/winstore.yml"
+  ],
+  "actions": [
+   ".github/actions/import-developer-id-certificate",
+   ".github/actions/import-developer-id-certificate/cleanup"
+  ],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:release: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    270,
+    "# checked with `gh attestation verify <file> --repo iterate-ch/cyberduck`."
+   ]
+  ],
+  "errors": []
+ },
+ "20": {
+  "repo": "google/go-containerregistry",
+  "sha": "228bcab407a3f24bb1bcf04cc8a1639a9b1e2ff6",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"slsa-verifier verify-artifact\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:goreleaser"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:goreleaser: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    90,
+    "slsa-verifier verify-artifact \"$fn\" \\"
+   ]
+  ],
+  "errors": []
+ },
+ "21": {
+  "repo": "software-mansion/argent",
+  "sha": "b8bb524e5ad5658b82c3ec99e055c0af0e5fd7de",
+  "hit": ".github/workflows/publish-mcp-registry.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/publish-mcp-registry.yml"
+  ],
+  "files": [
+   ".github/workflows/publish-mcp-registry.yml",
+   ".github/workflows/publish-npm.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/publish-npm.yml:github-release",
+   ".github/workflows/publish-npm.yml:publish",
+   ".github/workflows/publish-npm.yml:publish-alias"
+  ],
+  "publications_outside_entries": [
+   ".github/workflows/publish-npm.yml:github-release",
+   ".github/workflows/publish-npm.yml:publish",
+   ".github/workflows/publish-npm.yml:publish-alias"
+  ],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/publish-npm.yml:github-release: в задаче нет проверки (R8)",
+   ".github/workflows/publish-npm.yml:publish: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/publish-npm.yml:publish-alias: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    196,
+    "cosign verify-blob \\"
+   ]
+  ],
+  "errors": []
+ },
+ "22": {
+  "repo": "opengeos/RustGIS",
+  "sha": "85b150c2b7fc144ea69f7235b9f5c8105c4f7453",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"sha256sum -c\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:publish"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release.yml:web"
+   ],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release.yml:web"
+   ],
+   "compare": [
+    ".github/workflows/release.yml:web"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:publish: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    289,
+    "echo \"f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b  $RUNNER_TEMP/trunk.tar.gz\" | sha256sum -c -"
+   ]
+  ],
+  "errors": []
+ },
+ "23": {
+  "repo": "aoci-spec/aoci-code",
+  "sha": "b419b4f5d4dfe2d55ec7d8fde1e6301c0f8ca027",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:publish",
+   ".github/workflows/release.yml:supply_chain"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release.yml:publish",
+    ".github/workflows/release.yml:supply_chain"
+   ],
+   "verify_bound": [
+    ".github/workflows/release.yml:publish",
+    ".github/workflows/release.yml:supply_chain"
+   ],
+   "compare": [
+    ".github/workflows/release.yml:publish"
+   ],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release.yml:publish",
+    ".github/workflows/release.yml:supply_chain"
+   ],
+   "compare": [
+    ".github/workflows/release.yml:publish",
+    ".github/workflows/release.yml:supply_chain"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:supply_chain: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    283,
+    "sha256sum -c SHA256SUMS"
+   ],
+   [
+    320,
+    "sha256sum -c \"$subject_checksums\""
+   ],
+   [
+    331,
+    "sha256sum -c \"$subject_checksums\""
+   ],
+   [
+    360,
+    "cosign verify-blob \\"
+   ],
+   [
+    399,
+    "(cd \"$ASSET_DIR\" && sha256sum -c SHA256SUMS)"
+   ],
+   [
+    403,
+    "gh attestation verify \"$1\" \\"
+   ],
+   [
+    513,
+    "(cd \"$ASSET_DIR\" && sha256sum -c SHA256SUMS)"
+   ],
+   [
+    515,
+    "cosign verify-blob \\"
+   ],
+   [
+    627,
+    "(cd \"$download_dir\" && sha256sum -c SHA256SUMS)"
+   ],
+   [
+    629,
+    "cosign verify-blob \\"
+   ],
+   [
+    636,
+    "gh attestation verify \"$1\" \\"
+   ]
+  ],
+  "errors": []
+ },
+ "24": {
+  "repo": "cocoindex-io/cocoindex-code",
+  "sha": "e1c6636a046cb7cd1ff697ea72eb336043a4a4a6",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:github-release",
+   ".github/workflows/release.yml:publish-to-pypi",
+   ".github/workflows/release.yml:publish-to-testpypi"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:github-release: в задаче нет проверки (R8)",
+   ".github/workflows/release.yml:publish-to-pypi: в задаче нет проверки (R8)",
+   ".github/workflows/release.yml:publish-to-testpypi: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    214,
+    "cosign verify-blob \\"
+   ]
+  ],
+  "errors": []
+ },
+ "25": {
+  "repo": "jeremylongshore/tons-of-skills-marketplace",
+  "sha": "b773c54b362c5d465a0a63bb72475403e102ee78",
+  "hit": ".github/workflows/emit-publication-evidence.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/cli-publish.yml",
+   ".github/workflows/publish-all-packages.yml",
+   ".github/workflows/publish-changed-packages.yml",
+   ".github/workflows/publish-mcp-registry.yml",
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/cli-publish.yml",
+   ".github/workflows/emit-publication-evidence.yml",
+   ".github/workflows/publish-all-packages.yml",
+   ".github/workflows/publish-changed-packages.yml",
+   ".github/workflows/publish-mcp-registry.yml",
+   ".github/workflows/release.yml",
+   ".github/workflows/validate-plugins.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/cli-publish.yml:emit-publication-evidence/emit",
+   ".github/workflows/cli-publish.yml:publish",
+   ".github/workflows/publish-all-packages.yml:dry-run",
+   ".github/workflows/publish-all-packages.yml:emit-publication-evidence/emit",
+   ".github/workflows/publish-all-packages.yml:publish",
+   ".github/workflows/publish-changed-packages.yml:emit-publication-evidence/emit",
+   ".github/workflows/publish-changed-packages.yml:publish",
+   ".github/workflows/publish-mcp-registry.yml:emit-publication-evidence/emit",
+   ".github/workflows/release.yml:emit-publication-evidence/emit",
+   ".github/workflows/release.yml:release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/cli-publish.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-all-packages.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-changed-packages.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-mcp-registry.yml:emit-publication-evidence/emit",
+    ".github/workflows/release.yml:emit-publication-evidence/emit"
+   ],
+   "verify_bound": [
+    ".github/workflows/cli-publish.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-all-packages.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-changed-packages.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-mcp-registry.yml:emit-publication-evidence/emit",
+    ".github/workflows/release.yml:emit-publication-evidence/emit"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/cli-publish.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-all-packages.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-changed-packages.yml:emit-publication-evidence/emit",
+    ".github/workflows/publish-mcp-registry.yml:emit-publication-evidence/emit",
+    ".github/workflows/release.yml:emit-publication-evidence/emit"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/cli-publish.yml:publish: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/publish-all-packages.yml:dry-run: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/publish-all-packages.yml:publish: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/publish-changed-packages.yml:publish: нет загрузки артефакта запуска (R4)",
+   ".github/workflows/release.yml:release: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    165,
+    "cosign verify-blob --new-bundle-format --bundle \"$sig\" \\"
+   ]
+  ],
+  "errors": []
+ },
+ "26": {
+  "repo": "akfamily/akquant",
+  "sha": "efc5a8e49ef44a07869b046eddbe540bd26d259c",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:release"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:release: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    281,
+    "cosign verify-blob \\"
+   ]
+  ],
+  "errors": []
+ },
+ "27": {
+  "repo": "0xd4d/dnlib",
+  "sha": "3353ae882ba8aead650773729ff63f435981d64a",
+  "hit": ".github/workflows/build.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/build.yml"
+  ],
+  "files": [
+   ".github/workflows/build.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/build.yml:publish"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/build.yml:publish: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    262,
+    "# Verify with: gh attestation verify <file>.nupkg -R 0xd4d/dnlib"
+   ]
+  ],
+  "errors": []
+ },
+ "28": {
+  "repo": "Mentra-Community/MentraOS",
+  "sha": "5325a098ef2c061d77be72fd11b6f5de4037b7fb",
+  "hit": ".github/workflows/reusable-coordinated-runtime-image.yml",
+  "query": "path:.github/workflows \"gh attestation verify\"",
+  "entries": [
+   ".github/workflows/coordinated-release.yml"
+  ],
+  "files": [
+   ".github/workflows/coordinated-release.yml",
+   ".github/workflows/private-deployment.yml",
+   ".github/workflows/reusable-bluetooth-examples.yml",
+   ".github/workflows/reusable-coordinated-cloud-v2.yml",
+   ".github/workflows/reusable-coordinated-engine-consumer.yml",
+   ".github/workflows/reusable-coordinated-example-google-play.yml",
+   ".github/workflows/reusable-coordinated-example-testflight.yml",
+   ".github/workflows/reusable-coordinated-mobile.yml",
+   ".github/workflows/reusable-coordinated-npm.yml",
+   ".github/workflows/reusable-coordinated-ota.yml",
+   ".github/workflows/reusable-coordinated-runtime-image.yml",
+   ".github/workflows/reusable-coordinated-sdk-native.yml"
+  ],
+  "actions": [
+   ".github/actions/disk-guard",
+   ".github/actions/inject-signing",
+   "release-tooling/.github/actions/stamp-release"
+  ],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/coordinated-release.yml:example-google-play/android",
+   ".github/workflows/coordinated-release.yml:example-testflight/ios",
+   ".github/workflows/coordinated-release.yml:example-testflight/preflight",
+   ".github/workflows/coordinated-release.yml:example-testflight/testflight",
+   ".github/workflows/coordinated-release.yml:mobile/android",
+   ".github/workflows/coordinated-release.yml:mobile/ios",
+   ".github/workflows/coordinated-release.yml:mobile/ios-store",
+   ".github/workflows/coordinated-release.yml:mobile/ios-upload",
+   ".github/workflows/coordinated-release.yml:ota/ota"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/coordinated-release.yml:example-google-play/android",
+    ".github/workflows/coordinated-release.yml:monorepo-npm-intent"
+   ],
+   "verify_bound": [],
+   "compare": [
+    ".github/workflows/coordinated-release.yml:plan"
+   ],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/coordinated-release.yml:example-google-play/android",
+    ".github/workflows/coordinated-release.yml:mobile/android",
+    ".github/workflows/coordinated-release.yml:mobile/ios",
+    ".github/workflows/coordinated-release.yml:monorepo-npm-intent",
+    ".github/workflows/coordinated-release.yml:private-deployment/deploy",
+    ".github/workflows/coordinated-release.yml:runtime-image/publish"
+   ],
+   "compare": [
+    ".github/workflows/coordinated-release.yml:example-google-play/android",
+    ".github/workflows/coordinated-release.yml:finalize",
+    ".github/workflows/coordinated-release.yml:monorepo-npm-intent",
+    ".github/workflows/coordinated-release.yml:plan",
+    ".github/workflows/coordinated-release.yml:private-deployment/deploy"
+   ],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/coordinated-release.yml:example-google-play/android: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)",
+   ".github/workflows/coordinated-release.yml:example-testflight/ios: в задаче нет проверки (R8)",
+   ".github/workflows/coordinated-release.yml:example-testflight/preflight: в задаче нет проверки (R8)",
+   ".github/workflows/coordinated-release.yml:example-testflight/testflight: в задаче нет проверки (R8)",
+   ".github/workflows/coordinated-release.yml:mobile/android: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)",
+   ".github/workflows/coordinated-release.yml:mobile/ios: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)",
+   ".github/workflows/coordinated-release.yml:mobile/ios-store: в задаче нет проверки (R8)",
+   ".github/workflows/coordinated-release.yml:mobile/ios-upload: в задаче нет проверки (R8)",
+   ".github/workflows/coordinated-release.yml:ota/ota: в задаче нет проверки (R8)"
+  ],
+  "check_lines": [
+   [
+    204,
+    "gh attestation verify \"oci://$CLOUD_IMAGE@$DIGEST\" --repo \"$GITHUB_REPOSITORY\""
+   ],
+   [
+    259,
+    "gh attestation verify \"oci://$IMAGE@$DIGEST\" --repo \"$GITHUB_REPOSITORY\""
+   ],
+   [
+    260,
+    "gh attestation verify \"oci://$IMAGE@$DIGEST\" \\"
+   ],
+   [
+    303,
+    "gh attestation verify installer-existing.tar.gz --repo \"$GITHUB_REPOSITORY\""
+   ]
+  ],
+  "errors": []
+ },
+ "29": {
+  "repo": "stacklok/toolhive",
+  "sha": "348c5ffdd632e028b35991cff9c56e33ef3b14c2",
+  "hit": ".github/workflows/releaser.yml",
+  "query": "path:.github/workflows \"slsa-verifier verify-artifact\"",
+  "entries": [
+   ".github/workflows/releaser.yml"
+  ],
+  "files": [
+   ".github/workflows/releaser.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/releaser.yml:release-binaries"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [],
+   "verify_bound": [],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/releaser.yml:release-binaries: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    349,
+    "#              slsa-verifier verify-artifact --provenance-path \"$PROVENANCE\" \\"
+   ]
+  ],
+  "errors": []
+ },
+ "30": {
+  "repo": "carvel-dev/ytt",
+  "sha": "1d8f4d89e27200d413bfcd1cd62082a2faa58201",
+  "hit": ".github/workflows/release.yml",
+  "query": "path:.github/workflows \"cosign verify-blob\"",
+  "entries": [
+   ".github/workflows/release.yml"
+  ],
+  "files": [
+   ".github/workflows/release.yml"
+  ],
+  "actions": [],
+  "e34": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "нет блокирующей проверки перед каждой публикацией"
+  },
+  "e12": {
+   "t": 1,
+   "c": 0,
+   "class": 3,
+   "w": 1.0,
+   "why": "подписи исходного кода не проверяются"
+  },
+  "publications": [
+   ".github/workflows/release.yml:goreleaser"
+  ],
+  "publications_outside_entries": [],
+  "strict_checks": {
+   "verify": [
+    ".github/workflows/release.yml:goreleaser"
+   ],
+   "verify_bound": [
+    ".github/workflows/release.yml:goreleaser"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "liberal_checks": {
+   "verify": [
+    ".github/workflows/release.yml:goreleaser"
+   ],
+   "compare": [],
+   "source": []
+  },
+  "not_counted": [
+   ".github/workflows/release.yml:goreleaser: нет загрузки артефакта запуска (R4)"
+  ],
+  "check_lines": [
+   [
+    100,
+    "cosign verify-blob \\"
+   ]
+  ],
+  "errors": []
+ }
+}
